@@ -11,6 +11,7 @@ WHAT YOU GET
 • Friends — weekly challenges, leaderboard, lose weight together
 • Recipe book — cook, plan, import from any URL
 • Water tracking — daily goal + one-tap add
+• Apple Health — with your permission, Fitgram reads workouts, active calories, steps, distance, flights climbed, heart rate and weight from the Health app (read only)
 
 PRIVACY & SECURITY
 Your data stays under your control: no ads, no selling personal data, and transparent AI processing.

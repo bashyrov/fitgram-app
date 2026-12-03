@@ -142,7 +142,12 @@ extension PaywallTrigger {
         case .manual:
             return Copy(
                 headline: L("Wypróbuj Fitgram Premium"),
-                body: L("7 dni za darmo. Pełne AI, bardzo duże limity, AI Coach i eksporty."),
+                body: TL(
+                    pl: "Pełne AI, bardzo duże limity, AI Coach i eksporty.",
+                    en: "Full AI, very high limits, AI Coach and exports.",
+                    uk: "Повний ШІ, дуже великі ліміти, ШІ-коуч та експорт.",
+                    ru: "Полный ИИ, очень большие лимиты, ИИ-коуч и экспорт.",
+                    es: "IA completa, límites muy altos, AI Coach y exportaciones."),
                 badge: nil
             )
         }
@@ -164,23 +169,23 @@ extension PaywallTrigger {
                 TL(
                     pl: """
                         Bezpłatnie masz %lld działań AI tygodniowo — zdjęcia, głos i poprawki. Kody kreskowe, baza \
-                        produktów i ręczne wpisy działają bez limitu. Pro daje duże limity AI — 7 dni za darmo.
+                        produktów i ręczne wpisy działają bez limitu. Pro daje duże limity AI.
                         """,
                     en: """
                         Free includes %lld AI actions a week — photos, voice and fixes. Barcodes, the food database \
-                        and manual entries stay unlimited. Pro gives you high AI limits — 7 days free.
+                        and manual entries stay unlimited. Pro gives you high AI limits.
                         """,
                     uk: """
                         Безкоштовно — %lld дій AI на тиждень: фото, голос і правки. Штрихкоди, база продуктів і \
-                        ручні записи без ліміту. Pro дає великі ліміти AI — 7 днів безкоштовно.
+                        ручні записи без ліміту. Pro дає великі ліміти AI.
                         """,
                     ru: """
                         Бесплатно — %lld ИИ-действий в неделю: фото, голос и правки. Штрихкоды, база продуктов и \
-                        ручной ввод без лимита. Pro даёт большие лимиты ИИ — 7 дней бесплатно.
+                        ручной ввод без лимита. Pro даёт большие лимиты ИИ.
                         """,
                     es: """
                         Gratis tienes %lld acciones de AI por semana: fotos, voz y ajustes. Códigos de barras, la base \
-                        de alimentos y las entradas manuales no tienen límite. Pro te da límites altos de AI: 7 días gratis.
+                        de alimentos y las entradas manuales no tienen límite. Pro te da límites altos de AI.
                         """
                 ),
                 cap
