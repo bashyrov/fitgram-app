@@ -17,7 +17,7 @@ struct PaywallView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    PaywallHero(trialDays: selectedOffering?.trialDays)
+                    PaywallHero()
                         .padding(.top, 6)
                     PaywallBenefitList()
                     planSection
@@ -96,6 +96,9 @@ struct PaywallView: View {
 
     private var ctaBar: some View {
         MonoBottomBar {
+            if let selectedOffering {
+                PaywallBilledPrice(offering: selectedOffering)
+            }
             Button {
                 Task { await purchase() }
             } label: {
@@ -104,7 +107,7 @@ struct PaywallView: View {
                         ProgressView()
                             .tint(Tokens.Mono.onHero)
                     }
-                    Text(SubscriptionOffering.paywallCTATitle(for: selectedOffering))
+                    Text(L("Przejdź na Pro"))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
@@ -274,18 +277,20 @@ struct PaywallOfferingRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                // Lead with the per-month price so plans compare at a glance.
+                // Guideline 3.1.2(c): the amount Apple charges is the largest
+                // price; per-month and trial stay in the small detail line.
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(offering.perMonthLabel ?? offering.priceLabel)
-                        .font(Tokens.Font.monoNumber(22))
+                    Text(offering.priceLabel)
+                        .font(Tokens.Font.monoNumber(26))
                         .foregroundStyle(Tokens.Palette.ink)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                    Text(offering.perMonthLabel == nil ? offering.periodLabel : L("/ month"))
-                        .font(Tokens.Font.manrope(11, weight: 700))
-                        .foregroundStyle(Tokens.Mono.muted)
+                    Text(offering.periodLabel)
+                        .font(Tokens.Font.manrope(13, weight: 800))
+                        .foregroundStyle(Tokens.Palette.ink)
                         .lineLimit(1)
                 }
+                .layoutPriority(1)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -325,9 +330,8 @@ struct PaywallOfferingRow: View {
 
     private var detail: String {
         var parts: [String] = []
-        if offering.monthlyEquivalentLabel != nil {
-            // Annual: the actual charge, since the big number is per month.
-            parts.append("\(offering.priceLabel) \(offering.periodLabel)")
+        if let perMonth = offering.monthlyEquivalentLabel {
+            parts.append("≈ \(perMonth) \(L("/ month"))")
         }
         if let trialDays = offering.trialDays {
             parts.append(String.localizedStringWithFormat(L("%lld dni za darmo"), trialDays))

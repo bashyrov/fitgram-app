@@ -307,6 +307,9 @@ extension TodayView {
                     }
                 }
             }
+            if let onOpenAppleHealth {
+                AppleHealthRow(onTap: onOpenAppleHealth)
+            }
         }
         .padding(.top, Tokens.Space.sm)
     }

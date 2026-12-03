@@ -305,11 +305,11 @@ struct SettingsView: View {
                 groupHeader(number: "02", title: integrationsTitle)
                 VStack(spacing: 0) {
                     actionRow(
-                        symbol: "waveform.path.ecg",
-                        title: connectionsShortTitle,
+                        symbol: "heart.fill",
+                        title: "Apple Health",
                         role: nil,
                         action: { isConnectionsPresented = true },
-                        subtitle: "Apple Health"
+                        subtitle: appleHealthSubtitle
                     )
                     MonoRowDivider()
                     NavigationLink {
@@ -335,8 +335,11 @@ struct SettingsView: View {
         }
     }
 
-    private var connectionsShortTitle: String {
-        TL(pl: "Połączenia", en: "Connections", uk: "Підключення", ru: "Подключения", es: "Conexiones")
+    private var appleHealthSubtitle: String {
+        TL(
+            pl: "Treningi, aktywność i waga z Apple Health", en: "Workouts, activity and weight from Apple Health",
+            uk: "Тренування, активність і вага з Apple Health", ru: "Тренировки, активность и вес из Apple Health",
+            es: "Entrenos, actividad y peso de Apple Health")
     }
 
     private var healthImportRowTitle: String {
@@ -759,11 +762,11 @@ struct SettingsView: View {
 
     private var appleHealthHint: String {
         TL(
-            pl: "Importujemy tylko wagę z Apple Health. O zgodę poprosimy dopiero po stuknięciu przycisku.",
-            en: "We only import weight from Apple Health. Permission is requested only when you tap the button.",
-            uk: "Ми імпортуємо з Apple Health лише вагу. Дозвіл запитується тільки після натискання кнопки.",
-            ru: "Мы импортируем из Apple Health только вес. Разрешение запрашивается только после нажатия кнопки.",
-            es: "Solo importamos el peso desde Apple Health. El permiso se solicita solo al tocar el botón."
+            pl: "Wczytuje wpisy wagi z Apple Health. O zgodę poprosimy dopiero po stuknięciu przycisku.",
+            en: "Reads weight entries from Apple Health. Permission is requested only when you tap the button.",
+            uk: "Зчитує записи ваги з Apple Health. Дозвіл запитується тільки після натискання кнопки.",
+            ru: "Загружает записи веса из Apple Health. Разрешение запрашивается только после нажатия кнопки.",
+            es: "Lee los registros de peso de Apple Health. El permiso se solicita solo al tocar el botón."
         )
     }
 

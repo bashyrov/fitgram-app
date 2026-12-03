@@ -17,6 +17,7 @@ struct TodayView: View {
     let onOpenScanner: () -> Void
     let onOpenAddOptions: () -> Void
     let onAddWorkout: () -> Void
+    var onOpenAppleHealth: (() -> Void)?
     var onOpenGoalTracking: (() -> Void)?
     var onCookSuggested: ((Recipe) -> Void)?
     var onCoachAction: ((CoachInsight.ActionKind) -> Void)?
@@ -218,6 +219,14 @@ struct TodayView: View {
             if DebugBypass.initialSheet == "ola-tips" {
                 try? await Task.sleep(nanoseconds: 800_000_000)
                 isOlaTipsPresented = true
+            }
+            if DebugBypass.initialSheet == "apple-health" {
+                try? await Task.sleep(nanoseconds: 800_000_000)
+                onOpenAppleHealth?()
+            }
+            if DebugBypass.initialSheet == "paywall" {
+                try? await Task.sleep(nanoseconds: 800_000_000)
+                paywallCoordinator?.present(.manual)
             }
             if DebugBypass.initialSheet == "add-workout" {
                 try? await Task.sleep(nanoseconds: 800_000_000)

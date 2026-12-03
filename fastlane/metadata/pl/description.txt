@@ -11,6 +11,7 @@ CO DOSTAJESZ
 • Znajomi — wyzwania tygodniowe, ranking, wspólne odchudzanie
 • Książka przepisów — gotuj, planuj, importuj z dowolnego adresu URL
 • Śledzenie wody — dzienny cel i dodawanie jednym dotknięciem
+• Apple Health — za Twoją zgodą Fitgram odczytuje z aplikacji Zdrowie treningi, aktywne kalorie, kroki, dystans, piętra, tętno i wagę (tylko odczyt)
 
 PRYWATNOŚĆ I BEZPIECZEŃSTWO
 Twoje dane pozostają pod Twoją kontrolą: bez reklam, bez sprzedaży danych osobowych, z przejrzystym przetwarzaniem przez AI.

@@ -110,6 +110,7 @@ struct MainTabView: View {
     @State private var goalTrackingState: GoalTrackingState
     @State private var isGoalTrackingPresented = false
     @State private var isAddWorkoutPresented = false
+    @State private var isAppleHealthPresented = false
     @State private var saveError: String?
 
     // Composition-root handoff: one assignment per injected service.
@@ -294,6 +295,7 @@ struct MainTabView: View {
                 onOpenScanner: { openScanner() },
                 onOpenAddOptions: { addOptionsVisible = true },
                 onAddWorkout: { isAddWorkoutPresented = true },
+                onOpenAppleHealth: { isAppleHealthPresented = true },
                 onOpenGoalTracking: {
                     goalTrackingState.refresh(for: authUser.id)
                     isGoalTrackingPresented = true
@@ -606,6 +608,14 @@ struct MainTabView: View {
                     }
                 },
                 onCancel: { addOptionsVisible = false }
+            )
+        }
+        .sheet(isPresented: $isAppleHealthPresented) {
+            ConnectionsView(
+                user: todayState.user,
+                weightService: weightService,
+                workoutService: workoutService,
+                onDismiss: { isAppleHealthPresented = false }
             )
         }
         .sheet(isPresented: $isAddWorkoutPresented) {
