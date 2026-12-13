@@ -35,3 +35,7 @@ GEMINI_VISION_MODEL = "gemini-2.5-flash"
 GEMINI_PREMIUM_MODEL = "gemini-2.5-flash"
 CACHE_TTL_SECONDS = "604800"  # 7 days
 LOG_LEVEL = "info"
+
+# Daily Supabase keep-alive (free projects pause after 7 idle days).
+[triggers]
+crons = ["17 6 * * *"]
