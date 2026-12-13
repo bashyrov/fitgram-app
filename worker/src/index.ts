@@ -10,6 +10,7 @@ import { handleOlaChefSuggestions } from "./ola-chef";
 import { handleAdmin } from "./admin";
 import { handleSubscriptionSync } from "./subscriptions";
 import { handleDeleteAccount } from "./account";
+import { pingSupabase } from "./keepalive";
 import {
     handleInitialRecommendations,
     handleDailyInsight,
@@ -96,5 +97,10 @@ export default {
             // the entrypoint signature.
             void ctx;
         }
+    },
+
+    /** Daily cron (wrangler.toml [triggers]): keeps the Supabase project awake. */
+    async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+        ctx.waitUntil(pingSupabase(env, makeLogger(env.LOG_LEVEL)).then(() => undefined));
     },
 } satisfies ExportedHandler<Env>;
