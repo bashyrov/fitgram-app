@@ -118,7 +118,7 @@ extension AddMealSheet {
                 icon: "books.vertical",
                 tint: Tokens.Palette.primary,
                 title: "Baza",
-                subtitle: "Nasza baza dań · 300+ klasycznych dań",
+                subtitle: "Nasza baza dań · 3000+ dań i produktów",
                 quota: .unlimited
             ) {
                 run(onQuickDB)

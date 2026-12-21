@@ -28,9 +28,17 @@ struct HelpFAQSheet: View {
         ),
         FAQItem(
             question: L("How does AI photo analysis work?"),
-            answer: L(
-                "Wysyłamy zdjęcie przez nasz proxy do Gemini, które rozpoznaje składniki + szacuje porcje. "
-                    + "Nie zostawiamy zdjęcia poza Twoim telefonem ani naszym proxy."
+            answer: TL(
+                pl: "Wysyłamy zdjęcie przez nasz serwer do modelu Claude firmy Anthropic, który rozpoznaje "
+                    + "składniki i szacuje porcje. Nie przechowujemy zdjęcia na naszych serwerach.",
+                en: "We send the photo through our server to Claude, an AI model by Anthropic, which recognizes "
+                    + "the ingredients and estimates portions. We don't store the photo on our servers.",
+                uk: "Ми надсилаємо фото через наш сервер до моделі Claude від Anthropic, яка розпізнає "
+                    + "інгредієнти й оцінює порції. Ми не зберігаємо фото на наших серверах.",
+                ru: "Мы отправляем фото через наш сервер в модель Claude от Anthropic, которая распознаёт "
+                    + "ингредиенты и оценивает порции. Мы не храним фото на наших серверах.",
+                es: "Enviamos la foto a través de nuestro servidor a Claude, un modelo de IA de Anthropic, que "
+                    + "reconoce los ingredientes y estima las porciones. No guardamos la foto en nuestros servidores."
             )
         ),
         FAQItem(

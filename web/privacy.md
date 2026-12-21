@@ -20,7 +20,7 @@ We **do not** collect: device IDs, advertising IDs, contacts, location, browsing
 
 ## How AI features work
 
-When you take a photo of a meal, the image is sent (over HTTPS) to a Cloudflare Worker proxy that forwards it to Google Gemini for nutritional analysis. **The image is not retained** by the worker, by us, or by Gemini after the response returns. The same applies to recipe descriptions you ask Coach Ola to interpret.
+When you take a photo of a meal, the image is sent (over HTTPS) to a Cloudflare Worker proxy that forwards it to Anthropic (Claude) for nutritional analysis. **We do not store the image** on our servers. The same applies to recipe descriptions you ask Coach Ola to interpret.
 
 If you use Apple Health import, the only field we read is **Body Mass** (your weight history). We never write back, and we never read activity, heart rate, sleep, or any other category.
 

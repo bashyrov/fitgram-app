@@ -11,6 +11,8 @@ struct ScanRootView: View {
     /// running on the first one.
     @State private var session: CameraCaptureSession
     let onDismiss: () -> Void
+    /// Called after a scan was saved as a meal, just before `onDismiss`.
+    var onScanSaved: (() -> Void)?
     var favoritesService: (any FavoritesServing)?
     var entitlementsStore: EntitlementsStore?
     var paywallCoordinator: PaywallCoordinator?
@@ -24,6 +26,7 @@ struct ScanRootView: View {
         mealSaver: any MealSaving,
         photoStore: MealPhotoStore? = nil,
         onDismiss: @escaping () -> Void,
+        onScanSaved: (() -> Void)? = nil,
         favoritesService: (any FavoritesServing)? = nil,
         entitlementsStore: EntitlementsStore? = nil,
         paywallCoordinator: PaywallCoordinator? = nil,
@@ -41,6 +44,7 @@ struct ScanRootView: View {
             )
         )
         self.onDismiss = onDismiss
+        self.onScanSaved = onScanSaved
         self.favoritesService = favoritesService
         self.entitlementsStore = entitlementsStore
         self.paywallCoordinator = paywallCoordinator
@@ -69,6 +73,7 @@ struct ScanRootView: View {
                     onSave: { result, portion in
                         do {
                             try state.commit(result: result, portionMultiplier: portion)
+                            onScanSaved?()
                             dismiss()
                         } catch {
                             state.reset()
