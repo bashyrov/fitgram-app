@@ -93494,36 +93494,36 @@
         }
       }
     },
-    "Nasza baza dań · 300+ klasycznych dań" : {
+    "Nasza baza dań · 3000+ dań i produktów" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nasza baza dań · 300+ klasycznych dań"
+            "value" : "Nasza baza dań · 3000+ dań i produktów"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Our dish database · 300+ classic dishes"
+            "value" : "Our dish database · 3000+ dishes and foods"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наша база страв · 300+ класичних страв"
+            "value" : "Наша база страв · 3000+ страв і продуктів"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наша база блюд · 300+ классических блюд"
+            "value" : "Наша база блюд · 3000+ блюд и продуктов"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuestra base de platos · 300+ platos clásicos"
+            "value" : "Nuestra base de platos · 3000+ platos y alimentos"
           }
         }
       }

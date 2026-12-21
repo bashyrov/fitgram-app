@@ -1,4 +1,5 @@
 import CoreSpotlight
+import StoreKit
 import SwiftUI
 
 // swiftlint:disable type_body_length file_length
@@ -7,6 +8,7 @@ import SwiftUI
 /// Today / Add (action sheet) / Progress / Profile.
 struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
 
     let authUser: AuthUser
     let mealSaver: any MealSaving
@@ -640,6 +642,7 @@ struct MainTabView: View {
                     isScanPresented = false
                     refreshAfterSave()
                 },
+                onScanSaved: askForReviewIfDue,
                 favoritesService: favoritesService,
                 entitlementsStore: entitlementsStore,
                 paywallCoordinator: paywallCoordinator,
@@ -962,6 +965,15 @@ struct MainTabView: View {
             weeklyDebrief = await coachService.weeklyDebrief(for: authUser.id)
             usageMeter.record(.coachDebrief, cap: entitlementsStore.current.coachWeeklyDebriefsPerWeek)
             isWeeklyDebriefPresented = true
+        }
+    }
+
+    private func askForReviewIfDue() {
+        guard ReviewPromptPolicy().registerSavedScan() else { return }
+        Task {
+            // Let the scan screen close and the meal show up on Today first.
+            try? await Task.sleep(for: .seconds(2))
+            requestReview()
         }
     }
 

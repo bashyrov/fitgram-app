@@ -1,1 +1,1 @@
-calories,calorie counter,diet,weight loss,AI coach,macros,nutrition,fitness,food
+diet,weight,loss,nutrition,protein,deficit,meal,photo,barcode,diary,carb,intake,recipe,water,kcal

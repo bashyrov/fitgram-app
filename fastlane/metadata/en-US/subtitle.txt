@@ -1,1 +1,1 @@
-Calorie tracker. No scale.
+Food scanner & macro tracker

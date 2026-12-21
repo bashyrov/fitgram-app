@@ -1,1 +1,1 @@
-kalorie,licznik kalorii,dieta,odchudzanie,AI,polska kuchnia,makro,waga,zdrowie,fitness
+odchudzanie,dieta,liczenie,kalorie,kcal,skaner,dziennik,zdrowe,białko,deficyt,waga,przepisy,woda

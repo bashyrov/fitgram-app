@@ -1,6 +1,4 @@
-Pierwsza wersja Fitgrama! Dzięki, że jesteś z nami od dnia 1.
+• Nowe rozpoznawanie posiłków ze zdjęcia, tekstu i głosu
+• Drobne poprawki i ulepszenia
 
-— Skanowanie zdjęć, kodów i głosu
-— AI Coach Ola uwzględnia Twoje cele
-— 5 języków: polski, angielski, ukraiński, rosyjski, hiszpański
-— Live Activity z kalorycznym pierścieniem
+Masz pomysł lub coś nie działa? Napisz: onefitgram@gmail.com
