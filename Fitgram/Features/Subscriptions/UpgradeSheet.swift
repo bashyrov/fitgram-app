@@ -19,7 +19,7 @@ struct UpgradeSheet: View {
                 VStack(alignment: .leading, spacing: 0) {
                     triggerContext
                         .padding(.top, 6)
-                    PaywallHero(trialDays: selectedOffering?.trialDays)
+                    PaywallHero()
                         .padding(.top, 12)
                     PaywallBenefitList()
                     PaywallSectionTitle(title: L("Wybierz plan"))
@@ -163,6 +163,9 @@ struct UpgradeSheet: View {
 
     private var bottomBar: some View {
         MonoBottomBar {
+            if let selectedOffering {
+                PaywallBilledPrice(offering: selectedOffering)
+            }
             Button {
                 Task { await purchase() }
             } label: {
@@ -171,7 +174,7 @@ struct UpgradeSheet: View {
                         ProgressView()
                             .tint(Tokens.Mono.onHero)
                     }
-                    Text(SubscriptionOffering.paywallCTATitle(for: selectedOffering))
+                    Text(L("Przejdź na Pro"))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }

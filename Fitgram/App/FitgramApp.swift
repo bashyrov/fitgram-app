@@ -7,6 +7,8 @@ struct FitgramApp: App {
     @State private var session: AuthSession
     @State private var unlockBus: AchievementUnlockBus
     private let authService: AuthService
+    private let cloudSync: CloudSyncService
+    @Environment(\.scenePhase) private var scenePhase
     private let persistenceController: PersistenceController
     private let userRepository: UserRepository
     private let mealSaver: any MealSaving
@@ -80,6 +82,13 @@ struct FitgramApp: App {
             EmailAuthProvider(),
         ]
         let persistence = PersistenceController.shared
+        Self.forgetSessionFromPreviousInstall(container: persistence.container)
+        let cloudSync = CloudSyncService(container: persistence.container)
+        self.cloudSync = cloudSync
+        session.onSignedIn = { [container = persistence.container] userID in
+            AccountSwitcher.activate(userID, container: container, spotlight: RecipeSpotlightIndexer())
+            cloudSync.requestSync(after: .milliseconds(500))
+        }
         #if DEBUG
         if DebugBypass.resetData {
             Self.performDebugReset(persistence: persistence)
@@ -88,6 +97,9 @@ struct FitgramApp: App {
         self._session = State(initialValue: session)
         self._unlockBus = State(initialValue: AchievementUnlockBus())
         let authService = AuthService(providers: providers, session: session)
+        authService.prepareAccount = { userID in
+            await cloudSync.syncBeforeShowing(userID)
+        }
         self.authService = authService
         self.persistenceController = persistence
         self.userRepository = UserRepository(container: persistence.container)
@@ -271,6 +283,29 @@ struct FitgramApp: App {
 
 // MARK: - Launch helpers
 extension FitgramApp {
+    static let installMarkerKey = "install.launchedBefore"
+
+    /// The keychain survives deleting the app, so a reinstall found the old
+    /// tokens and skipped sign-in, dropping the user into onboarding for the
+    /// previous account. UserDefaults and the SwiftData store do not survive:
+    /// on the first launch of an install with no local account, forget the
+    /// stored session so the sign-in options show. An update keeps its
+    /// session because its local account is still there.
+    static func forgetSessionFromPreviousInstall(
+        container: ModelContainer, defaults: UserDefaults = .standard, tokenStore: TokenStore = TokenStore()
+    ) {
+        guard !defaults.bool(forKey: installMarkerKey) else { return }
+        defaults.set(true, forKey: installMarkerKey)
+        let hasLocalAccount = ((try? ModelContext(container).fetchCount(FetchDescriptor<User>())) ?? 0) > 0
+        guard !hasLocalAccount else { return }
+        do {
+            try tokenStore.clear()
+            Logger.auth.notice("Fresh install: cleared a session left in the keychain")
+        } catch {
+            Logger.auth.error("Clearing a previous install's session failed: \(String(describing: error))")
+        }
+    }
+
     #if DEBUG
     private static func performDebugReset(persistence: PersistenceController) {
         do {
@@ -329,6 +364,13 @@ extension FitgramApp {
             .animation(.easeInOut(duration: 0.48), value: isSplashing)
             .preferredColorScheme(AppAccentPalette.current.preferredColorScheme)
             .background(AppLaunchThemeBackground().ignoresSafeArea())
+            .onChange(of: scenePhase) { _, phase in
+                switch phase {
+                case .background: cloudSync.syncBeforeBackground()
+                case .active: cloudSync.requestSync(after: .seconds(1))
+                default: break
+                }
+            }
         }
     }
 }
@@ -410,7 +452,7 @@ extension FitgramApp {
     /// channel so MainTabView (which holds the live `authUser.id`) can
     /// fan out to the right service. Currently handles:
     ///   - fitgram://add-water           (Live Activity button)
-    ///   - fitgram://auth/google?…       (Google OAuth callback)
+    ///   - fitgram://auth/google?…, fitgram://friend/<id> (OAuth, friend QR)
     private func handleDeepLink(_ url: URL) {
         guard url.scheme == FitgramActivityDeepLink.scheme else { return }
         if url.host == "tab" {
@@ -426,6 +468,11 @@ extension FitgramApp {
             NotificationCenter.default.post(
                 name: AppShortcutAction.addWaterFromActivity, object: nil
             )
+            return
+        }
+        if url.host == "friend" {
+            PendingFriendLink.code = url.absoluteString
+            NotificationCenter.default.post(name: PendingFriendLink.notification, object: nil)
             return
         }
         if url.host == "auth", url.path == "/google" {

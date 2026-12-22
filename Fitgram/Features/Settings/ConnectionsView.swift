@@ -21,6 +21,8 @@ struct ConnectionsView: View {
                         statusCard(statusText)
                             .padding(.top, 10)
                     }
+                    dataCard
+                        .padding(.top, 16)
                 }
                 .padding(.horizontal, Tokens.Space.screenPadding)
                 .padding(.bottom, Tokens.Space.lg)
@@ -69,6 +71,36 @@ struct ConnectionsView: View {
             .frame(maxWidth: 150)
             .disabled(isImportingHealth || user == nil || (weightService == nil && workoutService == nil))
         }
+    }
+
+    /// What HealthKit data is read and why, in plain words.
+    private var dataCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            MonoLabel(text: dataTitle)
+            dataRow("figure.run", workoutsData)
+            dataRow("flame.fill", activityData)
+            dataRow("heart.fill", heartData)
+            dataRow("scalemass.fill", weightData)
+            Text(privacyNote)
+                .font(Tokens.Font.manrope(12, weight: 600))
+                .foregroundStyle(Tokens.Mono.muted)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .monoCard(padding: 16)
+    }
+
+    private func dataRow(_ symbol: String, _ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: symbol)
+                .font(.system(size: 14, weight: .bold))
+                .frame(width: 22)
+            Text(text)
+                .font(Tokens.Font.manrope(14, weight: 700))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(Tokens.Palette.ink)
     }
 
     private func statusCard(_ text: String) -> some View {
@@ -153,14 +185,44 @@ extension ConnectionsView {
         }
     }
 
-    fileprivate var title: String {
-        TL(pl: "Połączenia", en: "Connections", uk: "Підключення", ru: "Подключения", es: "Conexiones")
+    fileprivate var title: String { "Apple Health" }
+    fileprivate var dataTitle: String {
+        TL(
+            pl: "Co czytamy z Apple Health", en: "What we read from Apple Health", uk: "Що ми читаємо з Apple Health",
+            ru: "Что мы читаем из Apple Health", es: "Qué leemos de Apple Health")
+    }
+    fileprivate var workoutsData: String {
+        TL(
+            pl: "Treningi, dystans i piętra", en: "Workouts, distance and flights climbed",
+            uk: "Тренування, дистанція й поверхи", ru: "Тренировки, дистанция и этажи",
+            es: "Entrenos, distancia y pisos subidos")
+    }
+    fileprivate var activityData: String {
+        TL(
+            pl: "Aktywne kalorie i kroki", en: "Active calories and steps", uk: "Активні калорії й кроки",
+            ru: "Активные калории и шаги", es: "Calorías activas y pasos")
+    }
+    fileprivate var heartData: String {
+        TL(
+            pl: "Tętno podczas treningu", en: "Heart rate during workouts", uk: "Пульс під час тренування",
+            ru: "Пульс во время тренировки", es: "Frecuencia cardíaca durante los entrenos")
+    }
+    fileprivate var weightData: String {
+        TL(pl: "Masa ciała", en: "Body weight", uk: "Маса тіла", ru: "Масса тела", es: "Peso corporal")
+    }
+    fileprivate var privacyNote: String {
+        TL(
+            pl: "Tylko odczyt: Fitgram nic nie zapisuje w Apple Health. Zgodę zmienisz w aplikacji Zdrowie.",
+            en: "Read only: Fitgram writes nothing to Apple Health. Change access any time in the Health app.",
+            uk: "Лише читання: Fitgram нічого не записує в Apple Health. Доступ можна змінити в застосунку «Здоровʼя».",
+            ru: "Только чтение: Fitgram ничего не пишет в Apple Health. Доступ можно изменить в приложении «Здоровье».",
+            es: "Solo lectura: Fitgram no escribe nada en Apple Health. Cambia el acceso en la app Salud.")
     }
     fileprivate var closeTitle: String { TL(pl: "Zamknij", en: "Close", uk: "Закрити", ru: "Закрыть", es: "Cerrar") }
     fileprivate var heroTitle: String {
         TL(
-            pl: "Integracje aktywności", en: "Activity integrations", uk: "Інтеграції активності",
-            ru: "Интеграции активности", es: "Integraciones de actividad")
+            pl: "Połącz Apple Health", en: "Connect Apple Health", uk: "Підключи Apple Health",
+            ru: "Подключи Apple Health", es: "Conecta Apple Health")
     }
     fileprivate var heroSubtitle: String {
         TL(
@@ -171,10 +233,7 @@ extension ConnectionsView {
             es: "Los entrenamientos aumentan el presupuesto diario y aparecen en Hoy.")
     }
     fileprivate var connectHealthLabel: String {
-        TL(
-            pl: "Połącz i zaimportuj", en: "Connect and import", uk: "Підключити й імпортувати",
-            ru: "Подключить и импортировать",
-            es: "Conectar / importar")
+        TL(pl: "Połącz", en: "Connect", uk: "Підключити", ru: "Подключить", es: "Conectar")
     }
     fileprivate var importingLabel: String {
         TL(pl: "Import…", en: "Importing…", uk: "Імпорт…", ru: "Импорт…", es: "Importando…")

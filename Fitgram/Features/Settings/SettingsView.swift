@@ -22,6 +22,8 @@ struct SettingsView: View {
     let streakCalendarService: StreakCalendarService
     let calibrationService: CalibrationService
     let privacyStore: PrivacyStore
+    let entitlementsStore: EntitlementsStore
+    let paywallCoordinator: PaywallCoordinator
     var weightService: WeightService?
     var workoutService: WorkoutService?
     let onSignOut: () -> Void
@@ -53,6 +55,7 @@ struct SettingsView: View {
     @State private var searchSelectedMeal: MealEntry?
     @State private var isHelpPresented = false
     @State private var isLegalPresented = false
+    @State private var isSourcesPresented = false
     @State private var isConnectionsPresented = false
     @State private var deleteConfirmation = false
     @State private var isDeletingAccount = false
@@ -141,6 +144,9 @@ struct SettingsView: View {
         .sheet(isPresented: $isHelpPresented) {
             HelpFAQSheet(onDismiss: { isHelpPresented = false })
         }
+        .sheet(isPresented: $isSourcesPresented) {
+            HealthSourcesSheet(onDismiss: { isSourcesPresented = false })
+        }
         .sheet(isPresented: $isLegalPresented) {
             LegalSheet(onDismiss: { isLegalPresented = false })
         }
@@ -154,11 +160,6 @@ struct SettingsView: View {
         }
         .alert(deleteAccountQuestion, isPresented: $deleteConfirmation) {
             Button(cancelTitle, role: .cancel) {}
-            Button(manageSubscriptionTitle) {
-                if let url = URL(string: "https://apps.apple.com/account/subscriptions") {
-                    openURL(url)
-                }
-            }
             Button(deleteTitle, role: .destructive) {
                 Task { await runDeleteAccount() }
             }
@@ -196,6 +197,18 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 0) {
             groupHeader(number: "01", title: preferencesTitle)
             VStack(spacing: 0) {
+                if AppConfig.isPaymentsEnabled {
+                    NavigationLink {
+                        SubscriptionSettingsView(
+                            entitlementsStore: entitlementsStore, paywallCoordinator: paywallCoordinator)
+                    } label: {
+                        MonoRow(
+                            icon: "star", title: SubscriptionSettingsView.screenTitle,
+                            sub: entitlementsStore.current.isPremium ? "Fitgram Premium" : freePlanRowSubtitle)
+                    }
+                    .buttonStyle(.plain)
+                    MonoRowDivider()
+                }
                 actionRow(
                     symbol: "bell",
                     title: preferencesTitle,
@@ -292,11 +305,11 @@ struct SettingsView: View {
                 groupHeader(number: "02", title: integrationsTitle)
                 VStack(spacing: 0) {
                     actionRow(
-                        symbol: "waveform.path.ecg",
-                        title: connectionsShortTitle,
+                        symbol: "heart.fill",
+                        title: "Apple Health",
                         role: nil,
                         action: { isConnectionsPresented = true },
-                        subtitle: "Apple Health"
+                        subtitle: appleHealthSubtitle
                     )
                     MonoRowDivider()
                     NavigationLink {
@@ -322,8 +335,11 @@ struct SettingsView: View {
         }
     }
 
-    private var connectionsShortTitle: String {
-        TL(pl: "Połączenia", en: "Connections", uk: "Підключення", ru: "Подключения", es: "Conexiones")
+    private var appleHealthSubtitle: String {
+        TL(
+            pl: "Treningi, aktywność i waga z Apple Health", en: "Workouts, activity and weight from Apple Health",
+            uk: "Тренування, активність і вага з Apple Health", ru: "Тренировки, активность и вес из Apple Health",
+            es: "Entrenos, actividad y peso de Apple Health")
     }
 
     private var healthImportRowTitle: String {
@@ -535,6 +551,13 @@ struct SettingsView: View {
                     legalRow(symbol: "shield", title: legalPrivacyTitle)
                 }
                 .buttonStyle(.plain)
+                MonoRowDivider()
+                Button {
+                    isSourcesPresented = true
+                } label: {
+                    legalRow(symbol: "book.closed", title: HealthSourcesSheet.screenTitle)
+                }
+                .buttonStyle(.plain)
             }
             .monoRowsCard()
         }
@@ -739,11 +762,11 @@ struct SettingsView: View {
 
     private var appleHealthHint: String {
         TL(
-            pl: "Importujemy tylko wagę z Apple Health. O zgodę poprosimy dopiero po stuknięciu przycisku.",
-            en: "We only import weight from Apple Health. Permission is requested only when you tap the button.",
-            uk: "Ми імпортуємо з Apple Health лише вагу. Дозвіл запитується тільки після натискання кнопки.",
-            ru: "Мы импортируем из Apple Health только вес. Разрешение запрашивается только после нажатия кнопки.",
-            es: "Solo importamos el peso desde Apple Health. El permiso se solicita solo al tocar el botón."
+            pl: "Wczytuje wpisy wagi z Apple Health. O zgodę poprosimy dopiero po stuknięciu przycisku.",
+            en: "Reads weight entries from Apple Health. Permission is requested only when you tap the button.",
+            uk: "Зчитує записи ваги з Apple Health. Дозвіл запитується тільки після натискання кнопки.",
+            ru: "Загружает записи веса из Apple Health. Разрешение запрашивается только после нажатия кнопки.",
+            es: "Lee los registros de peso de Apple Health. El permiso se solicita solo al tocar el botón."
         )
     }
 
@@ -885,14 +908,8 @@ struct SettingsView: View {
         TL(pl: "Usuń", en: "Delete", uk: "Видалити", ru: "Удалить", es: "Eliminar")
     }
 
-    private var manageSubscriptionTitle: String {
-        TL(
-            pl: "Zarządzaj subskrypcją Apple",
-            en: "Manage Apple subscription",
-            uk: "Керувати підпискою Apple",
-            ru: "Управлять подпиской Apple",
-            es: "Gestionar suscripción de Apple"
-        )
+    private var freePlanRowSubtitle: String {
+        TL(pl: "Plan darmowy", en: "Free plan", uk: "Безкоштовний план", ru: "Бесплатный план", es: "Plan gratuito")
     }
 
     private var repeatTitle: String {
@@ -909,19 +926,19 @@ struct SettingsView: View {
         TL(
             pl:
                 "Operacja usuwa wszystkie Twoje dane lokalne i serwerowe. Nie można cofnąć. "
-                + "Jeśli masz aktywną subskrypcję, anuluj ją osobno w Apple ID.",
+                + "Jeśli masz aktywną subskrypcję, anuluj ją osobno: Ustawienia → Subskrypcja.",
             en:
                 "This removes all your local and server data. It cannot be undone. "
-                + "If you have an active subscription, cancel it separately in Apple ID.",
+                + "If you have an active subscription, cancel it separately: Settings → Subscription.",
             uk:
                 "Ця дія видалить усі локальні та серверні дані. Її не можна скасувати. "
-                + "Якщо у вас є активна підписка, скасуйте її окремо в Apple ID.",
+                + "Якщо у вас є активна підписка, скасуйте її окремо: Налаштування → Підписка.",
             ru:
                 "Это удалит все ваши локальные и серверные данные. Действие нельзя отменить. "
-                + "Если у вас есть активная подписка, отмените её отдельно в Apple ID.",
+                + "Если у вас есть активная подписка, отмените её отдельно: Настройки → Подписка.",
             es:
                 "Esto elimina todos tus datos locales y del servidor. No se puede deshacer. "
-                + "Si tienes una suscripción activa, cancélala por separado en Apple ID."
+                + "Si tienes una suscripción activa, cancélala por separado: Ajustes → Suscripción."
         )
     }
 

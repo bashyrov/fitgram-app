@@ -79,6 +79,7 @@ struct GoalsAndTargetsCard: View {
                 .frame(height: 1)
             heroGoalBlock
             planExplanationStrip
+            HealthSourcesLink(topics: [.energy, .macros, .weightLossPace])
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .monoCard(padding: 16)
@@ -123,7 +124,7 @@ struct GoalsAndTargetsCard: View {
             parts.append(String(format: startWeightFormat, current).replacingOccurrences(of: ".", with: ","))
         }
         if user.goalKind.requiresPaceAndTarget, let end = user.goalEstimatedEndDate {
-            parts.append(end.formatted(.dateTime.day().month(.abbreviated).year()))
+            parts.append(end.formatted(.dateTime.day().month(.abbreviated).year().locale(.app)))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
@@ -231,6 +232,7 @@ struct GoalsAndTargetsCard: View {
             kcalBlock
             macroBlock
             secondaryLine
+            HealthSourcesLink(topics: [.energy, .macros, .hydrationFiber])
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .monoCard(padding: 16)

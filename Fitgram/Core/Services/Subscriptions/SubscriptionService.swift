@@ -64,12 +64,6 @@ struct SubscriptionOffering: Identifiable, Equatable, Sendable {
     /// Annual plans: percent saved versus paying monthly for a year.
     var savingsPercent: Int?
 
-    /// Price per month as the paywall leads with it: the monthly plan's own
-    /// price, or the annual price spread over 12 months.
-    var perMonthLabel: String? {
-        monthlyEquivalentLabel ?? (id == "monthly" ? priceLabel : nil)
-    }
-
     static let monthlyTitle = "Fitgram Pro Monthly"
     static let yearlyTitle = "Fitgram Pro Yearly"
 

@@ -232,6 +232,18 @@ SwiftData store  (M1.2 schema v1.0)
 **Rationale:** Renaming would churn every screen for no behavioral gain, and the uppercase shorthand mirrors `NSLocalizedString`-style helpers.  
 **Consequences:** No other function may rely on these exemptions.
 
+### 2026-11-06: Several accounts on one iPhone stay fully separate
+**Context:** Meals, recipes, custom foods, Quick DB picks and `UserDefaults` settings had no owner, so a second account signed in on the same iPhone saw the first account's history, and account deletion wiped every account's local data.  
+**Decision:** `MealEntry`, `Recipe` and custom `Food` rows carry the owner's id (`AccountScope`), and every read filters on it. State that cannot be filtered (per-account `UserDefaults` keys listed in `AccountDefaults`, Quick DB pick counters) is stashed per account and swapped by `AccountSwitcher` at sign-in. Account deletion removes only that account's rows, photos and settings. Data stays on the device; server sync is a later step.  
+**Rationale:** Smallest change that makes accounts independent without a sync backend or per-account SwiftData stores.  
+**Consequences:** New account-owned models need a `userRemoteID` and a filter; new per-account `UserDefaults` keys need a prefix in `AccountDefaults.prefixes`. Rows saved before this change are claimed by the next account that signs in.
+
+### 2026-11-06: Account data mirrored to Supabase through one generic table
+**Context:** Meals, recipes, weight, water and the rest lived only in the on-device SwiftData store, so a reinstall or a new iPhone started empty.  
+**Decision:** `public.user_records (user_id, kind, id, payload text, deleted, updated_at)` with owner-only RLS. `CloudSyncService` pulls rows changed since a server-time cursor, then pushes local records whose payload hash changed, plus tombstones for records deleted locally. Each `SyncedRecord` maps one model to a JSON payload; singletons (profile, streak, calibration) and achievements use fixed ids. Sign-in awaits a first pull (12 s cap) so a new install opens with its history; later passes run after meal saves, on foreground and on background.  
+**Rationale:** One table and one RLS policy instead of a table per model; the payload can evolve without server migrations. Last write wins per record is enough for one person's data.  
+**Consequences:** A new synced model needs a `SyncedRecord` and an entry in `CloudSyncService.tables`. Meal photos and avatars stay on the device for now. Rows are removed with the auth user (`on delete cascade`).
+
 ## API Contracts
 
 ### POST `/api/v1/scan-food` (Cloudflare Worker, M1.6)

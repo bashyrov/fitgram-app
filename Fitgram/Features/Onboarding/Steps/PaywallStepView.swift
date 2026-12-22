@@ -54,24 +54,18 @@ struct PaywallStepView: View {
                     .background(Circle().fill(Tokens.Mono.hi))
                 MonoLabel(text: L("FITGRAM PRO"))
             }
-            Text(headline)
+            Text(L("Jedz normalnie. Chudnij mądrze."))
                 .font(Tokens.Font.monoDisplay(30))
                 .textCase(.uppercase)
                 .foregroundStyle(Tokens.Palette.ink)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
-            Text(L("Bez opłat dziś. Anulujesz jednym kliknięciem."))
+            Text(L("Anuluj kiedy chcesz"))
                 .font(Tokens.Font.manrope(13, weight: 600))
                 .foregroundStyle(Tokens.Mono.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 6)
-    }
-
-    private var headline: String {
-        let days = selectedOffering?.trialDays ?? offerings.compactMap(\.trialDays).first
-        guard let days else { return L("Jedz normalnie. Chudnij mądrze.") }
-        return String.localizedStringWithFormat(L("%lld dni za darmo"), days)
     }
 
     private var benefits: some View {
@@ -210,6 +204,9 @@ struct PaywallStepView: View {
 
     private var ctaBar: some View {
         MonoBottomBar {
+            if let selectedOffering {
+                PaywallBilledPrice(offering: selectedOffering)
+            }
             Button {
                 Task { await purchase() }
             } label: {
@@ -218,7 +215,7 @@ struct PaywallStepView: View {
                         ProgressView()
                             .tint(Tokens.Mono.onHero)
                     }
-                    Text(SubscriptionOffering.paywallCTATitle(for: selectedOffering))
+                    Text(L("Przejdź na Pro"))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }

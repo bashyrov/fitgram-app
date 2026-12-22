@@ -1,4 +1,5 @@
 import CoreSpotlight
+import StoreKit
 import SwiftUI
 
 // swiftlint:disable type_body_length file_length
@@ -7,6 +8,7 @@ import SwiftUI
 /// Today / Add (action sheet) / Progress / Profile.
 struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
 
     let authUser: AuthUser
     let mealSaver: any MealSaving
@@ -104,10 +106,13 @@ struct MainTabView: View {
     @State private var undoDismissTask: Task<Void, Never>?
     @State private var selectedTab: Tab = Self.initialTab()
     @State private var friendsState: FriendsState
+    /// Uploads what Privacy lets friends see (streak, badges, goal, ...).
+    private let sharedProfilePublisher: SharedProfilePublisher
     @State private var lastAchievementCheck = Date.distantPast
     @State private var goalTrackingState: GoalTrackingState
     @State private var isGoalTrackingPresented = false
     @State private var isAddWorkoutPresented = false
+    @State private var isAppleHealthPresented = false
     @State private var saveError: String?
 
     // Composition-root handoff: one assignment per injected service.
@@ -213,8 +218,15 @@ struct MainTabView: View {
         self._friendsState = State(initialValue: friendsState)
         let socialProfile = friendsState.socialProfile
         let userID = authUser.id
+        let publisher = SharedProfilePublisher(
+            container: PersistenceController.shared.container, privacy: { [privacyStore] in privacyStore.current })
+        self.sharedProfilePublisher = publisher
         privacyStore.onChange = { settings in
-            Task { await socialProfile.syncPrivacy(settings, userID: userID) }
+            Task {
+                // Privacy first: the server checks it before showing the data.
+                await socialProfile.syncPrivacy(settings, userID: userID)
+                await publisher.publish(owner: userID)
+            }
         }
         self._goalTrackingState = State(
             initialValue: GoalTrackingState(
@@ -282,9 +294,10 @@ struct MainTabView: View {
                 paywallCoordinator: paywallCoordinator,
                 goalTrackingState: goalTrackingState,
                 onOpenProfile: { selectedTab = .profile },
-                onOpenScanner: { isScanPresented = true },
+                onOpenScanner: { openScanner() },
                 onOpenAddOptions: { addOptionsVisible = true },
                 onAddWorkout: { isAddWorkoutPresented = true },
+                onOpenAppleHealth: { isAppleHealthPresented = true },
                 onOpenGoalTracking: {
                     goalTrackingState.refresh(for: authUser.id)
                     isGoalTrackingPresented = true
@@ -414,6 +427,8 @@ struct MainTabView: View {
             if let remote = await friendsState.socialProfile.fetchPrivacy(userID: authUser.id) {
                 privacyStore.replace(remote, notify: false)
             }
+            openPendingFriendLink()
+            sharedProfilePublisher.requestPublish(owner: authUser.id, after: .seconds(1))
         }
         .onChange(of: selectedTab) { _, newValue in
             checkAchievements()
@@ -472,6 +487,10 @@ struct MainTabView: View {
             NotificationCenter.default.publisher(for: Notification.Name("FitgramMealSaved"))
         ) { _ in
             refreshAfterSave()
+            sharedProfilePublisher.requestPublish(owner: authUser.id)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: PendingFriendLink.notification)) { _ in
+            openPendingFriendLink()
         }
         .onReceive(
             NotificationCenter.default.publisher(for: Notification.Name("FitgramWorkoutSaved"))
@@ -528,12 +547,7 @@ struct MainTabView: View {
                 onPhotoScan: {
                     addOptionsVisible = false
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
-                        gatedPresent(
-                            kind: .photoScan,
-                            cap: entitlementsStore.current.aiActionsPerWeek,
-                            trigger: .photoScanQuota,
-                            onAllowed: { isScanPresented = true }
-                        )
+                        openScanner()
                     }
                 },
                 onBarcode: {
@@ -598,6 +612,14 @@ struct MainTabView: View {
                 onCancel: { addOptionsVisible = false }
             )
         }
+        .sheet(isPresented: $isAppleHealthPresented) {
+            ConnectionsView(
+                user: todayState.user,
+                weightService: weightService,
+                workoutService: workoutService,
+                onDismiss: { isAppleHealthPresented = false }
+            )
+        }
         .sheet(isPresented: $isAddWorkoutPresented) {
             AddWorkoutSheet(
                 userRemoteID: authUser.id,
@@ -620,6 +642,7 @@ struct MainTabView: View {
                     isScanPresented = false
                     refreshAfterSave()
                 },
+                onScanSaved: askForReviewIfDue,
                 favoritesService: favoritesService,
                 entitlementsStore: entitlementsStore,
                 paywallCoordinator: paywallCoordinator,
@@ -945,6 +968,15 @@ struct MainTabView: View {
         }
     }
 
+    private func askForReviewIfDue() {
+        guard ReviewPromptPolicy().registerSavedScan() else { return }
+        Task {
+            // Let the scan screen close and the meal show up on Today first.
+            try? await Task.sleep(for: .seconds(2))
+            requestReview()
+        }
+    }
+
     private func refreshAfterSave() {
         Task {
             await todayState.refresh(for: authUser.id)
@@ -1003,9 +1035,27 @@ struct MainTabView: View {
         }
     }
 
+    /// Shows the person from a scanned friend QR code / link in Znajomi.
+    private func openPendingFriendLink() {
+        guard let code = PendingFriendLink.take() else { return }
+        selectedTab = .friends
+        friendsState.pendingFriendCode = code
+    }
+
+    /// Every way into the photo scanner goes through the free-tier check,
+    /// so the paywall shows on tap, before any photo is taken or sent.
+    private func openScanner() {
+        gatedPresent(
+            kind: .photoScan,
+            cap: entitlementsStore.current.aiActionsPerWeek,
+            trigger: .photoScanQuota,
+            onAllowed: { isScanPresented = true }
+        )
+    }
+
     private func handleCoachAction(_ kind: CoachInsight.ActionKind) {
         switch kind {
-        case .openScanner: isScanPresented = true
+        case .openScanner: openScanner()
         case .openQuickDB: isQuickDBPresented = true
         case .openRecipes: isRecipesPresented = true
         case .openWeightLog: selectedTab = .profile

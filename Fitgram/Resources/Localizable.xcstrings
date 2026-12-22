@@ -5224,7 +5224,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎯 Сбросить \\(amount)"
+            "value" : "🎯 Похудеть на \\(amount)"
           }
         },
         "uk" : {
@@ -5259,7 +5259,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎯 Сбросить \\(amount) к \\(date)"
+            "value" : "🎯 Похудеть на \\(amount) к \\(date)"
           }
         },
         "uk" : {
@@ -5294,7 +5294,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎯 Сбросить %@"
+            "value" : "🎯 Похудеть на %@"
           }
         },
         "uk" : {
@@ -5329,7 +5329,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎯 Сбросить %@ к %@"
+            "value" : "🎯 Похудеть на %@ к %@"
           }
         },
         "uk" : {
@@ -18141,7 +18141,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cele i targety"
+            "value" : "Cele i normy"
           }
         },
         "ru" : {
@@ -31016,7 +31016,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Гей"
+            "value" : "Привіт"
           }
         }
       }
@@ -42924,7 +42924,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najważniejsze skróty i status konta"
+            "value" : "Skróty"
           }
         },
         "ru" : {
@@ -93007,37 +93007,37 @@
         }
       }
     },
-    "Hasło musi mieć co najmniej 6 znaków." : {
+    "Hasło: min. 8 znaków, mała i wielka litera oraz cyfra." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Password must be at least 6 characters."
+            "value" : "Password: at least 8 characters, a lowercase and an uppercase letter, and a digit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La contraseña debe tener al menos 6 caracteres."
+            "value" : "Contraseña: al menos 8 caracteres, una minúscula, una mayúscula y un número."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hasło musi mieć co najmniej 6 znaków."
+            "value" : "Hasło: min. 8 znaków, mała i wielka litera oraz cyfra."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пароль должен содержать не менее 6 символов."
+            "value" : "Пароль: минимум 8 символов, строчная и заглавная латинская буква и цифра."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пароль має містити щонайменше 6 символів."
+            "value" : "Пароль: щонайменше 8 символів, мала й велика латинська літера та цифра."
           }
         }
       }
@@ -93494,36 +93494,36 @@
         }
       }
     },
-    "Nasza baza dań · 300+ klasycznych dań" : {
+    "Nasza baza dań · 3000+ dań i produktów" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nasza baza dań · 300+ klasycznych dań"
+            "value" : "Nasza baza dań · 3000+ dań i produktów"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Our dish database · 300+ classic dishes"
+            "value" : "Our dish database · 3000+ dishes and foods"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наша база страв · 300+ класичних страв"
+            "value" : "Наша база страв · 3000+ страв і продуктів"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наша база блюд · 300+ классических блюд"
+            "value" : "Наша база блюд · 3000+ блюд и продуктов"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuestra base de platos · 300+ platos clásicos"
+            "value" : "Nuestra base de platos · 3000+ platos y alimentos"
           }
         }
       }

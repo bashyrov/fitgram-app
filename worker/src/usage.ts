@@ -21,6 +21,7 @@ const PRICE_PER_MILLION: Record<string, { input: number; output: number }> = {
     "gemini-2.5-flash": { input: 0.3, output: 2.5 },
     "gemini-2.5-flash-lite": { input: 0.1, output: 0.4 },
     "gemini-2.5-pro": { input: 1.25, output: 10.0 },
+    "claude-haiku-4-5": { input: 1.0, output: 5.0 },
     // Fallback for older / variant model names.
     "gemini-1.5-flash": { input: 0.075, output: 0.3 },
     "gemini-1.5-pro": { input: 1.25, output: 5.0 },

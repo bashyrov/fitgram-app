@@ -1,10 +1,9 @@
 import SwiftUI
 
 /// Dark hero shared by the in-app and onboarding paywalls: benefit-led
-/// headline, value pills and the trial banner.
+/// headline and value pills. No trial banner: it would outshine the billed
+/// price (guideline 3.1.2(c)).
 struct PaywallHero: View {
-    let trialDays: Int?
-
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
@@ -35,36 +34,12 @@ struct PaywallHero: View {
                     title: TL(pl: "Więcej AI", en: "More AI", uk: "Більше ШІ", ru: "Больше ИИ", es: "Más IA"))
                 pill(symbol: "sparkles", title: L("Coach Ola"))
             }
-            if let trialDays {
-                trialBanner(days: trialDays)
-            }
         }
         .padding(22)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: Tokens.Mono.Radius.hero, style: .continuous)
                 .fill(Tokens.Mono.hero)
-        )
-    }
-
-    private func trialBanner(days: Int) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: "gift.fill")
-                .font(.system(size: 18, weight: .bold))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(String.localizedStringWithFormat(L("%lld dni za darmo"), days))
-                    .font(Tokens.Font.manrope(15, weight: 800))
-                Text(L("Bez opłat dziś. Anulujesz jednym kliknięciem."))
-                    .font(Tokens.Font.manrope(12, weight: 600))
-                    .opacity(0.8)
-            }
-            Spacer(minLength: 0)
-        }
-        .foregroundStyle(Tokens.Mono.onHi)
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: Tokens.Mono.Radius.tile, style: .continuous)
-                .fill(Tokens.Mono.hi)
         )
     }
 
@@ -159,21 +134,33 @@ extension SubscriptionOffering {
         )
     }
 
-    /// "Try 7 days free" when the plan has a trial, otherwise "Go Pro".
-    static func paywallCTATitle(for offering: SubscriptionOffering?) -> String {
-        if let trialDays = offering?.trialDays {
-            return String.localizedStringWithFormat(L("Wypróbuj %lld dni za darmo"), trialDays)
-        }
-        return L("Przejdź na Pro")
-    }
-
-    /// "Then 200 zł / year · cancel anytime" — the price the user commits to.
+    /// Small print under the CTA: the trial (if any) and how to cancel. The
+    /// billed amount itself is `PaywallBilledPrice`, above the button.
     var paywallCTACaption: String {
-        let price = "\(priceLabel) \(periodLabel)"
-        if trialDays != nil {
-            return String.localizedStringWithFormat(L("Potem %@ · anuluj kiedy chcesz"), price)
+        let cancel = L("Anuluj kiedy chcesz")
+        guard let trialDays else { return cancel }
+        return String.localizedStringWithFormat(L("%lld dni za darmo"), trialDays) + " · " + cancel
+    }
+}
+
+/// The amount Apple will charge, shown right above the buy button as the most
+/// prominent price on the screen (guideline 3.1.2(c)).
+struct PaywallBilledPrice: View {
+    let offering: SubscriptionOffering
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(offering.priceLabel)
+                .font(Tokens.Font.monoNumber(28))
+            Text(offering.periodLabel)
+                .font(Tokens.Font.manrope(16, weight: 800))
         }
-        return String.localizedStringWithFormat(L("%@ · anuluj kiedy chcesz"), price)
+        .foregroundStyle(Tokens.Palette.ink)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("paywall.billedPrice")
     }
 }
 

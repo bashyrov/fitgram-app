@@ -221,6 +221,8 @@ struct ProfileView: View {
             streakCalendarService: streakCalendarService,
             calibrationService: calibrationService,
             privacyStore: privacyStore,
+            entitlementsStore: entitlementsStore,
+            paywallCoordinator: paywallCoordinator,
             weightService: weightService,
             workoutService: workoutService,
             onSignOut: onSignOut,
@@ -292,7 +294,9 @@ struct ProfileView: View {
 
     private var profileHeroStats: some View {
         HStack(alignment: .top, spacing: 10) {
-            MonoStat(label: L("Seria"), value: "\(streak?.currentLength ?? 0)", unit: L("dni"), dark: true)
+            MonoStat(
+                label: L("Seria"), value: "\(streak?.currentLength ?? 0)",
+                unit: Plural.dayWord(streak?.currentLength ?? 0), dark: true)
             MonoStat(
                 label: L("Odznaki"),
                 value: "\(earnedAchievements.count)",
@@ -385,7 +389,7 @@ struct ProfileView: View {
                 if (streak?.currentLength ?? 0) > 0 {
                     pulseTile(
                         title: L("Seria"),
-                        value: String.localizedStringWithFormat(L("%lld dni"), streak?.currentLength ?? 0),
+                        value: Plural.days(streak?.currentLength ?? 0),
                         symbol: "square.and.arrow.up",
                         action: { isShareStreakPresented = true }
                     )
@@ -439,42 +443,9 @@ struct ProfileView: View {
         guard let user else {
             return L("✨ Witaj w Fitgram")
         }
-        switch user.goalKind {
-        case .lose:
-            if let target = user.goalTargetWeightKg {
-                let start = user.goalStartWeightKg ?? user.weightKg ?? target
-                let diff = start - target
-                guard diff > 0 else { return L("🎯 Goal: lose weight") }
-                let amount = String(format: "%.1f kg", diff)
-                    .replacingOccurrences(of: ".", with: ",")
-                if let end = user.goalEstimatedEndDate {
-                    let date = end.formatted(.dateTime.day().month(.wide))
-                    return String.localizedStringWithFormat(L("🎯 Lose %@ by %@"), amount, date)
-                }
-                return String.localizedStringWithFormat(L("🎯 Lose %@"), amount)
-            }
-            return L("🎯 Goal: lose weight")
-        case .gain:
-            if let target = user.goalTargetWeightKg {
-                let start = user.goalStartWeightKg ?? user.weightKg ?? target
-                let diff = target - start
-                guard diff > 0 else { return L("💪 Goal: gain mass") }
-                let amount = String(format: "%.1f kg", diff)
-                    .replacingOccurrences(of: ".", with: ",")
-                if let end = user.goalEstimatedEndDate {
-                    let date = end.formatted(.dateTime.day().month(.wide))
-                    return String.localizedStringWithFormat(L("💪 Gain %@ by %@"), amount, date)
-                }
-                return String.localizedStringWithFormat(L("💪 Gain %@"), amount)
-            }
-            return L("💪 Goal: gain mass")
-        case .maintain:
-            return L("⚖️ Maintain weight")
-        case .healthCondition:
-            return L("❤️ Cel zdrowotny")
-        case .justTracking:
-            return L("🔍 Śledzę bez celu")
-        }
+        return ProfileGoalLabel.text(
+            kind: user.goalKind, targetKg: user.goalTargetWeightKg,
+            startKg: user.goalStartWeightKg ?? user.weightKg, endDate: user.goalEstimatedEndDate)
     }
 
     // MARK: - Subscription card

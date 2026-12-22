@@ -155,7 +155,7 @@ final class HealthWorkoutImporter {
 }
 
 enum HealthWorkoutConnectionStore {
-    private static let enabledKey = "fitgram.health.workouts.enabled"
+    static let enabledKey = "fitgram.health.workouts.enabled"
     private static let lastAutoSyncKey = "fitgram.health.workouts.lastAutoSync"
 
     static var isEnabled: Bool {

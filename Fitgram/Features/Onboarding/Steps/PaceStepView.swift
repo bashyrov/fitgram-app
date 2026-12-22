@@ -65,7 +65,7 @@ struct PaceStepView: View {
                     if let estimatedDate {
                         VStack(alignment: .leading, spacing: 6) {
                             MonoLabel(text: L("Reach your goal"))
-                            Text(estimatedDate.formatted(date: .long, time: .omitted))
+                            Text(estimatedDate.formatted(Date.FormatStyle(date: .long, time: .omitted).locale(.app)))
                                 .font(Tokens.Font.manrope(15, weight: 800))
                                 .foregroundStyle(Tokens.Palette.ink)
                         }
@@ -74,6 +74,8 @@ struct PaceStepView: View {
                     if pace.severity == .danger {
                         warningCard
                     }
+                    HealthSourcesLink(topics: [.weightLossPace, .energy])
+                        .padding(.horizontal, 6)
                 }
             }
         )
@@ -85,7 +87,7 @@ struct PaceStepView: View {
                 MonoLabel(text: L("Docelowa waga"))
                 Spacer(minLength: 8)
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(String(format: "%.1f", targetWeightKg))
+                    Text(OnboardingNumberFormat.oneDecimal(targetWeightKg))
                         .font(Tokens.Font.monoNumber(30))
                         .foregroundStyle(Tokens.Palette.ink)
                         .contentTransition(.numericText())
