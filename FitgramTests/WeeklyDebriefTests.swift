@@ -125,7 +125,7 @@ final class WeeklyDebriefTests: XCTestCase {
             now: Self.now
         )
 
-        XCTAssertEqual(debrief.headline, "Возвращаем ритм")
+        XCTAssertEqual(debrief.headline, "Входим в ритм")
         XCTAssertTrue(debrief.stats.contains { $0.caption.contains("среднем") })
         XCTAssertTrue(debrief.sections.contains { $0.body.contains("калор") || $0.title == "Калории" })
         XCTAssertFalse(debrief.nextWeekRules.contains { $0.contains("Start the first meal") })
