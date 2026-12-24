@@ -80,21 +80,21 @@ struct LanguageSettingsView: View {
 
     private var languageHeaderSubtitle: String {
         TL(
-            pl: "Zmiana zachodzi od razu, bez restartu.",
-            en: "The change happens instantly, without a restart.",
-            uk: "Зміна застосовується одразу, без перезапуску.",
-            ru: "Изменение применяется сразу, без перезапуска.",
-            es: "El cambio se aplica al instante, sin reiniciar."
+            pl: "Zmieni się od razu.",
+            en: "Changes right away.",
+            uk: "Зміниться одразу.",
+            ru: "Изменится сразу.",
+            es: "Se cambia al momento."
         )
     }
 
     private var languageHelpHint: String {
         TL(
-            pl: "Niektóre etykiety systemowe, np. okna uprawnień, mogą pozostać w języku iOS.",
-            en: "Some system labels, such as permission prompts, may remain in your iOS language.",
-            uk: "Деякі системні написи, наприклад запити дозволів, можуть залишатися мовою iOS.",
-            ru: "Некоторые системные надписи, например запросы разрешений, могут остаться на языке iOS.",
-            es: "Algunas etiquetas del sistema, como los permisos, pueden seguir en el idioma de iOS."
+            pl: "Niektóre okna, np. zgody, pokazuje iOS, więc będą w języku iPhone'a.",
+            en: "Some prompts, like permissions, come from iOS and stay in your iPhone's language.",
+            uk: "Деякі вікна, наприклад дозволи, показує iOS, тож вони будуть мовою iPhone.",
+            ru: "Некоторые окна, например разрешения, показывает iOS, поэтому они будут на языке iPhone.",
+            es: "Algunos avisos, como los permisos, son de iOS y saldrán en el idioma del iPhone."
         )
     }
 }

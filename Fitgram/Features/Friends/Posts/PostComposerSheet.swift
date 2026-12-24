@@ -42,9 +42,9 @@ struct PostComposerSheet: View {
                     MonoField(label: TL(pl: "Tytuł", en: "Title", uk: "Заголовок", ru: "Заголовок", es: "Título")) {
                         TextField(
                             TL(
-                                pl: "Np. Pierwszy tydzień w celu", en: "E.g. First week on target",
-                                uk: "Напр. Перший тиждень у цілі", ru: "Напр. Первая неделя в цели",
-                                es: "P. ej. Primera semana en el objetivo"),
+                                pl: "Np. Pierwszy tydzień w normie", en: "E.g. First week on target",
+                                uk: "Напр. Перший тиждень у нормі", ru: "Напр. Первая неделя в норме",
+                                es: "P. ej. Primera semana cumplida"),
                             text: $title
                         )
                         .focused($focused, equals: .title)
@@ -185,10 +185,10 @@ struct PostComposerSheet: View {
                 .foregroundStyle(Tokens.Palette.ink)
                 Text(
                     TL(
-                        pl: "Post zobaczą Twoi znajomi. Bez wulgaryzmów i linków.",
+                        pl: "Zobaczą go Twoi znajomi. Bez wulgaryzmów i linków.",
                         en: "Your friends will see this post. No profanity or links.",
-                        uk: "Пост побачать твої друзі. Без лайки й посилань.",
-                        ru: "Пост увидят твои друзья. Без мата и ссылок.",
+                        uk: "Його побачать твої друзі. Без лайки й посилань.",
+                        ru: "Его увидят твои друзья. Без мата и ссылок.",
                         es: "Tus amigos verán la publicación. Sin groserías ni enlaces.")
                 )
                 .font(Tokens.Font.manrope(12, weight: 600))
@@ -225,7 +225,7 @@ struct PostComposerSheet: View {
                 } label: {
                     attachmentLabel(
                         icon: "chart.pie",
-                        title: TL(pl: "Makro", en: "Macros", uk: "Макро", ru: "Макро", es: "Macros"),
+                        title: TL(pl: "Makro", en: "Macros", uk: "БЖВ", ru: "БЖУ", es: "Macros"),
                         isSelected: macros != nil)
                 }
                 .buttonStyle(.plain)
@@ -243,11 +243,11 @@ struct PostComposerSheet: View {
             }
             Text(
                 TL(
-                    pl: "Makro albo aktywność — do posta dodasz jedno z nich.",
-                    en: "Macros or an activity — a post can carry one of them.",
-                    uk: "Макро або активність — до поста можна додати щось одне.",
-                    ru: "Макро или активность — к посту можно добавить что-то одно.",
-                    es: "Macros o una actividad: puedes añadir solo una de las dos.")
+                    pl: "Do posta możesz dodać makro albo aktywność.",
+                    en: "You can add either macros or an activity.",
+                    uk: "До поста можна додати БЖВ або активність.",
+                    ru: "К посту можно добавить БЖУ или активность.",
+                    es: "Puedes añadir macros o una actividad.")
             )
             .font(Tokens.Font.manrope(11, weight: 700))
             .foregroundStyle(Tokens.Mono.muted)
@@ -371,7 +371,7 @@ extension PostComposerSheet {
                 ru: "Посты доступны в Premium.", es: "Las publicaciones son de Premium.")
         case .dailyLimitReached:
             return TL(
-                pl: "Limit \(PostLimits.dailyMax) postów na dziś wykorzystany. Wróć jutro!",
+                pl: "Na dziś to już wszystkie posty (\(PostLimits.dailyMax)). Wróć jutro!",
                 en: "You've used today's \(PostLimits.dailyMax) posts. Come back tomorrow!",
                 uk: "Ліміт \(PostLimits.dailyMax) постів на сьогодні вичерпано. Повертайся завтра!",
                 ru: "Лимит \(PostLimits.dailyMax) постов на сегодня исчерпан. Возвращайся завтра!",
@@ -382,9 +382,9 @@ extension PostComposerSheet {
                 ru: "Исправь текст поста.", es: "Corrige el texto de la publicación.")
         case .oneAttachmentOnly:
             return TL(
-                pl: "Dodaj makro albo aktywność — nie oba naraz.", en: "Attach macros or an activity, not both.",
-                uk: "Додай макро або активність — не обидва.", ru: "Добавь макро или активность — не оба сразу.",
-                es: "Añade macros o una actividad, no ambos.")
+                pl: "Wybierz jedno: makro albo aktywność.", en: "Pick one: macros or an activity.",
+                uk: "Обери щось одне: БЖВ або активність.", ru: "Выбери что-то одно: БЖУ или активность.",
+                es: "Elige una: macros o actividad.")
         case .photoUpload(let detail):
             return TL(
                 pl: "Nie udało się wysłać zdjęcia", en: "Couldn't upload the photo", uk: "Не вдалося завантажити фото",

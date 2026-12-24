@@ -16,7 +16,7 @@ final class ProfileStatsCardLabelTests: XCTestCase {
     }
 
     func testZeroDaysShowsTodayCopy() {
-        XCTAssertEqual(ProfileStatsCard.daysWithUsLabel(0), "Dzisiaj dołączyłeś")
+        XCTAssertEqual(ProfileStatsCard.daysWithUsLabel(0), "Z nami od dziś")
     }
 
     func testOneDayIsSingular() {

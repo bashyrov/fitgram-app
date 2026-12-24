@@ -129,11 +129,11 @@ extension SubscriptionSettingsView {
 
     fileprivate static var heroSubtitle: String {
         TL(
-            pl: "Twój plan, przywracanie zakupów i zarządzanie subskrypcją w Apple.",
-            en: "Your plan, restoring purchases and managing the subscription with Apple.",
-            uk: "Твій план, відновлення покупок і керування підпискою в Apple.",
-            ru: "Твой план, восстановление покупок и управление подпиской в Apple.",
-            es: "Tu plan, restaurar compras y gestionar la suscripción en Apple.")
+            pl: "Tu sprawdzisz swój plan, przywrócisz zakupy i zmienisz subskrypcję.",
+            en: "Check your plan, restore purchases or change your subscription.",
+            uk: "Тут можна перевірити план, відновити покупки й змінити підписку.",
+            ru: "Здесь можно проверить план, восстановить покупки и изменить подписку.",
+            es: "Consulta tu plan, restaura compras o cambia tu suscripción.")
     }
 
     fileprivate static var freePlanTitle: String {
@@ -176,9 +176,9 @@ extension SubscriptionSettingsView {
 
     fileprivate static var tryPremiumSubtitle: String {
         TL(
-            pl: "7 dni za darmo · duże limity · Ola AI", en: "7 days free · high limits · Ola AI",
-            uk: "7 днів безкоштовно · великі ліміти · ШІ-коуч Оля",
-            ru: "7 дней бесплатно · большие лимиты · ИИ-коуч Оля", es: "7 días gratis · límites altos · Ola AI")
+            pl: "7 dni za darmo · duże limity · porady Oli", en: "7 days free · high limits · Ola's tips",
+            uk: "7 днів безкоштовно · великі ліміти · поради Олі",
+            ru: "7 дней бесплатно · большие лимиты · советы Оли", es: "7 días gratis · límites altos · consejos de Ola")
     }
 
     fileprivate static var restoreTitle: String {

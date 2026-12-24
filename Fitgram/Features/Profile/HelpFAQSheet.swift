@@ -29,16 +29,16 @@ struct HelpFAQSheet: View {
         FAQItem(
             question: L("How does AI photo analysis work?"),
             answer: TL(
-                pl: "Wysyłamy zdjęcie przez nasz serwer do modelu Claude firmy Anthropic, który rozpoznaje "
-                    + "składniki i szacuje porcje. Nie przechowujemy zdjęcia na naszych serwerach.",
-                en: "We send the photo through our server to Claude, an AI model by Anthropic, which recognizes "
-                    + "the ingredients and estimates portions. We don't store the photo on our servers.",
-                uk: "Ми надсилаємо фото через наш сервер до моделі Claude від Anthropic, яка розпізнає "
-                    + "інгредієнти й оцінює порції. Ми не зберігаємо фото на наших серверах.",
-                ru: "Мы отправляем фото через наш сервер в модель Claude от Anthropic, которая распознаёт "
-                    + "ингредиенты и оценивает порции. Мы не храним фото на наших серверах.",
-                es: "Enviamos la foto a través de nuestro servidor a Claude, un modelo de IA de Anthropic, que "
-                    + "reconoce los ingredientes y estima las porciones. No guardamos la foto en nuestros servidores."
+                pl: "Zdjęcie trafia przez nasz serwer do modelu Claude firmy Anthropic, który rozpoznaje składniki i "
+                    + "ocenia wielkość porcji. Nie zapisujemy zdjęć na naszych serwerach.",
+                en: "Your photo goes through our server to Claude, an AI model by Anthropic, which recognizes the "
+                    + "ingredients and estimates the portions. We don't store photos on our servers.",
+                uk: "Фото йде через наш сервер до моделі Claude від Anthropic, яка впізнає інгредієнти й оцінює "
+                    + "розмір порцій. Ми не зберігаємо фото на наших серверах.",
+                ru: "Фото идёт через наш сервер в модель Claude от Anthropic, которая узнаёт ингредиенты и оценивает "
+                    + "размер порций. Мы не храним фото на наших серверах.",
+                es: "La foto pasa por nuestro servidor a Claude, un modelo de IA de Anthropic, que reconoce los "
+                    + "ingredientes y calcula las raciones. No guardamos fotos en nuestros servidores."
             )
         ),
         FAQItem(
@@ -181,6 +181,6 @@ struct HelpFAQSheet: View {
     }
 
     private var writeToUsText: String {
-        TL(pl: "Napisz do nas", en: "Write to us", uk: "Напишіть нам", ru: "Напишите нам", es: "Escríbenos")
+        TL(pl: "Napisz do nas", en: "Write to us", uk: "Напиши нам", ru: "Напиши нам", es: "Escríbenos")
     }
 }

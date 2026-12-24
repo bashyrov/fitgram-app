@@ -37,7 +37,7 @@ struct FriendProfileView: View {
 
         var label: String {
             switch self {
-            case .posts: return TL(pl: "Posty", en: "Posts", uk: "Пости", ru: "Посты", es: "Posts")
+            case .posts: return TL(pl: "Posty", en: "Posts", uk: "Пости", ru: "Посты", es: "Publicaciones")
             case .stats: return L("Stats")
             case .goals: return L("Goals")
             case .activity: return L("Activity")

@@ -81,56 +81,56 @@ extension WeeklyDebrief {
         switch context.week.daysWithinCalorieGoal {
         case 6...:
             return TL(
-                pl: "Cudowny tydzień",
-                en: "Wonderful week",
+                pl: "Świetny tydzień",
+                en: "Amazing week",
                 uk: "Чудовий тиждень",
                 ru: "Отличная неделя",
-                es: "Semana excelente"
+                es: "Semana genial"
             )
         case 4...5:
             return TL(
-                pl: "Solidny tydzień",
+                pl: "Dobry tydzień",
                 en: "Solid week",
-                uk: "Сильний тиждень",
-                ru: "Сильная неделя",
-                es: "Semana sólida"
+                uk: "Гарний тиждень",
+                ru: "Хорошая неделя",
+                es: "Buena semana"
             )
         case 2...3:
             return TL(
-                pl: "Mieszany tydzień",
-                en: "Mixed week",
-                uk: "Нерівний тиждень",
-                ru: "Неровная неделя",
-                es: "Semana mixta"
+                pl: "Tydzień w kratkę",
+                en: "A bit of a mixed week",
+                uk: "Тиждень вийшов різним",
+                ru: "Неделя вышла разной",
+                es: "Semana irregular"
             )
         default:
             return TL(
-                pl: "Spróbujmy łapać rytm",
-                en: "Let's catch the rhythm",
-                uk: "Повертаємо ритм",
-                ru: "Возвращаем ритм",
-                es: "Vamos a recuperar el ritmo"
+                pl: "Łapiemy rytm",
+                en: "Let's find a rhythm",
+                uk: "Входимо в ритм",
+                ru: "Входим в ритм",
+                es: "Vamos cogiendo el ritmo"
             )
         }
     }
 
     private static var proteinDaysCaption: String {
         TL(
-            pl: "z 7 dni z domkniętym białkiem",
+            pl: "z 7 dni z normą białka",
             en: "of 7 days hitting protein",
-            uk: "з 7 днів із виконаним білком",
-            ru: "из 7 дней с выполненным белком",
-            es: "de 7 días cumpliendo proteína"
+            uk: "із 7 днів із нормою білка",
+            ru: "из 7 дней с нормой белка",
+            es: "de 7 días con la proteína cumplida"
         )
     }
 
     private static var calorieDaysCaption: String {
         TL(
-            pl: "z 7 dni w celu kalorii",
-            en: "of 7 days in calorie target",
-            uk: "з 7 днів у цілі калорій",
-            ru: "из 7 дней в цели калорий",
-            es: "de 7 días dentro del objetivo"
+            pl: "z 7 dni w normie kalorii",
+            en: "of 7 days on calorie goal",
+            uk: "із 7 днів у нормі калорій",
+            ru: "из 7 дней в норме калорий",
+            es: "de 7 días con las calorías en su punto"
         )
     }
 
@@ -143,8 +143,8 @@ extension WeeklyDebrief {
                 kind: .avgCalories,
                 value: "\(Int(calorieAvg)) kcal",
                 caption: TL(
-                    pl: "średnio dziennie", en: "daily average", uk: "у середньому за день", ru: "в среднем за день",
-                    es: "promedio diario")
+                    pl: "średnio na dzień", en: "a day on average", uk: "у середньому на день", ru: "в среднем в день",
+                    es: "al día de media")
             ),
             Stat(
                 kind: .calorieDaysOnTarget,
@@ -167,21 +167,21 @@ extension WeeklyDebrief {
                 kind: .currentStreak,
                 value: "\(context.streak.current)",
                 caption: TL(
-                    pl: "dzień serii", en: "day of streak", uk: "день серії", ru: "день серии", es: "día de racha")
+                    pl: "dzień z rzędu", en: "day streak", uk: "день поспіль", ru: "день подряд", es: "día seguido")
             ),
             Stat(
                 kind: .avgWater,
                 value: "\(Int(waterAvg)) ml",
                 caption: TL(
-                    pl: "średnio wody", en: "average water", uk: "середньо води", ru: "в среднем воды",
-                    es: "agua promedio")
+                    pl: "wody średnio", en: "water on average", uk: "води в середньому", ru: "воды в среднем",
+                    es: "de agua de media")
             ),
             Stat(
                 kind: .workoutMinutes,
                 value: "\(workoutMinutes) min",
                 caption: TL(
-                    pl: "trening w tym tygodniu", en: "training this week", uk: "тренування цього тижня",
-                    ru: "тренировки за неделю", es: "entreno esta semana")
+                    pl: "treningów w tym tygodniu", en: "of training this week", uk: "тренувань цього тижня",
+                    ru: "тренировок на этой неделе", es: "de entrenamiento esta semana")
             ),
         ]
     }
@@ -204,13 +204,13 @@ extension WeeklyDebrief {
             body = String.localizedStringWithFormat(
                 TL(
                     pl:
-                        "Waga spadła o %@ w 30 dni. Jeśli energia jest stabilna, tempo wygląda sensownie, nie chaotycznie.",
+                        "W 30 dni waga spadła o %@. Jeśli masz energię, to dobre tempo.",
                     en:
-                        "Weight moved down by %@ over 30 days. If energy is stable, this pace looks useful, not chaotic.",
+                        "You're down %@ in 30 days. If your energy is good, so is the pace.",
                     uk:
-                        "Вага знизилась на %@ за 30 днів. Якщо енергія стабільна, темп виглядає корисним, не хаотичним.",
-                    ru: "Вес снизился на %@ за 30 дней. Если энергия стабильна, темп выглядит полезным, не хаотичным.",
-                    es: "El peso bajó %@ en 30 días. Si la energía está estable, el ritmo parece útil, no caótico."
+                        "Мінус %@ за 30 днів. Якщо сил вистачає, темп хороший.",
+                    ru: "Минус %@ за 30 дней. Если сил хватает, темп хороший.",
+                    es: "Has bajado %@ en 30 días. Si tienes energía, el ritmo es bueno."
                 ),
                 formatKg(abs(delta))
             )
@@ -218,31 +218,37 @@ extension WeeklyDebrief {
             body = String.localizedStringWithFormat(
                 TL(
                     pl:
-                        "Waga wzrosła o %@ w 30 dni. Przy masie to może być OK; przy redukcji sprawdzamy kalorie i weekendy.",
+                        "W 30 dni waga wzrosła o %@. Jeśli budujesz masę, to w porządku. Jeśli chudniesz, sprawdź "
+                        + "kalorie i weekendy.",
                     en:
-                        "Weight moved up by %@ over 30 days. For gain this can be fine; for loss we look at calories and weekends.",
+                        "You're up %@ in 30 days. Fine if you're bulking. If you're losing weight, check your "
+                        + "calories and weekends.",
                     uk:
-                        "Вага зросла на %@ за 30 днів. Для набору це може бути добре; для схуднення дивимось калорії та вихідні.",
+                        "Плюс %@ за 30 днів. Якщо набираєш масу — усе гаразд. Якщо худнеш, перевір калорії та "
+                        + "вихідні.",
                     ru:
-                        "Вес вырос на %@ за 30 дней. Для набора это может быть нормально; для похудения смотрим калории и выходные.",
+                        "Плюс %@ за 30 дней. Если набираешь массу — всё в порядке. Если худеешь, проверь калории и "
+                        + "выходные.",
                     es:
-                        "El peso subió %@ en 30 días. Para ganar puede estar bien; para perder revisamos calorías y fines de semana."
+                        "Has subido %@ en 30 días. Si buscas ganar masa, bien. Si quieres bajar, revisa las calorías "
+                        + "y los fines de semana."
                 ),
                 formatKg(delta)
             )
         } else {
             body = TL(
-                pl: "Waga jest głównie stabilna. To znaczy, że średnia kalorii jest blisko utrzymania.",
-                en: "Weight is mostly stable. That means the weekly calorie average is close to maintenance.",
-                uk: "Вага здебільшого стабільна. Це означає, що середні калорії близькі до підтримки.",
-                ru: "Вес в основном стабилен. Это значит, что средние калории близки к поддержанию.",
-                es: "El peso está bastante estable. Eso significa que el promedio calórico está cerca de mantenimiento."
+                pl: "Waga stoi w miejscu, czyli jesz mniej więcej tyle, ile spalasz.",
+                en: "Your weight is steady, so you're eating about as much as you burn.",
+                uk: "Вага стоїть на місці — тобто ти їси приблизно стільки, скільки витрачаєш.",
+                ru: "Вес стоит на месте — то есть ты ешь примерно столько, сколько тратишь.",
+                es: "Tu peso se mantiene, así que comes más o menos lo que gastas."
             )
         }
         return Section(
             id: "weight",
             title: TL(
-                pl: "Sygnał wagi", en: "Weight signal", uk: "Сигнал ваги", ru: "Сигнал веса", es: "Señal de peso"),
+                pl: "Co mówi waga", en: "What your weight says", uk: "Що показує вага", ru: "Что показывает вес",
+                es: "Qué dice tu peso"),
             body: body,
             symbol: "scalemass.fill"
         )
@@ -253,15 +259,15 @@ extension WeeklyDebrief {
         let body = String.localizedStringWithFormat(
             TL(
                 pl:
-                    "Średnie spożycie to %lld kcal. %lld z 7 dni było blisko celu, więc tydzień był dość przewidywalny.",
+                    "Średnio %lld kcal dziennie. %lld z 7 dni wyszło blisko celu.",
                 en:
-                    "Average intake was %lld kcal. %lld of 7 days landed close to your target, which shows how predictable the week was.",
+                    "You averaged %lld kcal a day. %lld of 7 days were close to your goal.",
                 uk:
-                    "Середнє споживання: %lld ккал. %lld із 7 днів були близько до цілі, це показує передбачуваність тижня.",
+                    "У середньому %lld ккал на день. %lld із 7 днів — близько до норми.",
                 ru:
-                    "Среднее потребление: %lld ккал. %lld из 7 дней были близко к цели, это показывает предсказуемость недели.",
+                    "В среднем %lld ккал в день. %lld из 7 дней — близко к норме.",
                 es:
-                    "La media fue de %lld kcal. %lld de 7 días quedaron cerca del objetivo, señal de una semana predecible."
+                    "De media, %lld kcal al día. %lld de 7 días cerca de tu objetivo."
             ),
             avg,
             context.week.daysWithinCalorieGoal
@@ -281,11 +287,11 @@ extension WeeklyDebrief {
             body = String.localizedStringWithFormat(
                 TL(
                     pl:
-                        "Białko średnio wyniosło %lld g i cel był domknięty przez %lld dni. To najmocniejsza część tygodnia.",
-                    en: "Protein averaged %lld g and hit target on %lld days. This is the strongest part of the week.",
-                    uk: "Білок у середньому: %lld г, ціль виконана %lld днів. Це найсильніша частина тижня.",
-                    ru: "Белок в среднем: %lld г, цель выполнена %lld дней. Это самая сильная часть недели.",
-                    es: "La proteína promedió %lld g y cumpliste %lld días. Es la parte más fuerte de la semana."
+                        "Średnio %lld g białka, norma osiągnięta w %lld dni. To poszło Ci najlepiej.",
+                    en: "%lld g of protein on average, goal hit on %lld days. This went best.",
+                    uk: "У середньому %lld г білка, днів із нормою: %lld. Це вдалося найкраще.",
+                    ru: "В среднем %lld г белка, дней с нормой: %lld. Это получилось лучше всего.",
+                    es: "%lld g de proteína de media, objetivo cumplido %lld días. Es lo que mejor te ha ido."
                 ),
                 avg,
                 context.week.daysHittingProteinGoal
@@ -293,11 +299,11 @@ extension WeeklyDebrief {
         } else {
             body = String.localizedStringWithFormat(
                 TL(
-                    pl: "Białko średnio wyniosło %lld g. Najprostsza poprawka: włóż 25-35 g do pierwszego posiłku.",
-                    en: "Protein averaged %lld g. The main fix is simple: put 25-35 g into the first meal.",
-                    uk: "Білок у середньому: %lld г. Найпростіша правка: додай 25-35 г у перший прийом їжі.",
-                    ru: "Белок в среднем: %lld г. Самая простая правка: добавь 25-35 г в первый прием пищи.",
-                    es: "La proteína promedió %lld g. La mejora simple: pon 25-35 g en la primera comida."
+                    pl: "Średnio %lld g białka. Zjedz 25-35 g już w pierwszym posiłku, a będzie lepiej.",
+                    en: "%lld g of protein on average. Get 25-35 g into your first meal and it'll go up.",
+                    uk: "У середньому %lld г білка. З'їдай 25-35 г уже зранку — і стане краще.",
+                    ru: "В среднем %lld г белка. Съедай 25-35 г уже утром — и станет лучше.",
+                    es: "%lld g de proteína de media. Toma 25-35 g ya en la primera comida y mejorará."
                 ),
                 avg
             )
@@ -315,12 +321,12 @@ extension WeeklyDebrief {
         let body = String.localizedStringWithFormat(
             TL(
                 pl:
-                    "Woda średnio wyniosła %lld ml. Jeśli wieczorem ciągnie do przekąsek, przenieś jedną szklankę wcześniej.",
-                en: "Water averaged %lld ml. If evenings feel snacky, move one glass earlier in the day.",
-                uk: "Вода в середньому: %lld мл. Якщо ввечері тягне до перекусів, перенеси одну склянку на раніше.",
+                    "Średnio %lld ml wody. Jeśli wieczorem ciągnie Cię do przekąsek, pij więcej w ciągu dnia.",
+                en: "%lld ml of water on average. If you snack in the evenings, drink more during the day.",
+                uk: "У середньому %lld мл води. Якщо ввечері тягне перекусити, пий більше вдень.",
                 ru:
-                    "Вода в среднем: %lld мл. Если вечером тянет к перекусам, перенеси один стакан на более раннее время.",
-                es: "El agua promedió %lld ml. Si por la noche aparecen antojos, mueve un vaso a más temprano."
+                    "В среднем %lld мл воды. Если вечером тянет перекусить, пей больше днём.",
+                es: "%lld ml de agua de media. Si por la noche te da por picar, bebe más durante el día."
             ),
             avg
         )
@@ -340,31 +346,28 @@ extension WeeklyDebrief {
             ? String.localizedStringWithFormat(
                 TL(
                     pl:
-                        "Trening dodał %lld min i około %lld spalonych kcal. Używamy tego jako kontekstu, nie jako presji na dojadanie.",
+                        "Treningi: %lld minut i około %lld kcal. Nie musisz ich od razu „odjadać”.",
                     en:
-                        "Training added %lld minutes and about %lld kcal burned. We use it as context, not as permission to chase food.",
+                        "Workouts: %lld minutes and about %lld kcal. No need to eat them back.",
                     uk:
-                        "Тренування додали %lld хв і близько %lld спалених ккал. Це контекст, а не дозвіл наздоганяти їжею.",
+                        "Тренування: %lld хв і близько %lld ккал. Не обов'язково їх одразу «від'їдати».",
                     ru:
-                        "Тренировки добавили %lld мин и около %lld сожженных ккал. Это контекст, а не повод догонять едой.",
+                        "Тренировки: %lld мин и около %lld ккал. Не обязательно сразу их «отъедать».",
                     es:
-                        """
-                        El entrenamiento añadió %lld min y unas %lld kcal quemadas. Lo usamos como contexto, no como permiso para \
-                        perseguir comida.
-                        """
+                        "Entrenamientos: %lld minutos y unas %lld kcal. No hace falta «recuperarlas» comiendo."
                 ),
                 minutes,
                 kcal
             )
             : TL(
                 pl:
-                    "W tym tygodniu nie zapisano treningów. Nawet dwa krótkie spacery ułatwią kalorie w następnym tygodniu.",
-                en: "No workouts were logged this week. Even two short walks would make next week's calories easier.",
-                uk: "Цього тижня тренувань не було. Навіть дві короткі прогулянки полегшать калорії наступного тижня.",
+                    "W tym tygodniu bez treningów. Już dwa krótkie spacery zrobią różnicę.",
+                en: "No workouts this week. Even two short walks make a difference.",
+                uk: "Цього тижня без тренувань. Навіть дві короткі прогулянки щось змінять.",
                 ru:
-                    "На этой неделе тренировок не было. Даже две короткие прогулки упростят калории на следующей неделе.",
+                    "На этой неделе без тренировок. Даже две короткие прогулки уже помогут.",
                 es:
-                    "No se registraron entrenos esta semana. Incluso dos paseos cortos harán más fáciles las calorías de la próxima."
+                    "Esta semana sin entrenamientos. Con dos paseos cortos ya se nota."
             )
         return Section(
             id: "training",
@@ -379,22 +382,24 @@ extension WeeklyDebrief {
         let foodText =
             foods.isEmpty
             ? TL(
-                pl: "Brak powtarzających się posiłków", en: "No repeating meals yet", uk: "Повторюваних страв ще немає",
-                ru: "Повторяющихся блюд пока нет", es: "Aún no hay comidas repetidas")
+                pl: "Na razie nic się nie powtarza", en: "No repeats yet", uk: "Поки нічого не повторюється",
+                ru: "Пока ничего не повторяется", es: "Aún no se repite nada")
             : foods
         let body = String.localizedStringWithFormat(
             TL(
-                pl: "Powtarzające się posiłki: %@. To pomaga: stabilne dania ułatwiają przewidywanie kalorii.",
-                en: "Repeating foods: %@. This is useful: stable meals make calories easier to predict.",
-                uk: "Повторювані страви: %@. Це корисно: стабільна їжа робить калорії передбачуванішими.",
-                ru: "Повторяющиеся блюда: %@. Это полезно: стабильная еда делает калории предсказуемее.",
-                es: "Comidas repetidas: %@. Es útil: comidas estables hacen más predecibles las calorías."
+                pl: "Najczęściej jesz: %@. To dobrze, łatwiej wtedy przewidzieć kalorie.",
+                en: "You eat these most: %@. That's good, it makes calories easier to predict.",
+                uk: "Найчастіше ти їси: %@. Це добре — легше передбачити калорії.",
+                ru: "Чаще всего ты ешь: %@. Это хорошо — проще предсказать калории.",
+                es: "Lo que más comes: %@. Está bien, así es más fácil calcular las calorías."
             ),
             foodText
         )
         return Section(
             id: "pattern",
-            title: TL(pl: "Wzorzec", en: "Pattern", uk: "Патерн", ru: "Паттерн", es: "Patrón"),
+            title: TL(
+                pl: "Co się powtarza", en: "What repeats", uk: "Що повторюється", ru: "Что повторяется",
+                es: "Lo que se repite"),
             body: body,
             symbol: "point.3.connected.trianglepath.dotted"
         )
@@ -405,51 +410,58 @@ extension WeeklyDebrief {
         if context.week.daysHittingProteinGoal < 5 {
             rules.append(
                 TL(
-                    pl: "Zacznij pierwszy posiłek od 25-35 g białka.", en: "Start the first meal with 25-35 g protein.",
-                    uk: "Почни перший прийом із 25-35 г білка.", ru: "Начни первый прием с 25-35 г белка.",
-                    es: "Empieza la primera comida con 25-35 g de proteína."))
+                    pl: "Zjedz 25-35 g białka już w pierwszym posiłku.",
+                    en: "Get 25-35 g of protein into your first meal.",
+                    uk: "З'їдай 25-35 г білка вже в перший прийом їжі.",
+                    ru: "Съедай 25-35 г белка уже в первый приём пищи.",
+                    es: "Toma 25-35 g de proteína ya en la primera comida."))
         } else {
             rules.append(
                 TL(
-                    pl: "Trzymaj białko stabilnie; nie komplikuj.",
-                    en: "Keep protein stable; do not overcomplicate it.", uk: "Тримай білок стабільно; не ускладнюй.",
-                    ru: "Держи белок стабильно; не усложняй.", es: "Mantén estable la proteína; no lo compliques."))
+                    pl: "Z białkiem jest dobrze, nic nie zmieniaj.",
+                    en: "Protein is on point, keep doing what you're doing.",
+                    uk: "З білком усе добре, нічого не змінюй.",
+                    ru: "С белком всё хорошо, ничего не меняй.", es: "Con la proteína vas bien, no cambies nada."))
         }
         if context.week.daysWithinCalorieGoal < 4 {
             rules.append(
                 TL(
-                    pl: "Celuj w nudny zakres kalorii, nie w idealne dni.",
-                    en: "Aim for a boring calorie range, not perfect days.",
-                    uk: "Цілься в спокійний діапазон калорій, не в ідеальні дні.",
-                    ru: "Целься в спокойный диапазон калорий, не в идеальные дни.",
-                    es: "Busca un rango calórico aburrido, no días perfectos."))
+                    pl: "Nie goń za idealnymi dniami, trzymaj się mniej więcej celu.",
+                    en: "Don't chase perfect days, just stay near your goal.",
+                    uk: "Не женися за ідеальними днями, просто тримайся близько до норми.",
+                    ru: "Не гонись за идеальными днями, просто держись близко к норме.",
+                    es: "No busques días perfectos, quédate cerca de tu objetivo."))
         } else {
             rules.append(
                 TL(
-                    pl: "Powtórz dni, które były blisko celu.", en: "Repeat the days that landed close to target.",
-                    uk: "Повтори дні, які були близько до цілі.", ru: "Повтори дни, которые были близко к цели.",
-                    es: "Repite los días que quedaron cerca del objetivo."))
+                    pl: "Powtórz to, co było w dni bliskie celu.",
+                    en: "Repeat what you ate on the days close to your goal.",
+                    uk: "Повтори те, що було в дні, близькі до норми.",
+                    ru: "Повтори то, что было в дни, близкие к норме.",
+                    es: "Repite lo que comiste los días que estuviste cerca."))
         }
         if average(context.week.dailyWaterMl.map(Double.init)) < Double(context.goals.waterGoalMl) * 0.75 {
             rules.append(
                 TL(
-                    pl: "Dodaj jedną szklankę wody przed obiadem.", en: "Move one extra glass of water before lunch.",
-                    uk: "Додай одну склянку води до обіду.", ru: "Добавь один стакан воды до обеда.",
-                    es: "Añade un vaso extra de agua antes de comer."))
+                    pl: "Wypij jedną szklankę wody więcej przed obiadem.",
+                    en: "Drink one more glass of water before lunch.",
+                    uk: "Випивай на одну склянку води більше до обіду.",
+                    ru: "Выпивай на один стакан воды больше до обеда.",
+                    es: "Bebe un vaso de agua más antes de comer."))
         } else if context.week.workoutMinutes.reduce(0, +) == 0 {
             rules.append(
                 TL(
-                    pl: "Dodaj dwa 20-minutowe spacery przed końcem tygodnia.",
-                    en: "Add two 20-minute walks before the week ends.",
-                    uk: "Додай дві 20-хвилинні прогулянки до кінця тижня.",
-                    ru: "Добавь две 20-минутные прогулки до конца недели.",
-                    es: "Añade dos paseos de 20 minutos antes de acabar la semana."))
+                    pl: "Zrób jeszcze dwa 20-minutowe spacery w tym tygodniu.",
+                    en: "Fit in two more 20-minute walks this week.",
+                    uk: "Вийди ще на дві 20-хвилинні прогулянки цього тижня.",
+                    ru: "Сходи ещё на две 20-минутные прогулки на этой неделе.",
+                    es: "Da dos paseos más de 20 minutos esta semana."))
         } else {
             rules.append(
                 TL(
-                    pl: "Trzymaj ruch lekki i powtarzalny.", en: "Keep movement light and repeatable.",
-                    uk: "Тримай рух легким і повторюваним.", ru: "Держи движение легким и повторяемым.",
-                    es: "Mantén el movimiento ligero y repetible."))
+                    pl: "Ruszaj się lekko, ale regularnie.", en: "Move a little, but often.",
+                    uk: "Рухайся потроху, але регулярно.", ru: "Двигайся понемногу, но регулярно.",
+                    es: "Muévete poco, pero a menudo."))
         }
         return Array(rules.prefix(3))
     }

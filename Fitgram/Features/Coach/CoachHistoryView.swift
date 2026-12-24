@@ -50,11 +50,11 @@ struct CoachHistoryView: View {
                         sub: logs.isEmpty
                             ? nil
                             : TL(
-                                pl: "Wszystkie tygodniowe podsumowania w jednym miejscu.",
-                                en: "All weekly summaries in one place.",
-                                uk: "Усі тижневі підсумки в одному місці.",
-                                ru: "Все недельные итоги в одном месте.",
-                                es: "Todos los resúmenes semanales en un solo lugar.")
+                                pl: "Tu znajdziesz wszystkie podsumowania tygodnia.",
+                                en: "All your weekly summaries are here.",
+                                uk: "Тут усі твої підсумки тижня.",
+                                ru: "Здесь все твои итоги недели.",
+                                es: "Aquí están todos tus resúmenes semanales.")
                     )
                     if logs.isEmpty {
                         empty

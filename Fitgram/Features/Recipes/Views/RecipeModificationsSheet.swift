@@ -162,6 +162,6 @@ struct RecipeModificationsSheet: View {
     }
 
     private var suggestionsTitle: String {
-        TL(pl: "Sugestie", en: "Suggestions", uk: "Пропозиції", ru: "Предложения", es: "Sugerencias")
+        TL(pl: "Podpowiedzi", en: "Suggestions", uk: "Підказки", ru: "Подсказки", es: "Sugerencias")
     }
 }

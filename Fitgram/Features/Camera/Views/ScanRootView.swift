@@ -122,7 +122,7 @@ struct ScanRootView: View {
     private var splash: some View {
         VStack(spacing: 0) {
             AddFlowNavBar(
-                title: TL(pl: "Uprawnienia", en: "Permissions", uk: "Дозволи", ru: "Разрешения", es: "Permisos"),
+                title: TL(pl: "Dostęp", en: "Access", uk: "Дозвіл", ru: "Доступ", es: "Acceso"),
                 onLeft: dismiss
             )
             HStack(spacing: 12) {
@@ -147,7 +147,7 @@ struct ScanRootView: View {
         guard let cap = entitlementsStore?.current.aiActionsPerWeek,
             let remaining = usageMeter?.remaining(.photoScan, cap: cap)
         else { return nil }
-        let week = TL(pl: "w tym tyg.", en: "this week", uk: "цього тижня", ru: "на неделе", es: "esta semana")
+        let week = TL(pl: "w tym tyg.", en: "this week", uk: "цього тижня", ru: "на этой неделе", es: "esta semana")
         return "AI · \(remaining) / \(cap) " + week
     }
 

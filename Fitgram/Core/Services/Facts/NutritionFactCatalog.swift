@@ -1481,18 +1481,22 @@ private struct GeneratedFactScenario {
         [
             .init(
                 slug: "loss", category: .weightLoss, icon: "📉",
-                title: TL(pl: "Redukcja", en: "Weight loss", uk: "Схуднення", ru: "Похудение", es: "Pérdida de peso"),
+                title: TL(pl: "Chudnięcie", en: "Weight loss", uk: "Схуднення", ru: "Похудение", es: "Pérdida de peso"),
                 followUp: TL(
                     pl:
-                        "W redukcji wspiera to deficyt bez utraty sytości. Wybierz jedną małą zmianę i sprawdź ją przez 3 dni.",
+                        "Przy chudnięciu pomaga to jeść mniej, ale bez głodu. Wybierz jedną małą zmianę na 3 dni.",
                     en:
-                        "For weight loss, this supports a deficit without losing satiety. Pick one small change and test it for 3 days.",
+                        "When losing weight, this helps you eat less without going hungry. Pick one small change for "
+                        + "3 days.",
                     uk:
-                        "Під час схуднення це підтримує дефіцит без втрати ситості. Обери одну малу зміну й перевір її 3 дні.",
+                        "Під час схуднення це допомагає їсти менше й не голодувати. Обери одну маленьку зміну на 3 "
+                        + "дні.",
                     ru:
-                        "При похудении это помогает держать дефицит без потери сытости. Выбери одно маленькое изменение и проверь его 3 дня.",
+                        "При похудении это помогает есть меньше и не голодать. Выбери одно маленькое изменение на 3 "
+                        + "дня.",
                     es:
-                        "Para perder peso, ayuda a mantener déficit sin perder saciedad. Elige un cambio pequeño y pruébalo 3 días."
+                        "Para perder peso, ayuda a comer menos sin pasar hambre. Elige un cambio pequeño durante 3 "
+                        + "días."
                 )
             ),
             .init(
@@ -1501,27 +1505,31 @@ private struct GeneratedFactScenario {
                     pl: "Budowanie masy", en: "Weight gain", uk: "Набір маси", ru: "Набор массы", es: "Ganar masa"),
                 followUp: TL(
                     pl:
-                        "Przy budowaniu masy wspiera to nadwyżkę bez przypadkowego przejadania. Testuj zmianę przez 3 dni.",
-                    en: "For gaining, this supports a surplus without random overeating. Test the change for 3 days.",
-                    uk: "Для набору це підтримує профіцит без випадкового переїдання. Перевір зміну 3 дні.",
-                    ru: "При наборе это помогает держать профицит без случайного переедания. Проверь изменение 3 дня.",
-                    es: "Para ganar masa, apoya el superávit sin comer de más por accidente. Pruébalo 3 días."
+                        "Przy budowaniu masy pomaga to jeść więcej, ale bez obżarstwa. Spróbuj przez 3 dni.",
+                    en: "When bulking, this helps you eat more without overdoing it. Try it for 3 days.",
+                    uk: "Під час набору маси це допомагає їсти більше, але не переїдати. Спробуй 3 дні.",
+                    ru: "При наборе массы это помогает есть больше, но не переедать. Попробуй 3 дня.",
+                    es: "Para ganar masa, ayuda a comer más sin pasarte. Pruébalo 3 días."
                 )
             ),
             .init(
                 slug: "maintain", category: .calories, icon: "⚖️",
-                title: TL(pl: "Utrzymanie", en: "Maintenance", uk: "Утримання", ru: "Удержание", es: "Mantenimiento"),
+                title: TL(
+                    pl: "Utrzymanie wagi", en: "Maintaining weight", uk: "Підтримка ваги", ru: "Поддержание веса",
+                    es: "Mantener el peso"),
                 followUp: TL(
                     pl:
-                        "W utrzymaniu pomaga to zachować stabilny rytm bez tygodniowych wahań. Wybierz prosty rytuał i trzymaj go 3 dni.",
+                        "Dzięki temu waga mniej skacze z tygodnia na tydzień. Wybierz jeden prosty nawyk i trzymaj "
+                        + "się go 3 dni.",
                     en:
-                        "For maintenance, this keeps your rhythm stable without weekly swings. Pick one simple ritual and keep it for 3 days.",
+                        "This keeps your weight from swinging week to week. Pick one simple habit and stick to it "
+                        + "for 3 days.",
                     uk:
-                        "Для утримання це допомагає тримати стабільний ритм без тижневих гойдалок. Обери простий ритуал на 3 дні.",
+                        "Так вага менше стрибає з тижня на тиждень. Обери одну просту звичку й тримайся її 3 дні.",
                     ru:
-                        "Для удержания это помогает держать стабильный ритм без недельных качелей. Выбери простой ритуал на 3 дня.",
+                        "Так вес меньше скачет от недели к неделе. Выбери одну простую привычку и держись её 3 дня.",
                     es:
-                        "En mantenimiento, ayuda a mantener un ritmo estable. Elige un ritual sencillo y mantenlo 3 días."
+                        "Así el peso oscila menos de una semana a otra. Elige un hábito sencillo y mantenlo 3 días."
                 )
             ),
             .init(
@@ -1529,25 +1537,31 @@ private struct GeneratedFactScenario {
                 title: TL(pl: "Białko", en: "Protein", uk: "Білок", ru: "Белок", es: "Proteína"),
                 followUp: TL(
                     pl:
-                        "Ten ruch wspiera sytość i ochronę mięśni. Najlepiej działa, gdy powtarzasz go w dwóch posiłkach dziennie.",
-                    en: "This supports satiety and muscle retention. It works best when repeated in two meals a day.",
-                    uk: "Це підтримує ситість і збереження м'язів. Найкраще працює у двох прийомах їжі на день.",
-                    ru: "Это поддерживает сытость и сохранение мышц. Лучше всего работает в двух приёмах пищи в день.",
-                    es: "Esto apoya la saciedad y el mantenimiento muscular. Funciona mejor en dos comidas al día."
+                        "To daje sytość i chroni mięśnie. Najlepiej działa, gdy robisz to w dwóch posiłkach "
+                        + "dziennie.",
+                    en: "It keeps you full and protects your muscles. Works best at two meals a day.",
+                    uk: "Це дає ситість і береже м'язи. Найкраще працює двічі на день.",
+                    ru: "Это даёт сытость и бережёт мышцы. Лучше всего работает дважды в день.",
+                    es: "Te sacia y protege los músculos. Funciona mejor en dos comidas al día."
                 )
             ),
             .init(
                 slug: "training", category: .training, icon: "💪",
                 title: TL(pl: "Trening", en: "Training", uk: "Тренування", ru: "Тренировки", es: "Entrenamiento"),
                 followUp: TL(
-                    pl: "W treningu wspiera to energię i regenerację. Nie musi być idealnie, ważna jest powtarzalność.",
+                    pl:
+                        "To dodaje energii na trening i pomaga po nim odpocząć. Nie musi być idealnie, ważne, żeby regularnie.",
                     en:
-                        "For training, this supports energy and recovery. It does not need to be perfect; consistency matters.",
-                    uk: "Для тренувань це підтримує енергію й відновлення. Не треба ідеально, важлива повторюваність.",
+                        "It gives you energy to train and helps you recover. It doesn't have to be perfect, just "
+                        + "regular.",
+                    uk:
+                        "Це дає енергію на тренування й допомагає відновитися. Не мусить бути ідеально, головне — регулярно.",
                     ru:
-                        "Для тренировок это поддерживает энергию и восстановление. Не нужно идеально, важна повторяемость.",
+                        "Это даёт энергию на тренировку и помогает восстановиться. Не обязательно идеально, главное "
+                        + "— регулярно.",
                     es:
-                        "Para entrenar, ayuda con energía y recuperación. No hace falta perfección, importa la constancia."
+                        "Te da energía para entrenar y ayuda a recuperarte. No tiene que ser perfecto, solo "
+                        + "constante."
                 )
             ),
             .init(
@@ -1555,15 +1569,17 @@ private struct GeneratedFactScenario {
                 title: TL(pl: "Nawyki", en: "Habits", uk: "Звички", ru: "Привычки", es: "Hábitos"),
                 followUp: TL(
                     pl:
-                        "W nawykach wspiera to konsekwencję bez presji. Małe decyzje wygrywają, gdy są łatwe do powtórzenia.",
+                        "Tak łatwiej wyrobić nawyk bez presji. Małe kroki działają, bo łatwo je powtarzać.",
                     en:
-                        "For habits, this supports consistency without pressure. Small decisions win when they are easy to repeat.",
+                        "This makes habits stick without pressure. Small steps work because they're easy to repeat.",
                     uk:
-                        "Для звичок це підтримує сталість без тиску. Малі рішення перемагають, коли їх легко повторити.",
+                        "Так легше виробити звичку без тиску. Маленькі кроки працюють, бо їх легко повторювати.",
                     ru:
-                        "Для привычек это поддерживает регулярность без давления. Маленькие решения побеждают, когда их легко повторять.",
+                        "Так проще выработать привычку без давления. Маленькие шаги работают, потому что их легко "
+                        + "повторять.",
                     es:
-                        "Para hábitos, apoya la constancia sin presión. Las decisiones pequeñas ganan cuando son fáciles de repetir."
+                        "Así es más fácil crear un hábito sin presión. Los pasos pequeños funcionan porque son "
+                        + "fáciles de repetir."
                 )
             ),
         ]
@@ -1585,143 +1601,162 @@ private struct GeneratedFactMove {
                     es: "empieza por la primera comida"),
                 body: TL(
                     pl:
-                        "Pierwszy posiłek ustawia apetyt na resztę dnia. Połącz 25-35 g białka, porcję błonnika i wodę.",
+                        "Od pierwszego posiłku zależy apetyt na cały dzień. Zjedz 25-35 g białka, coś z błonnikiem i "
+                        + "wypij wodę.",
                     en:
-                        "The first meal shapes appetite for the rest of the day. Combine 25-35 g protein, fiber and water.",
-                    uk: "Перший прийом їжі задає апетит на день. Поєднай 25-35 г білка, клітковину й воду.",
-                    ru: "Первый приём пищи задаёт аппетит на день. Соедини 25-35 г белка, клетчатку и воду.",
-                    es: "La primera comida marca el apetito del día. Combina 25-35 g de proteína, fibra y agua."
+                        "Your first meal sets your appetite for the day. Have 25-35 g of protein, some fiber and "
+                        + "water.",
+                    uk:
+                        "Від першої страви залежить апетит на весь день. З'їж 25-35 г білка, щось із клітковиною та випий води.",
+                    ru:
+                        "От первого приёма пищи зависит аппетит на весь день. Съешь 25-35 г белка, что-то с клетчаткой и выпей воды.",
+                    es:
+                        "La primera comida marca el apetito de todo el día. Toma 25-35 g de proteína, algo de fibra y agua."
                 )
             ),
             .init(
                 slug: "plate",
                 title: TL(
-                    pl: "ułóż talerz przed dodatkami", en: "build the plate before extras",
-                    uk: "збери тарілку до додатків", ru: "собери тарелку до добавок",
-                    es: "arma el plato antes de extras"),
+                    pl: "najpierw białko i warzywa", en: "protein and veg first",
+                    uk: "спершу білок і овочі", ru: "сначала белок и овощи",
+                    es: "primero proteína y verdura"),
                 body: TL(
                     pl:
-                        "Najpierw wybierz białko i warzywa, potem węglowodany i tłuszcz. Taka kolejność ułatwia trzymanie celu.",
+                        "Nałóż najpierw białko i warzywa, potem węglowodany i tłuszcz. Tak łatwiej nie przesadzić.",
                     en:
-                        "Choose protein and vegetables first, then carbs and fat. This order makes the target easier to hold.",
-                    uk: "Спочатку обери білок і овочі, потім вуглеводи й жири. Такий порядок допомагає тримати ціль.",
-                    ru: "Сначала выбери белок и овощи, потом углеводы и жиры. Такой порядок помогает держать цель.",
+                        "Put protein and veg on the plate first, then carbs and fat. It's easier not to overdo it.",
+                    uk: "Спочатку поклади білок і овочі, потім вуглеводи й жири. Так легше не переїсти.",
+                    ru: "Сначала положи белок и овощи, потом углеводы и жиры. Так проще не переесть.",
                     es:
-                        "Elige proteína y verduras primero, luego carbohidratos y grasa. Así es más fácil sostener el objetivo."
+                        "Sirve primero la proteína y la verdura, luego los carbohidratos y la grasa. Así es más "
+                        + "fácil no pasarse."
                 )
             ),
             .init(
                 slug: "portion",
                 title: TL(
-                    pl: "porcja ma być widoczna", en: "make the portion visible", uk: "зроби порцію видимою",
-                    ru: "сделай порцию видимой", es: "haz visible la porción"),
+                    pl: "nałóż porcję na talerz", en: "put it on a plate", uk: "поклади порцію на тарілку",
+                    ru: "положи порцию на тарелку", es: "sírvelo en un plato"),
                 body: TL(
-                    pl: "Najłatwiej kontrolować porcje, gdy jedzenie trafia na talerz zamiast prosto z opakowania.",
+                    pl: "Gdy jesz z talerza, a nie z opakowania, od razu widać, ile tego jest.",
                     en:
-                        "Portions are easier to control when food goes onto a plate instead of straight from the package.",
-                    uk: "Порції легше контролювати, коли їжа на тарілці, а не прямо з упаковки.",
-                    ru: "Порции легче контролировать, когда еда на тарелке, а не прямо из упаковки.",
-                    es: "Es más fácil controlar porciones cuando la comida va al plato y no directo del paquete."
+                        "When you eat from a plate, not the package, you can see how much there is.",
+                    uk: "Коли їси з тарілки, а не з упаковки, одразу видно, скільки там.",
+                    ru: "Когда ешь с тарелки, а не из упаковки, сразу видно, сколько там.",
+                    es: "Si comes del plato y no del paquete, ves enseguida cuánto hay."
                 )
             ),
             .init(
                 slug: "water",
                 title: TL(
-                    pl: "woda przed decyzją", en: "water before the decision", uk: "вода перед рішенням",
-                    ru: "вода перед решением", es: "agua antes de decidir"),
+                    pl: "najpierw szklanka wody", en: "a glass of water first", uk: "спершу склянка води",
+                    ru: "сначала стакан воды", es: "primero un vaso de agua"),
                 body: TL(
                     pl:
-                        "Głód i pragnienie często wyglądają podobnie. Szklanka wody i 10 minut przerwy pomaga odróżnić impuls od apetytu.",
+                        "Głód łatwo pomylić z pragnieniem. Wypij szklankę wody i odczekaj 10 minut. Jeśli nadal chce "
+                        + "Ci się jeść, zjedz.",
                     en:
-                        "Hunger and thirst often feel similar. A glass of water and 10 minutes helps separate impulse from appetite.",
+                        "It's easy to mistake thirst for hunger. Drink a glass of water and wait 10 minutes. Still "
+                        + "hungry? Eat.",
                     uk:
-                        "Голод і спрага часто схожі. Склянка води й 10 хвилин допомагають відрізнити імпульс від апетиту.",
-                    ru: "Голод и жажда часто похожи. Стакан воды и 10 минут помогают отличить импульс от аппетита.",
-                    es: "Hambre y sed se parecen. Un vaso de agua y 10 minutos separan impulso de apetito."
+                        "Голод легко сплутати зі спрагою. Випий склянку води й зачекай 10 хвилин. Досі хочеться їсти "
+                        + "— їж.",
+                    ru:
+                        "Голод легко спутать с жаждой. Выпей стакан воды и подожди 10 минут. Всё ещё хочется есть — ешь.",
+                    es:
+                        "Es fácil confundir la sed con el hambre. Bebe un vaso de agua y espera 10 minutos. ¿Sigues con hambre? Come."
                 )
             ),
             .init(
                 slug: "protein",
                 title: TL(
-                    pl: "dodaj białko do kotwicy", en: "anchor the meal with protein", uk: "закріпи прийом білком",
-                    ru: "закрепи приём пищи белком", es: "ancla la comida con proteína"),
+                    pl: "zacznij od białka", en: "start with protein", uk: "почни з білка",
+                    ru: "начни с белка", es: "empieza por la proteína"),
                 body: TL(
-                    pl: "Białko jest kotwicą posiłku. Gdy go brakuje, ten sam talerz szybciej przestaje sycić.",
-                    en: "Protein anchors a meal. Without it, the same plate stops satisfying sooner.",
-                    uk: "Білок є якорем прийому їжі. Без нього та сама тарілка насичує на коротший час.",
-                    ru: "Белок — якорь приёма пищи. Без него та же тарелка насыщает ненадолго.",
-                    es: "La proteína ancla la comida. Sin ella, el mismo plato sacia por menos tiempo."
+                    pl: "Bez białka głód wraca szybciej, nawet po takiej samej porcji.",
+                    en: "Without protein you get hungry sooner, even after the same portion.",
+                    uk: "Без білка швидше зголоднієш, навіть після такої самої порції.",
+                    ru: "Без белка быстрее проголодаешься, даже после такой же порции.",
+                    es: "Sin proteína vuelves a tener hambre antes, aunque comas la misma cantidad."
                 )
             ),
             .init(
                 slug: "fiber",
                 title: TL(
-                    pl: "błonnik robi objętość", en: "fiber adds volume", uk: "клітковина додає об'єм",
-                    ru: "клетчатка даёт объём", es: "la fibra da volumen"),
+                    pl: "błonnik syci", en: "fiber fills you up", uk: "клітковина насичує",
+                    ru: "клетчатка насыщает", es: "la fibra sacia"),
                 body: TL(
-                    pl: "Warzywa, owoce, kasze i strączki zwiększają objętość bez dużej liczby kalorii.",
-                    en: "Vegetables, fruit, grains and legumes add volume without many calories.",
-                    uk: "Овочі, фрукти, крупи й бобові додають об'єм без великої кількості калорій.",
-                    ru: "Овощи, фрукты, крупы и бобовые дают объём без большого количества калорий.",
-                    es: "Verduras, fruta, cereales y legumbres dan volumen con pocas calorías."
+                    pl: "Warzywa, owoce, kasze i strączki wypełniają żołądek, a kalorii mają niewiele.",
+                    en: "Vegetables, fruit, whole grains and beans fill you up for few calories.",
+                    uk: "Овочі, фрукти, каші й бобові наповнюють шлунок, а калорій у них небагато.",
+                    ru: "Овощи, фрукты, каши и бобовые наполняют желудок, а калорий в них немного.",
+                    es: "Verduras, fruta, cereales y legumbres llenan el estómago con pocas calorías."
                 )
             ),
             .init(
                 slug: "evening",
                 title: TL(
-                    pl: "zabezpiecz wieczór", en: "protect the evening", uk: "захисти вечір", ru: "защити вечер",
-                    es: "protege la noche"),
+                    pl: "żeby wieczorem nie podjadać", en: "avoid evening snacking", uk: "щоб увечері не перекушувати",
+                    ru: "чтобы вечером не перекусывать",
+                    es: "para no picar por la noche"),
                 body: TL(
                     pl:
-                        "Wieczorne podjadanie zwykle oznacza za mało białka, kalorii albo planu wcześniej w ciągu dnia.",
+                        "Wieczorne podjadanie to często znak, że w ciągu dnia było za mało jedzenia albo białka.",
                     en:
-                        "Evening snacking often means too little protein, too few calories or too little planning earlier.",
-                    uk: "Вечірні перекуси часто означають замало білка, калорій або плану раніше вдень.",
-                    ru: "Вечерние перекусы часто означают мало белка, калорий или плана раньше днём.",
-                    es: "Picar de noche suele indicar poca proteína, pocas calorías o poca planificación antes."
+                        "Evening snacking often means you ate too little, or too little protein, during the day.",
+                    uk: "Вечірні перекуси часто означають, що вдень було замало їжі або білка.",
+                    ru: "Вечерние перекусы часто значат, что днём было мало еды или белка.",
+                    es: "Picar por la noche suele significar que durante el día comiste poco o faltó proteína."
                 )
             ),
             .init(
                 slug: "weekly",
                 title: TL(
-                    pl: "patrz na tydzień", en: "look at the week", uk: "дивись на тиждень", ru: "смотри на неделю",
-                    es: "mira la semana"),
+                    pl: "patrz na cały tydzień", en: "look at the whole week", uk: "дивись на весь тиждень",
+                    ru: "смотри на всю неделю",
+                    es: "mira la semana entera"),
                 body: TL(
-                    pl: "Jeden dzień nie mówi prawdy o trendzie. Siedmiodniowa średnia wygładza sól, wodę i stres.",
-                    en: "One day does not tell the trend. A 7-day average smooths out salt, water and stress.",
-                    uk: "Один день не показує тренд. Середнє за 7 днів згладжує сіль, воду й стрес.",
-                    ru: "Один день не показывает тренд. Среднее за 7 дней сглаживает соль, воду и стресс.",
-                    es: "Un día no muestra la tendencia. El promedio de 7 días suaviza sal, agua y estrés."
+                    pl: "Po jednym dniu nic nie widać: sól, woda i stres robią swoje. Patrz na średnią z 7 dni.",
+                    en: "One day tells you nothing: salt, water and stress all play a part. Look at the 7-day average.",
+                    uk: "За одним днем нічого не видно: сіль, вода й стрес роблять своє. Дивись на середнє за 7 днів.",
+                    ru: "По одному дню ничего не видно: соль, вода и стресс делают своё. Смотри на среднее за 7 дней.",
+                    es: "Un solo día no dice nada: la sal, el agua y el estrés influyen. Mira la media de 7 días."
                 )
             ),
             .init(
                 slug: "prep",
                 title: TL(
-                    pl: "przygotuj awaryjny wybór", en: "prepare a fallback option", uk: "підготуй запасний варіант",
-                    ru: "подготовь запасной вариант", es: "prepara una opción de respaldo"),
+                    pl: "miej coś w zapasie", en: "keep a backup", uk: "май щось про запас",
+                    ru: "держи что-то про запас", es: "ten algo de reserva"),
                 body: TL(
-                    pl: "Najlepszy plan ma prostą opcję awaryjną: skyr, jajka, tuńczyk, ryż albo gotowe warzywa.",
-                    en: "The best plan has a simple fallback: skyr, eggs, tuna, rice or ready vegetables.",
-                    uk: "Найкращий план має простий запасний варіант: скир, яйця, тунець, рис або готові овочі.",
-                    ru: "Лучший план имеет простой запасной вариант: скир, яйца, тунец, рис или готовые овощи.",
-                    es: "El mejor plan tiene respaldo: skyr, huevos, atún, arroz o verduras listas."
+                    pl: "Na dni bez czasu trzymaj w domu coś prostego: skyr, jajka, tuńczyka, ryż albo gotowe warzywa.",
+                    en: "For busy days, keep something simple at home: skyr, eggs, tuna, rice or ready-made veg.",
+                    uk: "На дні без часу тримай удома щось просте: скір, яйця, тунець, рис або готові овочі.",
+                    ru: "На дни без времени держи дома что-то простое: скир, яйца, тунец, рис или готовые овощи.",
+                    es:
+                        "Para los días sin tiempo, ten en casa algo sencillo: skyr, huevos, atún, arroz o verdura lista."
                 )
             ),
             .init(
                 slug: "sleep",
                 title: TL(
-                    pl: "sen liczy się jak makro", en: "sleep counts like a macro", uk: "сон важливий як макро",
-                    ru: "сон важен как макро", es: "el sueño cuenta como macro"),
+                    pl: "wyśpij się", en: "get enough sleep", uk: "виспись",
+                    ru: "выспись", es: "duerme bien"),
                 body: TL(
                     pl:
-                        "Krótki sen zwiększa apetyt i obniża cierpliwość do planu. Czasem sen jest lepszy niż kolejny trening.",
+                        "Po krótkiej nocy chce się więcej jeść i trudniej trzymać się planu. Czasem sen da więcej "
+                        + "niż trening.",
                     en:
-                        "Short sleep raises appetite and lowers patience for the plan. Sometimes sleep beats another workout.",
+                        "After a short night you're hungrier and it's harder to stick to the plan. Sometimes sleep "
+                        + "beats a workout.",
                     uk:
-                        "Короткий сон підсилює апетит і зменшує терпіння до плану. Іноді сон кращий за ще одне тренування.",
+                        "Після короткої ночі більше хочеться їсти й важче триматися плану. Іноді сон корисніший за "
+                        + "тренування.",
                     ru:
-                        "Короткий сон усиливает аппетит и снижает терпение к плану. Иногда сон лучше ещё одной тренировки.",
-                    es: "Dormir poco aumenta el apetito y baja la paciencia. A veces dormir gana a entrenar más."
+                        "После короткой ночи больше хочется есть и труднее держаться плана. Иногда сон полезнее "
+                        + "тренировки.",
+                    es:
+                        "Tras dormir poco tienes más hambre y cuesta más seguir el plan. A veces dormir vale más que entrenar."
                 )
             ),
         ]

@@ -564,7 +564,7 @@ struct MealDetailSheet: View {
     }
 
     private var mealTimeTitle: String {
-        TL(pl: "Pora posiłku", en: "Meal time", uk: "Час прийому їжі", ru: "Время приёма пищи", es: "Hora de la comida")
+        TL(pl: "Godzina", en: "Time", uk: "Час", ru: "Время", es: "Hora")
     }
 
     private var consumedAtDescription: String {

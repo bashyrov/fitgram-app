@@ -55,8 +55,9 @@ enum PostContentPolicy {
                     es: "Demasiados saltos de línea en la descripción.")
             case .forbiddenCharacters:
                 return TL(
-                    pl: "Tekst zawiera niedozwolone znaki.", en: "The text contains characters that aren't allowed.",
-                    uk: "Текст містить недозволені символи.", ru: "В тексте есть недопустимые символы.",
+                    pl: "W tekście są znaki, których nie można użyć.",
+                    en: "The text contains characters that aren't allowed.",
+                    uk: "У тексті є недозволені символи.", ru: "В тексте есть недопустимые символы.",
                     es: "El texto contiene caracteres no permitidos.")
             case .repeatedCharacters:
                 return TL(

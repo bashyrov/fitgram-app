@@ -12,7 +12,7 @@ struct CameraPermissionView: View {
     var body: some View {
         VStack(spacing: 0) {
             AddFlowNavBar(
-                title: TL(pl: "Uprawnienia", en: "Permissions", uk: "Дозволи", ru: "Разрешения", es: "Permisos"),
+                title: TL(pl: "Dostęp", en: "Access", uk: "Дозвіл", ru: "Доступ", es: "Acceso"),
                 onLeft: onDismiss
             )
             VStack(spacing: 12) {

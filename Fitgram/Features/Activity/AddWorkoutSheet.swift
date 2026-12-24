@@ -311,11 +311,11 @@ extension AddWorkoutSheet {
     }
     fileprivate var subtitle: String {
         TL(
-            pl: "Trening ma własny budżet kcal i nie miesza się z posiłkami.",
-            en: "Workouts have their own kcal budget and don't mix with meals.",
-            uk: "Тренування має власний бюджет ккал і не змішується з їжею.",
-            ru: "У тренировки свой бюджет ккал, он не смешивается с едой.",
-            es: "El entreno tiene su propio presupuesto de kcal y no se mezcla con las comidas.")
+            pl: "Kalorie z treningu liczymy osobno od posiłków.",
+            en: "Workout calories are counted separately from meals.",
+            uk: "Калорії з тренування рахуємо окремо від їжі.",
+            ru: "Калории с тренировки считаем отдельно от еды.",
+            es: "Las calorías del entreno se cuentan aparte de las comidas.")
     }
     fileprivate var closeTitle: String { TL(pl: "Zamknij", en: "Close", uk: "Закрити", ru: "Закрыть", es: "Cerrar") }
     fileprivate var doneTitle: String { TL(pl: "Gotowe", en: "Done", uk: "Готово", ru: "Готово", es: "Listo") }
@@ -337,33 +337,33 @@ extension AddWorkoutSheet {
     }
     fileprivate var manualCaloriesHint: String {
         TL(
-            pl: "Opcjonalnie. Jeśli wpiszesz kcal z bieżni lub zegarka, użyjemy tej wartości zamiast MET.",
-            en: "Optional. If you enter treadmill/watch kcal, we use it instead of MET.",
-            uk: "Необов'язково. Якщо введеш ккал з тренажера чи годинника, використаємо їх замість MET.",
-            ru: "Необязательно. Если введёшь ккал с тренажёра или часов, используем их вместо MET.",
-            es: "Opcional. Si introduces kcal de cinta/reloj, usamos ese valor en vez de MET.")
+            pl: "Opcjonalnie. Podaj kcal z bieżni albo zegarka, a użyjemy ich zamiast własnych wyliczeń.",
+            en: "Optional. Enter the kcal from your treadmill or watch and we'll use that instead of our estimate.",
+            uk: "Необов'язково. Вкажи ккал із тренажера чи годинника, і ми візьмемо їх замість своїх розрахунків.",
+            ru: "Необязательно. Укажи ккал с тренажёра или часов, и мы возьмём их вместо своих расчётов.",
+            es: "Opcional. Pon las kcal de la cinta o el reloj y las usaremos en vez de nuestro cálculo.")
     }
     fileprivate var goalImpactTitle: String {
         TL(
-            pl: "Dodaj kcal do dziennego celu",
-            en: "Add kcal to the daily target",
-            uk: "Додати ккал до денної цілі",
-            ru: "Добавить ккал к дневной норме",
-            es: "Sumar kcal al objetivo diario")
+            pl: "Dolicz kcal do dzisiejszej normy",
+            en: "Add kcal to today's goal",
+            uk: "Додати ккал до сьогоднішньої норми",
+            ru: "Добавить ккал к сегодняшней норме",
+            es: "Sumar kcal al objetivo de hoy")
     }
     fileprivate var goalImpactSubtitle: String {
         TL(
-            pl: "Wyłącz, jeśli chcesz tylko zapisać trening bez zwiększania budżetu.",
-            en: "Turn this off to log the workout without increasing the budget.",
-            uk: "Вимкни, якщо хочеш записати тренування без збільшення бюджету.",
-            ru: "Выключи, если хочешь записать тренировку без увеличения бюджета.",
-            es: "Desactívalo para registrar el entreno sin aumentar el presupuesto.")
+            pl: "Wyłącz, jeśli chcesz tylko zapisać trening.",
+            en: "Turn this off if you only want to log the workout.",
+            uk: "Вимкни, якщо хочеш просто записати тренування.",
+            ru: "Выключи, если хочешь просто записать тренировку.",
+            es: "Desactívalo si solo quieres registrar el entreno.")
     }
     fileprivate var noteTitle: String { TL(pl: "Notatka", en: "Note", uk: "Нотатка", ru: "Заметка", es: "Nota") }
     fileprivate var notePlaceholder: String {
         TL(
-            pl: "Np. po pracy, siłownia", en: "E.g. after work, gym", uk: "Напр. після роботи, зал",
-            ru: "Напр. после работы, зал", es: "Ej. después del trabajo, gym")
+            pl: "Np. po pracy, siłownia", en: "E.g. after work, gym", uk: "Напр. після роботи, спортзал",
+            ru: "Напр. после работы, спортзал", es: "P. ej. después del trabajo, gimnasio")
     }
     fileprivate var manualTitle: String { TL(pl: "Ręcznie", en: "Manual", uk: "Вручну", ru: "Вручную", es: "Manual") }
     fileprivate var heroSubtitleFormat: String {

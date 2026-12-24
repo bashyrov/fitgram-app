@@ -137,7 +137,7 @@ struct PreferencesView: View {
     }
 
     private var preferencesTitle: String {
-        TL(pl: "Preferencje", en: "Preferences", uk: "Налаштування", ru: "Параметры", es: "Preferencias")
+        TL(pl: "Preferencje", en: "Preferences", uk: "Налаштування", ru: "Настройки", es: "Preferencias")
     }
 
     private var closeTitle: String {
@@ -150,31 +150,31 @@ struct PreferencesView: View {
 
     private var morningReminderTitle: String {
         TL(
-            pl: "Poranny budzik 8:00",
-            en: "Morning reminder 8:00",
-            uk: "Ранкове нагадування 8:00",
-            ru: "Утреннее напоминание 8:00",
-            es: "Recordatorio de mañana 8:00"
+            pl: "Rano o 8:00",
+            en: "Morning at 8:00",
+            uk: "Вранці о 8:00",
+            ru: "Утром в 8:00",
+            es: "Por la mañana, a las 8:00"
         )
     }
 
     private var streakRiskTitle: String {
         TL(
-            pl: "Seria zagrożona 20:30",
-            en: "Streak at risk 20:30",
-            uk: "Серія під загрозою 20:30",
-            ru: "Серия под угрозой 20:30",
-            es: "Racha en riesgo 20:30"
+            pl: "Ostrzeżenie o serii o 20:30",
+            en: "Streak warning at 20:30",
+            uk: "Нагадування про серію о 20:30",
+            ru: "Напоминание о серии в 20:30",
+            es: "Aviso de racha a las 20:30"
         )
     }
 
     private var eveningSummaryTitle: String {
         TL(
-            pl: "Wieczorne podsumowanie 21:00",
-            en: "Evening summary 21:00",
-            uk: "Вечірній підсумок 21:00",
-            ru: "Вечерняя сводка 21:00",
-            es: "Resumen de la noche 21:00"
+            pl: "Podsumowanie dnia o 21:00",
+            en: "Daily summary at 21:00",
+            uk: "Підсумок дня о 21:00",
+            ru: "Итоги дня в 21:00",
+            es: "Resumen del día a las 21:00"
         )
     }
 
@@ -190,11 +190,11 @@ struct PreferencesView: View {
 
     private var goalWeightReminderFormat: String {
         TL(
-            pl: "Przypomnienie celu wagi (%@)",
-            en: "Goal weight reminder (%@)",
-            uk: "Нагадування про ціль ваги (%@)",
-            ru: "Напоминание о цели веса (%@)",
-            es: "Recordatorio del objetivo de peso (%@)"
+            pl: "Przypomnienie o ważeniu (%@)",
+            en: "Weigh-in reminder (%@)",
+            uk: "Нагадування зважитися (%@)",
+            ru: "Напоминание взвеситься (%@)",
+            es: "Recordatorio para pesarte (%@)"
         )
     }
 
@@ -211,30 +211,30 @@ struct PreferencesView: View {
     private var acceptedInvitationTitle: String {
         TL(
             pl: "Zaakceptowane zaproszenie",
-            en: "Accepted invitation",
-            uk: "Прийняте запрошення",
-            ru: "Принятое приглашение",
+            en: "Invite accepted",
+            uk: "Запрошення прийнято",
+            ru: "Приглашение принято",
             es: "Invitación aceptada"
         )
     }
 
     private var friendAchievementTitle: String {
         TL(
-            pl: "Duże osiągnięcie znajomego",
-            en: "Friend's big achievement",
-            uk: "Велике досягнення друга",
-            ru: "Большое достижение друга",
-            es: "Gran logro de un amigo"
+            pl: "Sukcesy znajomych",
+            en: "Friends' big wins",
+            uk: "Успіхи друзів",
+            ru: "Успехи друзей",
+            es: "Logros de tus amigos"
         )
     }
 
     private var reactionTitle: String {
         TL(
-            pl: "Reakcja na moje osiągnięcie",
-            en: "Reaction to my achievement",
-            uk: "Реакція на моє досягнення",
-            ru: "Реакция на мое достижение",
-            es: "Reacción a mi logro"
+            pl: "Reakcje na moje sukcesy",
+            en: "Reactions to my wins",
+            uk: "Реакції на мої успіхи",
+            ru: "Реакции на мои успехи",
+            es: "Reacciones a mis logros"
         )
     }
 
@@ -243,18 +243,18 @@ struct PreferencesView: View {
             pl: "Wyzwanie od znajomego",
             en: "Challenge from a friend",
             uk: "Виклик від друга",
-            ru: "Вызов от друга",
+            ru: "Челлендж от друга",
             es: "Reto de un amigo"
         )
     }
 
     private var friendPushHint: String {
         TL(
-            pl: "Te opcje sterują powiadomieniami push od znajomych po włączeniu konta Supabase.",
-            en: "These options control friend push notifications once the Supabase account is enabled.",
-            uk: "Ці опції керують push-сповіщеннями від друзів після ввімкнення акаунта Supabase.",
-            ru: "Эти параметры управляют push-уведомлениями от друзей после включения аккаунта Supabase.",
-            es: "Estas opciones controlan las notificaciones push de amigos cuando se active la cuenta Supabase."
+            pl: "Tu wybierasz, o czym mamy Cię powiadamiać.",
+            en: "Choose what you want to be notified about.",
+            uk: "Обери, про що тобі повідомляти.",
+            ru: "Выбери, о чём тебе сообщать.",
+            es: "Elige de qué quieres que te avisemos."
         )
     }
 
@@ -275,6 +275,8 @@ struct PreferencesView: View {
     }
 
     private var imperialTitle: String {
-        TL(pl: "Imperialne", en: "Imperial", uk: "Імперські", ru: "Имперские", es: "Imperiales")
+        TL(
+            pl: "Imperialne", en: "Imperial", uk: "Імперські (фунти, дюйми)", ru: "Имперские (фунты, дюймы)",
+            es: "Imperiales")
     }
 }

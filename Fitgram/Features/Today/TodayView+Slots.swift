@@ -222,8 +222,8 @@ extension TodayView {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(
                             TL(
-                                pl: "Ruch dzisiaj", en: "Today's movement", uk: "Рух сьогодні",
-                                ru: "Движение сегодня", es: "Movimiento de hoy")
+                                pl: "Aktywność dziś", en: "Today’s activity", uk: "Активність сьогодні",
+                                ru: "Активность сегодня", es: "Actividad de hoy")
                         )
                         .font(Tokens.Font.monoDisplay(20))
                         .textCase(.uppercase)
@@ -269,19 +269,19 @@ extension TodayView {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(
                                 TL(
-                                    pl: "Dodaj ruch poza jedzeniem", en: "Add movement separately",
-                                    uk: "Додай рух окремо від їжі", ru: "Добавь активность отдельно от еды",
-                                    es: "Añade movimiento por separado")
+                                    pl: "Dodaj aktywność", en: "Add activity",
+                                    uk: "Додати активність", ru: "Добавить активность",
+                                    es: "Añadir actividad")
                             )
                             .font(Tokens.Font.bodyEmphasized)
                             .foregroundStyle(Tokens.Palette.ink)
                             Text(
                                 TL(
-                                    pl: "Trening ma własny budżet kcal i nie miesza się z posiłkami.",
-                                    en: "Workouts get their own kcal budget and stay separate from meals.",
-                                    uk: "Тренування має власний бюджет ккал і не змішується з їжею.",
-                                    ru: "Тренировка имеет свой бюджет ккал и не смешивается с едой.",
-                                    es: "El entrenamiento tiene su propio presupuesto kcal y no se mezcla con comidas.")
+                                    pl: "Kalorie z treningu liczymy osobno od posiłków.",
+                                    en: "Workout calories are counted separately from meals.",
+                                    uk: "Калорії з тренування рахуємо окремо від їжі.",
+                                    ru: "Калории с тренировки считаем отдельно от еды.",
+                                    es: "Las calorías del entreno se cuentan aparte de las comidas.")
                             )
                             .font(Tokens.Font.footnote)
                             .foregroundStyle(Tokens.Palette.inkMuted)
@@ -320,25 +320,25 @@ extension TodayView {
             if appliedCalories <= 0 {
                 return String.localizedStringWithFormat(
                     TL(
-                        pl: "%lld kcal spalonych, cel bez zmian",
-                        en: "%lld kcal burned, target unchanged",
-                        uk: "%lld ккал спалено, ціль без змін",
-                        ru: "%lld ккал сожжено, цель без изменений",
+                        pl: "Spalone %lld kcal, norma bez zmian",
+                        en: "%lld kcal burned, goal unchanged",
+                        uk: "Спалено %lld ккал, норма без змін",
+                        ru: "Сожжено %lld ккал, норма без изменений",
                         es: "%lld kcal quemadas, objetivo sin cambios"),
                     Int(state.workoutCaloriesBurned.rounded())
                 )
             }
             return String.localizedStringWithFormat(
                 TL(
-                    pl: "+%lld kcal do budżetu dnia", en: "+%lld kcal added to today's budget",
-                    uk: "+%lld ккал до бюджету дня", ru: "+%lld ккал к бюджету дня",
-                    es: "+%lld kcal al presupuesto del día"), Int(appliedCalories.rounded())
+                    pl: "+%lld kcal do dzisiejszej normy", en: "+%lld kcal to today's goal",
+                    uk: "+%lld ккал до сьогоднішньої норми", ru: "+%lld ккал к сегодняшней норме",
+                    es: "+%lld kcal al objetivo de hoy"), Int(appliedCalories.rounded())
             )
         }
         return TL(
-            pl: "Osobny blok dla treningów i spacerów", en: "Separate space for workouts and walks",
-            uk: "Окремий блок для тренувань і прогулянок", ru: "Отдельный блок для тренировок и прогулок",
-            es: "Bloque separado para entrenos y paseos")
+            pl: "Treningi i spacery", en: "Workouts and walks",
+            uk: "Тренування й прогулянки", ru: "Тренировки и прогулки",
+            es: "Entrenos y paseos")
     }
 
     @ViewBuilder

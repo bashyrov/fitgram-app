@@ -104,14 +104,14 @@ struct CSVExportRangeSheet: View {
                 es: "Todas las entradas.")
         case .last30:
             return TL(
-                pl: "Świetne na miesięczny przegląd.", en: "Great for a monthly review.",
-                uk: "Чудово для місячного огляду.", ru: "Отлично для месячного обзора.",
-                es: "Ideal para un repaso mensual."
+                pl: "Ostatni miesiąc.", en: "The last month.",
+                uk: "Останній місяць.", ru: "Последний месяц.",
+                es: "El último mes."
             )
         case .last7:
             return TL(
-                pl: "Krótki tydzień.", en: "Short week.", uk: "Короткий тиждень.", ru: "Короткая неделя.",
-                es: "Semana corta.")
+                pl: "Ostatnie 7 dni.", en: "The last 7 days.", uk: "Останні 7 днів.", ru: "Последние 7 дней.",
+                es: "Los últimos 7 días.")
         case .custom:
             return ""
         }
@@ -125,8 +125,8 @@ struct CSVExportRangeSheet: View {
 
     private var whatToExportText: String {
         TL(
-            pl: "Co eksportować?", en: "What to export?", uk: "Що експортувати?", ru: "Что экспортировать?",
-            es: "¿Qué exportar?")
+            pl: "Co eksportować?", en: "What do you want to export?", uk: "Що експортувати?", ru: "Что экспортировать?",
+            es: "¿Qué quieres exportar?")
     }
 
     private var allText: String {
@@ -146,11 +146,11 @@ struct CSVExportRangeSheet: View {
     }
 
     private var fromText: String {
-        TL(pl: "Od", en: "From", uk: "Від", ru: "С", es: "Desde")
+        TL(pl: "Od", en: "From", uk: "З", ru: "С", es: "Del")
     }
 
     private var toText: String {
-        TL(pl: "Do", en: "To", uk: "До", ru: "По", es: "Hasta")
+        TL(pl: "Do", en: "To", uk: "По", ru: "По", es: "Al")
     }
 
     private var cancelText: String {

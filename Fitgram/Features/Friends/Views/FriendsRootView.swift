@@ -106,8 +106,8 @@ struct FriendsRootView: View {
                         isUsernamePickerPresented = false
                         toastCenter.success(
                             TL(
-                                pl: "Username zapisany", en: "Username saved", uk: "Username збережено",
-                                ru: "Username сохранён", es: "Usuario guardado"),
+                                pl: "Nick zapisany", en: "Username saved", uk: "Нік збережено",
+                                ru: "Ник сохранён", es: "Usuario guardado"),
                             message: "@\(chosen)")
                     },
                     onDismiss: { isUsernamePickerPresented = false }
@@ -128,11 +128,11 @@ struct FriendsRootView: View {
                     .foregroundStyle(Tokens.Palette.ink)
                 Text(
                     TL(
-                        pl: "Posty, makro i małe zwycięstwa ludzi, którzy trzymają rytm razem z Tobą.",
-                        en: "Posts, macros and small wins from people keeping the rhythm with you.",
-                        uk: "Пости, макро й маленькі перемоги людей, які тримають ритм разом з тобою.",
-                        ru: "Посты, макро и маленькие победы людей, которые держат ритм вместе с тобой.",
-                        es: "Publicaciones, macros y pequeñas victorias de quienes mantienen el ritmo contigo.")
+                        pl: "Zobacz, co jedzą znajomi, i wspierajcie się nawzajem.",
+                        en: "See what your friends eat and cheer each other on.",
+                        uk: "Дивись, що їдять друзі, і підтримуйте одне одного.",
+                        ru: "Смотри, что едят друзья, и поддерживайте друг друга.",
+                        es: "Mira qué comen tus amigos y animaos entre todos.")
                 )
                 .font(Tokens.Font.manrope(14, weight: 600))
                 .foregroundStyle(Tokens.Mono.muted)

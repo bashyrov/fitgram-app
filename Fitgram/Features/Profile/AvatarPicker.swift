@@ -159,11 +159,11 @@ struct AvatarPicker: View {
 
     private var avatarLoadErrorMessage: String {
         TL(
-            pl: "Nie udało się odczytać tego zdjęcia. Wybierz inne.",
-            en: "We could not read this photo. Choose another one.",
-            uk: "Не вдалося прочитати це фото. Обери інше.",
-            ru: "Не удалось прочитать это фото. Выбери другое.",
-            es: "No pudimos leer esta foto. Elige otra."
+            pl: "Nie udało się otworzyć tego zdjęcia. Wybierz inne.",
+            en: "We couldn't open this photo. Choose another one.",
+            uk: "Не вдалося відкрити це фото. Обери інше.",
+            ru: "Не удалось открыть это фото. Выбери другое.",
+            es: "No pudimos abrir esta foto. Elige otra."
         )
     }
 
@@ -172,7 +172,7 @@ struct AvatarPicker: View {
             pl: "Spróbuj ponownie za chwilę.",
             en: "Try again in a moment.",
             uk: "Спробуй ще раз трохи пізніше.",
-            ru: "Попробуйте ещё раз чуть позже.",
+            ru: "Попробуй ещё раз чуть позже.",
             es: "Inténtalo de nuevo en un momento."
         )
     }

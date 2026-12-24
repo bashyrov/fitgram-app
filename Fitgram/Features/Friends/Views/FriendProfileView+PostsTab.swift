@@ -13,7 +13,7 @@ extension FriendProfileView {
                         pl: "Posty tylko dla znajomych", en: "Posts are for friends only", uk: "Пости лише для друзів",
                         ru: "Посты только для друзей", es: "Publicaciones solo para amigos"),
                     subtitle: TL(
-                        pl: "Gdy zaakceptuje zaproszenie, zobaczysz tu jej lub jego posty.",
+                        pl: "Posty pojawią się tu, gdy zaproszenie zostanie przyjęte.",
                         en: "Once they accept your request, their posts show up here.",
                         uk: "Коли запит приймуть, тут з'являться пости.",
                         ru: "Когда заявку примут, здесь появятся посты.",
@@ -26,7 +26,7 @@ extension FriendProfileView {
                         pl: "Brak postów", en: "No posts", uk: "Немає постів", ru: "Нет постов", es: "Sin publicaciones"
                     ),
                     subtitle: TL(
-                        pl: "Ta osoba jeszcze niczego nie opublikowała.", en: "This person hasn't posted anything yet.",
+                        pl: "Ta osoba nic jeszcze nie opublikowała.", en: "This person hasn't posted anything yet.",
                         uk: "Ця людина ще нічого не опублікувала.", ru: "Этот человек ещё ничего не опубликовал.",
                         es: "Esta persona aún no ha publicado nada.")
                 )

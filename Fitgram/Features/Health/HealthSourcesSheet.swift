@@ -105,17 +105,17 @@ extension HealthSourcesSheet {
 
     static var screenTitle: String {
         TL(
-            pl: "Źródła i metodologia", en: "Sources and methods", uk: "Джерела та методика",
-            ru: "Источники и методика", es: "Fuentes y metodología")
+            pl: "Skąd to wiemy", en: "Where this comes from", uk: "Звідки ми це знаємо",
+            ru: "Откуда мы это знаем", es: "De dónde sale esto")
     }
 
     fileprivate static var intro: String {
         TL(
-            pl: "Na czym opierają się wyliczenia i porady w Fitgram. Dotknij źródła, aby je otworzyć.",
-            en: "What Fitgram's calculations and tips are based on. Tap a source to open it.",
-            uk: "На чому ґрунтуються розрахунки та поради у Fitgram. Торкнися джерела, щоб відкрити його.",
-            ru: "На чём основаны расчёты и советы в Fitgram. Нажми на источник, чтобы открыть его.",
-            es: "En qué se basan los cálculos y consejos de Fitgram. Toca una fuente para abrirla.")
+            pl: "Na tym opieramy wyliczenia i porady w Fitgram. Stuknij źródło, żeby je otworzyć.",
+            en: "This is what our numbers and tips are based on. Tap a source to open it.",
+            uk: "На цьому ґрунтуються наші розрахунки й поради. Натисни на джерело, щоб відкрити.",
+            ru: "На этом основаны наши расчёты и советы. Нажми на источник, чтобы открыть.",
+            es: "En esto se basan nuestros cálculos y consejos. Toca una fuente para abrirla.")
     }
 
     fileprivate static var disclaimerText: String {

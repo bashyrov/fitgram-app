@@ -240,7 +240,7 @@ struct StreakCalendarSheet: View {
     }
 
     private var loggedText: String {
-        TL(pl: "Wpisany dzień", en: "Logged day", uk: "Записаний день", ru: "Записанный день", es: "Día registrado")
+        TL(pl: "Dzień z wpisem", en: "Logged day", uk: "День із записом", ru: "День с записью", es: "Día con registro")
     }
 
     private var todayText: String {

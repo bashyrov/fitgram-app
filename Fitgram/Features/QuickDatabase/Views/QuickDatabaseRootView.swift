@@ -353,7 +353,7 @@ extension QuickDatabaseRootView {
                     Text(
                         TL(
                             pl: "Dodaj własne albo zeskanuj etykietę.", en: "Add your own or scan a label.",
-                            uk: "Додай власну або скануй етикетку.", ru: "Добавь своё или отсканируй этикетку.",
+                            uk: "Додай своє або відскануй етикетку.", ru: "Добавь своё или отсканируй этикетку.",
                             es: "Añade el tuyo o escanea una etiqueta."
                         )
                     )
@@ -388,8 +388,8 @@ extension QuickDatabaseRootView {
         VStack(alignment: .leading, spacing: 12) {
             MonoLabel(
                 text: TL(
-                    pl: "Długie przytrzymanie", en: "Long press", uk: "Довге натискання",
-                    ru: "Долгое нажатие", es: "Mantén pulsado"
+                    pl: "Przytrzymaj", en: "Press and hold", uk: "Утримуй",
+                    ru: "Удерживай", es: "Mantén pulsado"
                 )
             )
             VStack(alignment: .leading, spacing: 6) {

@@ -32,11 +32,11 @@ enum GeneratedAchievementText {
             return (
                 "\(label.title) \(value)",
                 TL(
-                    pl: "\(value) wpisów tym sposobem.",
-                    en: "\(value) entries with this method.",
+                    pl: "\(value) wpisów w ten sposób.",
+                    en: "\(value) entries added this way.",
                     uk: "\(value) записів цим способом.",
                     ru: "\(value) записей этим способом.",
-                    es: "\(value) registros con este método."
+                    es: "\(value) registros de esta forma."
                 )
             )
         }
@@ -46,10 +46,10 @@ enum GeneratedAchievementText {
             return (
                 "\(label) \(value)",
                 TL(
-                    pl: "\(value) wpisów w tej porze dnia.",
-                    en: "\(value) entries for this meal time.",
-                    uk: "\(value) записів для цього прийому їжі.",
-                    ru: "\(value) записей для этого приёма пищи.",
+                    pl: "\(value) wpisów o tej porze dnia.",
+                    en: "\(value) entries at this time of day.",
+                    uk: "\(value) записів у цей час дня.",
+                    ru: "\(value) записей в это время дня.",
                     es: "\(value) registros en este momento del día."
                 )
             )
@@ -77,8 +77,8 @@ enum GeneratedAchievementText {
                     pl: "Białko \(value)", en: "Protein \(value)", uk: "Білок \(value)", ru: "Белок \(value)",
                     es: "Proteína \(value)"),
                 TL(
-                    pl: "\(value) dni zrealizowanego celu białka.", en: "\(value) days hitting your protein goal.",
-                    uk: "\(value) днів із виконаною ціллю білка.", ru: "\(value) дней с выполненной целью белка.",
+                    pl: "\(value) dni z normą białka.", en: "\(value) days hitting your protein goal.",
+                    uk: "\(value) днів із нормою білка.", ru: "\(value) дней с нормой белка.",
                     es: "\(value) días cumpliendo tu objetivo de proteína.")
             )
         }
@@ -86,13 +86,14 @@ enum GeneratedAchievementText {
         if parts.starts(with: ["calories", "target", "days"]) {
             return (
                 TL(
-                    pl: "Kalorie w celu \(value)", en: "Calories on target \(value)", uk: "Калорії в цілі \(value)",
-                    ru: "Калории в цели \(value)", es: "Calorías en objetivo \(value)"),
+                    pl: "Kalorie w normie \(value)", en: "Calories on target \(value)", uk: "Калорії в нормі \(value)",
+                    ru: "Калории в норме \(value)", es: "Calorías en objetivo \(value)"),
                 TL(
-                    pl: "\(value) dni w zakresie ±10% celu kalorii.",
-                    en: "\(value) days within ±10% of your calorie goal.",
-                    uk: "\(value) днів у межах ±10% цілі калорій.", ru: "\(value) дней в пределах ±10% цели калорий.",
-                    es: "\(value) días dentro de ±10% de tu objetivo calórico.")
+                    pl: "\(value) dni z kaloriami blisko celu (±10%).",
+                    en: "\(value) days close to your calorie goal (±10%).",
+                    uk: "\(value) днів із калоріями близько до норми (±10%).",
+                    ru: "\(value) дней с калориями близко к норме (±10%).",
+                    es: "\(value) días cerca de tu objetivo de calorías (±10%).")
             )
         }
 
@@ -105,7 +106,8 @@ enum GeneratedAchievementText {
                     pl: "\(value) dni ze śniadaniem, obiadem i kolacją.",
                     en: "\(value) days with breakfast, lunch and dinner.",
                     uk: "\(value) днів зі сніданком, обідом і вечерею.",
-                    ru: "\(value) дней с завтраком, обедом и ужином.", es: "\(value) días con desayuno, comida y cena.")
+                    ru: "\(value) дней с завтраком, обедом и ужином.",
+                    es: "\(value) días con desayuno, almuerzo y cena.")
             )
         }
         return nil
@@ -116,7 +118,7 @@ enum GeneratedAchievementText {
         if parts.starts(with: ["recipes", "cooked"]) {
             return (
                 TL(
-                    pl: "Gotowanie \(value)", en: "Cooked \(value)", uk: "Приготовано \(value)",
+                    pl: "Ugotowane \(value)", en: "Cooked \(value)", uk: "Приготовано \(value)",
                     ru: "Приготовлено \(value)", es: "Cocinado \(value)"),
                 TL(
                     pl: "\(value) ugotowanych przepisów.", en: "\(value) cooked recipes.",
@@ -131,8 +133,8 @@ enum GeneratedAchievementText {
                     pl: "Pomiary wagi \(value)", en: "Weight entries \(value)", uk: "Записи ваги \(value)",
                     ru: "Записи веса \(value)", es: "Registros de peso \(value)"),
                 TL(
-                    pl: "\(value) wpisów masy ciała.", en: "\(value) weight entries.",
-                    uk: "\(value) записів маси тіла.", ru: "\(value) записей массы тела.",
+                    pl: "\(value) zapisanych pomiarów wagi.", en: "\(value) weight entries.",
+                    uk: "\(value) записів ваги.", ru: "\(value) записей веса.",
                     es: "\(value) registros de peso.")
             )
         }
@@ -143,8 +145,8 @@ enum GeneratedAchievementText {
                     pl: "Tagi \(value)", en: "Tags \(value)", uk: "Теги \(value)", ru: "Теги \(value)",
                     es: "Etiquetas \(value)"),
                 TL(
-                    pl: "\(value) użytych tagów przy posiłkach.", en: "\(value) tags used on meals.",
-                    uk: "\(value) тегів використано в прийомах їжі.", ru: "\(value) тегов использовано в приёмах пищи.",
+                    pl: "\(value) tagów przy posiłkach.", en: "\(value) tags used on meals.",
+                    uk: "\(value) тегів до страв.", ru: "\(value) тегов к блюдам.",
                     es: "\(value) etiquetas usadas en comidas.")
             )
         }
@@ -152,11 +154,11 @@ enum GeneratedAchievementText {
         if parts.first == "achievements" {
             return (
                 TL(
-                    pl: "Odznaki \(value)", en: "\(value) badges", uk: "\(value) відзнак", ru: "\(value) достижений",
+                    pl: "Odznaki \(value)", en: "\(value) badges", uk: "\(value) відзнак", ru: "\(value) значков",
                     es: "\(value) insignias"),
                 TL(
-                    pl: "\(value) zdobytych odznak.", en: "\(value) badges earned.", uk: "\(value) здобутих відзнак.",
-                    ru: "\(value) полученных достижений.", es: "\(value) insignias conseguidas.")
+                    pl: "\(value) zdobytych odznak.", en: "\(value) badges earned.", uk: "\(value) отриманих відзнак.",
+                    ru: "\(value) полученных значков.", es: "\(value) insignias conseguidas.")
             )
         }
         return nil
@@ -191,7 +193,7 @@ enum GeneratedAchievementText {
         case "breakfast":
             return TL(pl: "Śniadania", en: "Breakfasts", uk: "Сніданки", ru: "Завтраки", es: "Desayunos")
         case "lunch":
-            return TL(pl: "Obiady", en: "Lunches", uk: "Обіди", ru: "Обеды", es: "Comidas")
+            return TL(pl: "Obiady", en: "Lunches", uk: "Обіди", ru: "Обеды", es: "Almuerzos")
         case "dinner":
             return TL(pl: "Kolacje", en: "Dinners", uk: "Вечері", ru: "Ужины", es: "Cenas")
         case "snack":

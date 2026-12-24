@@ -27,7 +27,7 @@ struct PaywallComparisonSection: View {
     private let columnWidth: CGFloat = 84
 
     private var aiActionsTitle: String {
-        TL(pl: "Działania AI", en: "AI actions", uk: "Дії ШІ", ru: "ИИ-действия", es: "Acciones de IA")
+        TL(pl: "Użycia AI", en: "AI uses", uk: "Використання ШІ", ru: "Использования ИИ", es: "Usos de IA")
     }
 
     /// The free pool is weekly and shared by every AI action.
@@ -117,11 +117,11 @@ struct PaywallPlansUnavailableCard: View {
             }
             Text(
                 TL(
-                    pl: "Sprawdź połączenie z internetem i spróbuj ponownie. Nic nie zostało pobrane.",
-                    en: "Check your internet connection and try again. You haven't been charged.",
-                    uk: "Перевір з'єднання з інтернетом і спробуй ще раз. Кошти не списано.",
-                    ru: "Проверь подключение к интернету и попробуй ещё раз. Деньги не списаны.",
-                    es: "Comprueba tu conexión a internet e inténtalo de nuevo. No se te ha cobrado nada."
+                    pl: "Sprawdź internet i spróbuj ponownie. Nic nie zapłacono.",
+                    en: "Check your internet and try again. You haven't been charged.",
+                    uk: "Перевір інтернет і спробуй ще раз. Гроші не списано.",
+                    ru: "Проверь интернет и попробуй ещё раз. Деньги не списаны.",
+                    es: "Revisa internet e inténtalo de nuevo. No se te ha cobrado nada."
                 )
             )
             .font(Tokens.Font.manrope(12, weight: 600))

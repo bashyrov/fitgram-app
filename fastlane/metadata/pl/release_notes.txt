@@ -1,4 +1,4 @@
-• Nowe rozpoznawanie posiłków ze zdjęcia, tekstu i głosu
+• Przejrzeliśmy wszystkie teksty w aplikacji: jest prościej i bardziej po ludzku
 • Drobne poprawki i ulepszenia
 
 Masz pomysł lub coś nie działa? Napisz: onefitgram@gmail.com

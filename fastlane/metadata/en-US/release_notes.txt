@@ -1,4 +1,4 @@
-• New meal recognition from photos, text and voice
+• We reworked the wording across the app so it's simpler and clearer
 • Small fixes and improvements
 
 An idea, or something not working? Write to onefitgram@gmail.com

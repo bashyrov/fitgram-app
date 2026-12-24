@@ -55,11 +55,11 @@ struct AuthView: View {
             FitgramWordmarkLockup(appeared: appeared)
             Text(
                 TL(
-                    pl: "Jedno zdjęcie — i wiesz, co zjadłeś. Zacznij za darmo.",
-                    en: "One photo and you know what you ate. Start for free.",
-                    uk: "Одне фото — і ти знаєш, що з'їв. Почни безкоштовно.",
-                    ru: "Одно фото — и ты знаешь, что съел. Начни бесплатно.",
-                    es: "Una foto y sabes lo que comiste. Empieza gratis.")
+                    pl: "Jedno zdjęcie i wiesz, co jesz. Zacznij za darmo.",
+                    en: "One photo and you know what you're eating. Start for free.",
+                    uk: "Одне фото — і ти знаєш, що їси. Почни безкоштовно.",
+                    ru: "Одно фото — и ты знаешь, что ешь. Начни бесплатно.",
+                    es: "Una foto y sabes lo que comes. Empieza gratis.")
             )
             .font(Tokens.Font.manrope(24, weight: 800))
             .foregroundStyle(Tokens.Mono.Brand.muted)
@@ -131,11 +131,11 @@ struct AuthView: View {
     private var footerText: AttributedString {
         var text = AttributedString(
             TL(
-                pl: "Rejestrując się, akceptujesz nasze zasady.",
-                en: "By signing up, you accept our policies.",
-                uk: "Реєструючись, ти приймаєш наші правила.",
-                ru: "Регистрируясь, ты принимаешь наши правила.",
-                es: "Al registrarte, aceptas nuestras políticas."
+                pl: "Zakładając konto, akceptujesz nasze zasady.",
+                en: "By signing up, you accept our terms.",
+                uk: "Створюючи акаунт, ти приймаєш наші правила.",
+                ru: "Создавая аккаунт, ты принимаешь наши правила.",
+                es: "Al crear una cuenta, aceptas nuestras condiciones."
             ) + " "
         )
         text.append(
@@ -147,7 +147,7 @@ struct AuthView: View {
         text.append(AttributedString(" · "))
         text.append(
             footerLink(
-                TL(pl: "Prywatność", en: "Privacy", uk: "Приватність", ru: "Конфиденциальность", es: "Privacidad"),
+                TL(pl: "Prywatność", en: "Privacy", uk: "Конфіденційність", ru: "Конфиденциальность", es: "Privacidad"),
                 url: privacyURL
             )
         )

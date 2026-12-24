@@ -30,10 +30,10 @@ struct AppleHealthRow: View {
                 es: "Conectado · entrenos y peso de Apple Health")
         }
         return TL(
-            pl: "Połącz, aby wczytać treningi i wagę",
-            en: "Connect to read your workouts and weight",
-            uk: "Підключи, щоб зчитувати тренування й вагу",
-            ru: "Подключи, чтобы загружать тренировки и вес",
-            es: "Conecta para leer tus entrenos y tu peso")
+            pl: "Połącz, a treningi i waga pojawią się same",
+            en: "Connect to bring in workouts and weight",
+            uk: "Підключи, і тренування та вага з'являться самі",
+            ru: "Подключи, и тренировки с весом появятся сами",
+            es: "Conéctalo y tus entrenos y peso llegarán solos")
     }
 }

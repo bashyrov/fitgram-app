@@ -106,14 +106,14 @@ struct PostMacroCard: View {
         case .day:
             let meals = macros.mealCount
             return TL(
-                pl: "Makro · cały dzień · \(meals) \(meals == 1 ? "posiłek" : "posiłki")",
+                pl: "Makro · cały dzień · posiłki: \(meals)",
                 en: "Macros · whole day · \(meals) \(meals == 1 ? "meal" : "meals")",
-                uk: "Макро · весь день · \(meals) прийоми",
-                ru: "Макро · весь день · \(meals) приёма",
-                es: "Macros · día completo · \(meals) comidas")
+                uk: "БЖВ · весь день · записів: \(meals)",
+                ru: "БЖУ · весь день · записей: \(meals)",
+                es: "Macros · todo el día · comidas: \(meals)")
         case .meal:
             let label = macros.label ?? TL(pl: "Posiłek", en: "Meal", uk: "Прийом їжі", ru: "Приём пищи", es: "Comida")
-            return TL(pl: "Makro · ", en: "Macros · ", uk: "Макро · ", ru: "Макро · ", es: "Macros · ") + label
+            return TL(pl: "Makro · ", en: "Macros · ", uk: "БЖВ · ", ru: "БЖУ · ", es: "Macros · ") + label
         }
     }
 

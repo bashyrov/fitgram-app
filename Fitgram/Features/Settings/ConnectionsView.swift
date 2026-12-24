@@ -176,11 +176,11 @@ extension ConnectionsView {
             switch self {
             case .appleHealth:
                 return TL(
-                    pl: "Automatycznie pobiera treningi, aktywne kcal, dystans i wagę z Health.",
-                    en: "Automatically imports workouts, active kcal, distance, and weight from Health.",
-                    uk: "Автоматично імпортує тренування, активні ккал, дистанцію і вагу з Health.",
-                    ru: "Автоматически импортирует тренировки, активные ккал, дистанцию и вес из Health.",
-                    es: "Importa entrenamientos, kcal activas, distancia y peso desde Health.")
+                    pl: "Treningi, spalone kcal, dystans i waga pobierają się same z Apple Health.",
+                    en: "Workouts, burned kcal, distance and weight come in automatically from Apple Health.",
+                    uk: "Тренування, спалені ккал, відстань і вага самі підтягуються з Apple Health.",
+                    ru: "Тренировки, сожжённые ккал, расстояние и вес сами подтягиваются из Apple Health.",
+                    es: "Los entrenos, las kcal quemadas, la distancia y el peso llegan solos desde Apple Health.")
             }
         }
     }
@@ -194,13 +194,13 @@ extension ConnectionsView {
     fileprivate var workoutsData: String {
         TL(
             pl: "Treningi, dystans i piętra", en: "Workouts, distance and flights climbed",
-            uk: "Тренування, дистанція й поверхи", ru: "Тренировки, дистанция и этажи",
+            uk: "Тренування, відстань і поверхи", ru: "Тренировки, расстояние и этажи",
             es: "Entrenos, distancia y pisos subidos")
     }
     fileprivate var activityData: String {
         TL(
-            pl: "Aktywne kalorie i kroki", en: "Active calories and steps", uk: "Активні калорії й кроки",
-            ru: "Активные калории и шаги", es: "Calorías activas y pasos")
+            pl: "Spalone kalorie i kroki", en: "Calories burned and steps", uk: "Спалені калорії й кроки",
+            ru: "Сожжённые калории и шаги", es: "Calorías quemadas y pasos")
     }
     fileprivate var heartData: String {
         TL(
@@ -208,29 +208,33 @@ extension ConnectionsView {
             ru: "Пульс во время тренировки", es: "Frecuencia cardíaca durante los entrenos")
     }
     fileprivate var weightData: String {
-        TL(pl: "Masa ciała", en: "Body weight", uk: "Маса тіла", ru: "Масса тела", es: "Peso corporal")
+        TL(pl: "Waga", en: "Weight", uk: "Вага", ru: "Вес", es: "Peso")
     }
     fileprivate var privacyNote: String {
         TL(
-            pl: "Tylko odczyt: Fitgram nic nie zapisuje w Apple Health. Zgodę zmienisz w aplikacji Zdrowie.",
-            en: "Read only: Fitgram writes nothing to Apple Health. Change access any time in the Health app.",
-            uk: "Лише читання: Fitgram нічого не записує в Apple Health. Доступ можна змінити в застосунку «Здоровʼя».",
-            ru: "Только чтение: Fitgram ничего не пишет в Apple Health. Доступ можно изменить в приложении «Здоровье».",
-            es: "Solo lectura: Fitgram no escribe nada en Apple Health. Cambia el acceso en la app Salud.")
+            pl: "Fitgram tylko odczytuje dane i nic nie zapisuje w Apple Health. Zgodę zmienisz w aplikacji Zdrowie.",
+            en: "Fitgram only reads data and writes nothing to Apple Health. You can change access in the Health app.",
+            uk:
+                "Fitgram лише читає дані й нічого не записує в Apple Health. Доступ можна змінити в застосунку «Здоров'я».",
+            ru:
+                "Fitgram только читает данные и ничего не записывает в Apple Health. Доступ можно изменить в приложении «Здоровье».",
+            es:
+                "Fitgram solo lee los datos y no escribe nada en Apple Health. Puedes cambiar el acceso en la app Salud."
+        )
     }
     fileprivate var closeTitle: String { TL(pl: "Zamknij", en: "Close", uk: "Закрити", ru: "Закрыть", es: "Cerrar") }
     fileprivate var heroTitle: String {
         TL(
-            pl: "Połącz Apple Health", en: "Connect Apple Health", uk: "Підключи Apple Health",
-            ru: "Подключи Apple Health", es: "Conecta Apple Health")
+            pl: "Połącz z Apple Health", en: "Connect Apple Health", uk: "Підключити Apple Health",
+            ru: "Подключить Apple Health", es: "Conectar Apple Health")
     }
     fileprivate var heroSubtitle: String {
         TL(
-            pl: "Treningi zwiększą dzienny budżet kalorii i pojawią się w osi dnia.",
-            en: "Workouts increase the daily calorie budget and appear in Today.",
-            uk: "Тренування збільшують денний бюджет калорій і з'являються сьогодні.",
-            ru: "Тренировки увеличивают дневной бюджет калорий и появляются на главной.",
-            es: "Los entrenamientos aumentan el presupuesto diario y aparecen en Hoy.")
+            pl: "Treningi pojawią się na ekranie Dziś i podniosą dzienną normę kalorii.",
+            en: "Workouts show up in Today and raise your daily calorie goal.",
+            uk: "Тренування з'являться на екрані «Сьогодні» й збільшать денну норму калорій.",
+            ru: "Тренировки появятся на экране «Сегодня» и увеличат дневную норму калорий.",
+            es: "Los entrenos aparecerán en Hoy y subirán tu objetivo diario de calorías.")
     }
     fileprivate var connectHealthLabel: String {
         TL(pl: "Połącz", en: "Connect", uk: "Підключити", ru: "Подключить", es: "Conectar")
@@ -240,11 +244,11 @@ extension ConnectionsView {
     }
     fileprivate var autoSyncHint: String {
         TL(
-            pl: "Autoodświeżanie treningów włączone na ekranie Dziś.",
-            en: "Workout auto-sync is on for Today.",
-            uk: "Автосинхронізацію тренувань увімкнено на екрані Сьогодні.",
-            ru: "Автосинхронизация тренировок включена на главной.",
-            es: "La sincronización automática está activa en Hoy.")
+            pl: "Nowe treningi same pojawią się na ekranie Dziś.",
+            en: "New workouts will show up in Today automatically.",
+            uk: "Нові тренування самі з'являться на екрані «Сьогодні».",
+            ru: "Новые тренировки сами появятся на экране «Сегодня».",
+            es: "Los nuevos entrenos aparecerán solos en Hoy.")
     }
 
     private static func healthMessage(
@@ -279,28 +283,28 @@ extension ConnectionsView {
 
     private static var unavailableMessage: String {
         TL(
-            pl: "Apple Health jest niedostępne na tym urządzeniu.",
-            en: "Apple Health is unavailable on this device.",
-            uk: "Apple Health недоступний на цьому пристрої.",
-            ru: "Apple Health недоступен на этом устройстве.",
+            pl: "Na tym urządzeniu nie ma Apple Health.",
+            en: "Apple Health isn't available on this device.",
+            uk: "На цьому пристрої немає Apple Health.",
+            ru: "На этом устройстве нет Apple Health.",
             es: "Apple Health no está disponible en este dispositivo.")
     }
 
     private static var deniedMessage: String {
         TL(
-            pl: "Dostęp do Apple Health jest wyłączony.",
-            en: "Apple Health access is off.",
-            uk: "Доступ до Apple Health вимкнено.",
-            ru: "Доступ к Apple Health выключен.",
-            es: "El acceso a Apple Health está desactivado.")
+            pl: "Brak dostępu do Apple Health.",
+            en: "No access to Apple Health.",
+            uk: "Немає доступу до Apple Health.",
+            ru: "Нет доступа к Apple Health.",
+            es: "Sin acceso a Apple Health.")
     }
 
     private static var importedMessageFormat: String {
         TL(
-            pl: "Zaimportowano: %lld treningów, %lld wpisów wagi.",
-            en: "Imported: %lld workouts, %lld weight entries.",
-            uk: "Імпортовано: %lld тренувань, %lld записів ваги.",
-            ru: "Импортировано: %lld тренировок, %lld записей веса.",
-            es: "Importado: %lld entrenamientos, %lld registros de peso.")
+            pl: "Zaimportowane treningi: %lld, pomiary wagi: %lld.",
+            en: "Imported workouts: %lld, weight entries: %lld.",
+            uk: "Імпортовано тренувань: %lld, записів ваги: %lld.",
+            ru: "Импортировано тренировок: %lld, записей веса: %lld.",
+            es: "Entrenos importados: %lld, registros de peso: %lld.")
     }
 }

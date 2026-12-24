@@ -107,10 +107,11 @@ struct LabelScannerSheet: View {
                     .foregroundStyle(Tokens.Palette.ink)
                 Text(
                     TL(
-                        pl: "Tekst rozpoznawany lokalnie na telefonie.",
-                        en: "Text is recognised locally on your phone.",
-                        uk: "Текст розпізнається локально на телефоні.", ru: "Текст распознаётся локально на телефоне.",
-                        es: "El texto se reconoce localmente en tu teléfono."
+                        pl: "Tekst odczytujemy na telefonie, zdjęcie nigdzie nie trafia.",
+                        en: "The text is read on your phone, the photo isn't sent anywhere.",
+                        uk: "Текст читаємо на телефоні, фото нікуди не надсилається.",
+                        ru: "Текст читаем на телефоне, фото никуда не отправляется.",
+                        es: "El texto se lee en tu teléfono, la foto no se envía a ningún sitio."
                     )
                 )
                 .font(Tokens.Font.manrope(12, weight: 600))

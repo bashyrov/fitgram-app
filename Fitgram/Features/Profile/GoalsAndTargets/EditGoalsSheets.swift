@@ -373,22 +373,23 @@ struct EditActivitySheet: View {
     private func title(for level: ActivityLevel) -> String {
         switch level {
         case .sedentary:
-            return TL(pl: "Siedzący", en: "Sedentary", uk: "Сидячий", ru: "Сидячий", es: "Sedentario")
+            return TL(
+                pl: "Mało ruchu", en: "Mostly sitting", uk: "Мало руху", ru: "Мало движения", es: "Poco movimiento")
         case .light:
             return TL(
-                pl: "Lekko aktywny",
+                pl: "Trochę ruchu",
                 en: "Lightly active",
-                uk: "Легка активність",
-                ru: "Легкая активность",
-                es: "Actividad ligera"
+                uk: "Трохи руху",
+                ru: "Немного движения",
+                es: "Algo activo"
             )
         case .moderate:
             return TL(
                 pl: "Umiarkowanie aktywny",
                 en: "Moderately active",
-                uk: "Помірна активність",
-                ru: "Средняя активность",
-                es: "Actividad moderada"
+                uk: "Помірно активний",
+                ru: "Умеренно активный",
+                es: "Moderadamente activo"
             )
         case .active:
             return TL(pl: "Aktywny", en: "Active", uk: "Активний", ru: "Активный", es: "Activo")
@@ -494,7 +495,7 @@ struct EditPlanSheet: View {
     private var recalculatingTitle: String {
         TL(
             pl: "Ola przelicza…",
-            en: "Ola recalculates…",
+            en: "Ola is recalculating…",
             uk: "Оля перераховує…",
             ru: "Оля пересчитывает…",
             es: "Ola está recalculando…"
@@ -612,14 +613,14 @@ extension OlaCalorieRecalculationSheet {
     private var header: some View {
         MonoH1(
             text: TL(
-                pl: "Ola przeliczy plan", en: "Ola will rebuild your plan", uk: "Оля перерахує план",
+                pl: "Ola przeliczy plan", en: "Ola will recalculate your plan", uk: "Оля перерахує план",
                 ru: "Оля пересчитает план", es: "Ola recalculará tu plan"),
             sub: TL(
-                pl: "Sprawdź dane jak w onboardingu. Po zapisie odświeżymy kalorie, makro, wodę i porady.",
-                en: "Review the same inputs as onboarding. We will refresh calories, macros, water and tips.",
-                uk: "Перевір дані як в онбордингу. Ми оновимо калорії, макро, воду і поради.",
-                ru: "Проверь данные как в онбординге. Мы обновим калории, макро, воду и советы.",
-                es: "Revisa los datos como en onboarding. Actualizaremos calorías, macros, agua y consejos."
+                pl: "Sprawdź swoje dane. Po zapisie przeliczymy kalorie, makro i wodę.",
+                en: "Check your details. After you save, we'll recalculate calories, macros and water.",
+                uk: "Перевір свої дані. Після збереження перерахуємо калорії, БЖВ і воду.",
+                ru: "Проверь свои данные. После сохранения пересчитаем калории, БЖУ и воду.",
+                es: "Revisa tus datos. Al guardar, recalcularemos calorías, macros y agua."
             )
         )
     }
@@ -677,7 +678,8 @@ extension OlaCalorieRecalculationSheet {
                     (
                         value: BiologicalSex.undisclosed,
                         title: TL(
-                            pl: "Nie podaję", en: "Prefer not to say", uk: "Не вказую", ru: "Не указываю",
+                            pl: "Wolę nie podawać", en: "Prefer not to say", uk: "Не хочу вказувати",
+                            ru: "Не хочу указывать",
                             es: "Prefiero no decirlo")
                     ),
                 ]
@@ -728,16 +730,16 @@ extension OlaCalorieRecalculationSheet {
         VStack(alignment: .leading, spacing: 12) {
             MonoLabel(
                 text: TL(
-                    pl: "Droga celu",
-                    en: "Goal journey",
-                    uk: "Шлях цілі",
-                    ru: "Путь цели",
-                    es: "Ruta del objetivo"
+                    pl: "Droga do celu",
+                    en: "Your way to the goal",
+                    uk: "Шлях до цілі",
+                    ru: "Путь к цели",
+                    es: "Camino al objetivo"
                 )
             )
             HStack(alignment: .bottom, spacing: 8) {
                 planWeightPillar(
-                    title: TL(pl: "Start", en: "Start", uk: "Старт", ru: "Старт", es: "Inicio"),
+                    title: TL(pl: "Start", en: "Start", uk: "Початок", ru: "Начало", es: "Inicio"),
                     value: goalStartWeightKg,
                     alignment: .leading
                 )
@@ -750,13 +752,13 @@ extension OlaCalorieRecalculationSheet {
             }
             captionSlider(
                 title: TL(
-                    pl: "Waga startowa", en: "Starting weight", uk: "Стартова вага", ru: "Стартовый вес",
+                    pl: "Waga na początku", en: "Starting weight", uk: "Вага на початку", ru: "Вес в начале",
                     es: "Peso inicial"),
                 value: $goalStartWeightKg
             )
             captionSlider(
                 title: TL(
-                    pl: "Waga celu", en: "Target weight", uk: "Цільова вага", ru: "Целевой вес",
+                    pl: "Docelowa waga", en: "Target weight", uk: "Цільова вага", ru: "Целевой вес",
                     es: "Peso objetivo"),
                 value: $goalTargetWeightKg
             )
@@ -800,11 +802,14 @@ extension OlaCalorieRecalculationSheet {
                         .foregroundStyle(paceTint)
                     Text(
                         TL(
-                            pl: "Szybkie tempo może obniżyć kalorie do bezpiecznego minimum.",
-                            en: "A fast pace can push calories down to the protected minimum.",
-                            uk: "Швидкий темп може знизити калорії до безпечного мінімуму.",
-                            ru: "Быстрый темп может снизить калории до безопасного минимума.",
-                            es: "Un ritmo rápido puede bajar las calorías al mínimo protegido."
+                            pl:
+                                "Przy szybkim tempie kalorii może być naprawdę mało. Nie zejdziemy poniżej bezpiecznego minimum.",
+                            en: "A fast pace can mean very few calories. We won't go below a safe minimum.",
+                            uk:
+                                "За швидкого темпу калорій може бути дуже мало. Нижче безпечного мінімуму не опустимось.",
+                            ru:
+                                "При быстром темпе калорий может быть совсем мало. Ниже безопасного минимума не опустимся.",
+                            es: "A un ritmo rápido las calorías pueden ser muy pocas. No bajaremos de un mínimo seguro."
                         )
                     )
                     .font(Tokens.Font.manrope(12, weight: 600))
@@ -820,11 +825,11 @@ extension OlaCalorieRecalculationSheet {
         VStack(alignment: .leading, spacing: 14) {
             MonoLabel(
                 text: TL(
-                    pl: "Nowy plan po zapisie",
-                    en: "New plan after saving",
-                    uk: "Новий план після збереження",
-                    ru: "Новый план после сохранения",
-                    es: "Nuevo plan al guardar"
+                    pl: "Twój nowy plan",
+                    en: "Your new plan",
+                    uk: "Твій новий план",
+                    ru: "Твой новый план",
+                    es: "Tu nuevo plan"
                 ),
                 onHero: true
             )
@@ -872,7 +877,7 @@ extension OlaCalorieRecalculationSheet {
         VStack(alignment: .leading, spacing: 12) {
             MonoLabel(
                 text: TL(
-                    pl: "Dieta i makro", en: "Diet and macros", uk: "Дієта і макро", ru: "Диета и макро",
+                    pl: "Dieta i makro", en: "Diet and macros", uk: "Раціон і БЖВ", ru: "Рацион и БЖУ",
                     es: "Dieta y macros")
             )
             VStack(spacing: 0) {
@@ -1022,15 +1027,17 @@ extension OlaCalorieRecalculationSheet {
 extension OlaCalorieRecalculationSheet {
     private func activityTitle(_ level: ActivityLevel) -> String {
         switch level {
-        case .sedentary: return TL(pl: "Siedzący", en: "Sedentary", uk: "Сидячий", ru: "Сидячий", es: "Sedentario")
+        case .sedentary:
+            return TL(
+                pl: "Mało ruchu", en: "Mostly sitting", uk: "Мало руху", ru: "Мало движения", es: "Poco movimiento")
         case .light:
             return TL(
-                pl: "Lekko aktywny", en: "Lightly active", uk: "Легка активність", ru: "Легкая активность",
-                es: "Actividad ligera")
+                pl: "Trochę ruchu", en: "Lightly active", uk: "Трохи руху", ru: "Немного движения",
+                es: "Algo activo")
         case .moderate:
             return TL(
-                pl: "Umiarkowanie aktywny", en: "Moderately active", uk: "Помірна активність", ru: "Средняя активность",
-                es: "Actividad moderada")
+                pl: "Umiarkowanie aktywny", en: "Moderately active", uk: "Помірно активний", ru: "Умеренно активный",
+                es: "Moderadamente activo")
         case .active: return TL(pl: "Aktywny", en: "Active", uk: "Активний", ru: "Активный", es: "Activo")
         case .veryActive:
             return TL(
@@ -1056,7 +1063,7 @@ extension OlaCalorieRecalculationSheet {
                 es: "Entrenos regulares varias veces por semana")
         case .active:
             return TL(
-                pl: "Dużo ruchu albo sport", en: "Lots of movement or sport", uk: "Багато руху або спорт",
+                pl: "Dużo ruchu albo sportu", en: "Lots of movement or sport", uk: "Багато руху або спорт",
                 ru: "Много движения или спорт", es: "Mucho movimiento o deporte")
         case .veryActive:
             return TL(
@@ -1069,13 +1076,16 @@ extension OlaCalorieRecalculationSheet {
     private func goalTitle(_ goal: GoalKind) -> String {
         switch goal {
         case .lose: return TL(pl: "Schudnąć", en: "Lose weight", uk: "Схуднути", ru: "Похудеть", es: "Perder peso")
-        case .gain: return TL(pl: "Przybrać", en: "Gain weight", uk: "Набрати", ru: "Набрать", es: "Ganar peso")
-        case .maintain: return TL(pl: "Utrzymać", en: "Maintain", uk: "Утримувати", ru: "Удерживать", es: "Mantener")
+        case .gain: return TL(pl: "Przytyć", en: "Gain weight", uk: "Набрати вагу", ru: "Набрать вес", es: "Ganar peso")
+        case .maintain:
+            return TL(
+                pl: "Utrzymać wagę", en: "Maintain weight", uk: "Тримати вагу", ru: "Держать вес",
+                es: "Mantener el peso")
         case .healthCondition: return TL(pl: "Zdrowie", en: "Health", uk: "Здоровʼя", ru: "Здоровье", es: "Salud")
         case .justTracking:
             return TL(
-                pl: "Tylko śledzić", en: "Just tracking", uk: "Просто відстежувати", ru: "Просто отслеживать",
-                es: "Solo seguimiento")
+                pl: "Tylko zapisuję", en: "Just logging", uk: "Просто записую", ru: "Просто записываю",
+                es: "Solo registrar")
         }
     }
 
@@ -1083,24 +1093,26 @@ extension OlaCalorieRecalculationSheet {
         switch goal {
         case .lose:
             return TL(
-                pl: "Deficyt i wyższe białko", en: "Deficit and higher protein", uk: "Дефіцит і більше білка",
-                ru: "Дефицит и больше белка", es: "Déficit y más proteína")
+                pl: "Mniej kalorii, więcej białka", en: "Fewer calories, more protein",
+                uk: "Менше калорій, більше білка",
+                ru: "Меньше калорий, больше белка", es: "Menos calorías, más proteína")
         case .gain:
             return TL(
-                pl: "Nadwyżka i więcej energii", en: "Surplus and more energy", uk: "Профіцит і більше енергії",
-                ru: "Профицит и больше энергии", es: "Superávit y más energía")
+                pl: "Więcej kalorii i energii", en: "More calories and energy", uk: "Більше калорій та енергії",
+                ru: "Больше калорий и энергии", es: "Más calorías y energía")
         case .maintain:
             return TL(
-                pl: "Stabilna norma", en: "Stable target", uk: "Стабільна норма", ru: "Стабильная норма",
-                es: "Objetivo estable")
+                pl: "Tyle, ile spalasz", en: "As much as you burn", uk: "Стільки, скільки витрачаєш",
+                ru: "Столько, сколько тратишь",
+                es: "Lo mismo que gastas")
         case .healthCondition:
             return TL(
-                pl: "Spokojny plan zdrowotny", en: "A calmer health plan", uk: "Спокійний план для здоровʼя",
-                ru: "Спокойный план здоровья", es: "Plan de salud tranquilo")
+                pl: "Spokojny plan dla zdrowia", en: "A calm plan for your health", uk: "Спокійний план для здоров'я",
+                ru: "Спокойный план для здоровья", es: "Un plan tranquilo para tu salud")
         case .justTracking:
             return TL(
-                pl: "Bez presji na zmianę wagi", en: "No pressure to change weight", uk: "Без тиску змінювати вагу",
-                ru: "Без давления менять вес", es: "Sin presión por cambiar peso")
+                pl: "Waga nie jest tu ważna", en: "Weight doesn't matter here", uk: "Вага тут не головне",
+                ru: "Вес тут не главное", es: "Aquí el peso no importa")
         }
     }
 }
@@ -1164,11 +1176,11 @@ struct EditMacrosSheet: View {
             ProfileMacroEditorRow(
                 title: L("Protein"),
                 subtitle: TL(
-                    pl: "Sytość i ochrona mięśni",
-                    en: "Satiety and muscle support",
-                    uk: "Ситість і підтримка мʼязів",
-                    ru: "Сытость и поддержка мышц",
-                    es: "Saciedad y soporte muscular"
+                    pl: "Syci i chroni mięśnie",
+                    en: "Keeps you full, protects muscle",
+                    uk: "Дає ситість, береже м'язи",
+                    ru: "Даёт сытость, бережёт мышцы",
+                    es: "Sacia y protege el músculo"
                 ),
                 symbol: "bolt",
                 color: Tokens.Mono.strong,
@@ -1179,7 +1191,7 @@ struct EditMacrosSheet: View {
                 title: L("Carbs"),
                 subtitle: TL(
                     pl: "Energia na dzień i trening",
-                    en: "Energy for the day and training",
+                    en: "Energy for the day and workouts",
                     uk: "Енергія на день і тренування",
                     ru: "Энергия на день и тренировки",
                     es: "Energía para el día y entrenar"
@@ -1192,11 +1204,11 @@ struct EditMacrosSheet: View {
             ProfileMacroEditorRow(
                 title: L("Fat"),
                 subtitle: TL(
-                    pl: "Hormony, smak i stabilność",
-                    en: "Hormones, flavor and steadiness",
-                    uk: "Гормони, смак і стабільність",
-                    ru: "Гормоны, вкус и стабильность",
-                    es: "Hormonas, sabor y estabilidad"
+                    pl: "Dla hormonów i smaku",
+                    en: "For hormones and flavor",
+                    uk: "Для гормонів і смаку",
+                    ru: "Для гормонов и вкуса",
+                    es: "Para las hormonas y el sabor"
                 ),
                 symbol: "drop",
                 color: Tokens.Mono.fat,
@@ -1243,31 +1255,31 @@ struct EditMacrosSheet: View {
 
     private var macroHeaderTitle: String {
         TL(
-            pl: "Makro na przyszłe dni",
-            en: "Macros for future days",
-            uk: "Макро на майбутні дні",
-            ru: "Макро на будущие дни",
-            es: "Macros para próximos días"
+            pl: "Makro na kolejne dni",
+            en: "Macros from now on",
+            uk: "БЖВ на наступні дні",
+            ru: "БЖУ на следующие дни",
+            es: "Macros para los próximos días"
         )
     }
 
     private var macroHeaderSubtitle: String {
         TL(
-            pl: "To zmienia profilowy cel. Dzisiejszy dzień można nadal dostroić osobno na głównej.",
-            en: "This changes your profile target. Today can still be tuned separately on Home.",
-            uk: "Це змінює ціль профілю. Сьогоднішній день можна окремо налаштувати на головній.",
-            ru: "Это меняет цель профиля. Сегодняшний день всё ещё можно настроить отдельно на главной.",
-            es: "Esto cambia el objetivo del perfil. Hoy aún se puede ajustar aparte en Inicio."
+            pl: "Zmieniasz normę na stałe. Sam dzisiejszy dzień poprawisz na ekranie Dziś.",
+            en: "This changes your goal for good. To adjust just today, use the Today screen.",
+            uk: "Норма зміниться назавжди. Лише сьогоднішній день можна змінити на екрані «Сьогодні».",
+            ru: "Норма изменится насовсем. Только сегодняшний день можно изменить на экране «Сегодня».",
+            es: "Cambias tu objetivo para siempre. Solo el día de hoy se ajusta en la pantalla Hoy."
         )
     }
 
     private var resetTitle: String {
         TL(
-            pl: "Wróć do zalecanych",
-            en: "Back to recommended",
+            pl: "Przywróć zalecane",
+            en: "Restore recommended",
             uk: "Повернути рекомендовані",
             ru: "Вернуть рекомендованные",
-            es: "Volver a recomendado"
+            es: "Volver a lo recomendado"
         )
     }
 }
@@ -1665,22 +1677,22 @@ extension EditMainGoalSheet {
         switch goal {
         case .lose: return TL(pl: "Schudnąć", en: "Lose weight", uk: "Схуднути", ru: "Похудеть", es: "Perder peso")
         case .gain:
-            return TL(pl: "Przybrać masę", en: "Gain weight", uk: "Набрати вагу", ru: "Набрать вес", es: "Ganar peso")
+            return TL(pl: "Przytyć", en: "Gain weight", uk: "Набрати вагу", ru: "Набрать вес", es: "Ganar peso")
         case .maintain:
             return TL(
-                pl: "Utrzymać wagę", en: "Maintain weight", uk: "Утримувати вагу", ru: "Удерживать вес",
-                es: "Mantener peso")
+                pl: "Utrzymać wagę", en: "Maintain weight", uk: "Тримати вагу", ru: "Держать вес",
+                es: "Mantener el peso")
         case .healthCondition:
             return TL(
-                pl: "Cel zdrowotny", en: "Health goal", uk: "Ціль здоровʼя", ru: "Цель здоровья",
+                pl: "Cel zdrowotny", en: "Health goal", uk: "Здоров'я", ru: "Здоровье",
                 es: "Objetivo de salud")
         case .justTracking:
             return TL(
-                pl: "Tylko obserwuję",
-                en: "Just tracking",
-                uk: "Просто відстежую",
-                ru: "Просто отслеживаю",
-                es: "Solo seguimiento"
+                pl: "Tylko zapisuję",
+                en: "Just logging",
+                uk: "Просто записую",
+                ru: "Просто записываю",
+                es: "Solo registrar"
             )
         }
     }
@@ -1689,43 +1701,43 @@ extension EditMainGoalSheet {
         switch goal {
         case .lose:
             return TL(
-                pl: "Łagodny deficyt i kontrola apetytu",
-                en: "Gentle deficit and appetite control",
-                uk: "Мʼякий дефіцит і контроль апетиту",
-                ru: "Мягкий дефицит и контроль аппетита",
-                es: "Déficit suave y control del apetito"
+                pl: "Trochę mniej kalorii, mniej głodu",
+                en: "A few less calories, less hunger",
+                uk: "Трохи менше калорій, менше голоду",
+                ru: "Чуть меньше калорий, меньше голода",
+                es: "Algo menos de calorías, menos hambre"
             )
         case .gain:
             return TL(
-                pl: "Więcej energii pod masę i trening",
-                en: "More energy for gain and training",
+                pl: "Więcej energii na masę i trening",
+                en: "More energy for muscle and training",
                 uk: "Більше енергії для набору і тренувань",
                 ru: "Больше энергии для набора и тренировок",
                 es: "Más energía para ganar peso y entrenar"
             )
         case .maintain:
             return TL(
-                pl: "Stabilna waga bez skoków",
-                en: "Stable weight without swings",
-                uk: "Стабільна вага без стрибків",
-                ru: "Стабильный вес без скачков",
-                es: "Peso estable sin altibajos"
+                pl: "Waga bez skoków",
+                en: "Weight without swings",
+                uk: "Вага без стрибків",
+                ru: "Вес без скачков",
+                es: "Peso sin altibajos"
             )
         case .healthCondition:
             return TL(
-                pl: "Spokojny plan pod zdrowie",
-                en: "A calmer plan for health",
-                uk: "Спокійний план для здоровʼя",
+                pl: "Spokojny plan dla zdrowia",
+                en: "A calm plan for your health",
+                uk: "Спокійний план для здоров'я",
                 ru: "Спокойный план для здоровья",
-                es: "Un plan más tranquilo para la salud"
+                es: "Un plan tranquilo para tu salud"
             )
         case .justTracking:
             return TL(
-                pl: "Bez presji, po prostu zapisuj",
-                en: "No pressure, just log",
-                uk: "Без тиску, просто записуй",
-                ru: "Без давления, просто записывай",
-                es: "Sin presión, solo registra"
+                pl: "Po prostu zapisuj, co jesz",
+                en: "Just log what you eat",
+                uk: "Просто записуй, що їси",
+                ru: "Просто записывай, что ешь",
+                es: "Solo apunta lo que comes"
             )
         }
     }
@@ -1735,16 +1747,16 @@ extension EditMainGoalSheet {
     }
 
     private var startWeightLabel: String {
-        TL(pl: "Start", en: "Start", uk: "Старт", ru: "Старт", es: "Inicio")
+        TL(pl: "Start", en: "Start", uk: "Початок", ru: "Начало", es: "Inicio")
     }
 
     private var startWeightTitle: String {
         TL(
-            pl: "Waga startowa celu",
-            en: "Goal start weight",
-            uk: "Стартова вага цілі",
-            ru: "Стартовый вес цели",
-            es: "Peso inicial del objetivo"
+            pl: "Waga na początku",
+            en: "Starting weight",
+            uk: "Вага на початку",
+            ru: "Вес в начале",
+            es: "Peso inicial"
         )
     }
 
@@ -1770,49 +1782,34 @@ extension EditMainGoalSheet {
 
     private var slowerPaceLabel: String {
         TL(
-            pl: "Wolniej · bezpieczniej", en: "Slower · safer", uk: "Повільніше · безпечніше",
-            ru: "Медленнее · безопаснее", es: "Más lento · más seguro")
+            pl: "Wolniej · łatwiej", en: "Slower · easier", uk: "Повільніше · легше",
+            ru: "Медленнее · легче", es: "Más lento · más fácil")
     }
 
     private var fasterPaceLabel: String {
         TL(
-            pl: "Szybciej · intensywniej", en: "Faster · more intense", uk: "Швидше · інтенсивніше",
-            ru: "Быстрее · интенсивнее", es: "Más rápido · más intenso")
+            pl: "Szybciej · trudniej", en: "Faster · harder", uk: "Швидше · важче",
+            ru: "Быстрее · тяжелее", es: "Más rápido · más duro")
     }
 
     private var estimatedEndPrefix: String {
         TL(
-            pl: "Szacowany koniec: ", en: "Estimated finish: ", uk: "Орієнтовне завершення: ",
-            ru: "Примерное завершение: ", es: "Final estimado: ")
+            pl: "Koniec około: ", en: "You'll be done around: ", uk: "Завершиш приблизно: ",
+            ru: "Закончишь примерно: ", es: "Terminarás hacia: ")
     }
 
     private var paceWarningText: String {
         TL(
             pl:
-                """
-                To bardzo intensywne tempo. Trwałe rezultaty zwykle łatwiej utrzymać przy 0,25–0,5 kg/tydzień. W razie \
-                wątpliwości skonsultuj plan ze specjalistą.
-                """,
+                "To bardzo szybkie tempo. Bezpieczniej jest 0,25-0,5 kg na tydzień. Porozmawiaj z dietetykiem.",
             en:
-                """
-                This is a very intense pace. Long-term results are usually easier to keep at 0.25–0.5 kg/week. If unsure, \
-                review the plan with a specialist.
-                """,
+                "That's very fast. 0.25–0.5 kg a week is safer. Talk to a dietitian first.",
             uk:
-                """
-                Це дуже інтенсивний темп. Довгострокові результати зазвичай легше втримати при 0,25–0,5 кг/тиждень. Якщо є \
-                сумніви, обговори план зі спеціалістом.
-                """,
+                "Це дуже швидко. Безпечніше — 0,25–0,5 кг на тиждень. Порадься з дієтологом.",
             ru:
-                """
-                Это очень интенсивный темп. Долгосрочный результат обычно легче удержать при 0,25–0,5 кг в неделю. Если есть \
-                сомнения, обсуди план со специалистом.
-                """,
+                "Это очень быстро. Безопаснее — 0,25–0,5 кг в неделю. Посоветуйся с диетологом.",
             es:
-                """
-                Este ritmo es muy intenso. Los resultados duraderos suelen mantenerse mejor con 0,25–0,5 kg/semana. Si tienes \
-                dudas, revisa el plan con un especialista.
-                """
+                "Es un ritmo muy rápido. Es más seguro 0,25–0,5 kg por semana. Consúltalo con un nutricionista."
         )
     }
 
@@ -1910,7 +1907,7 @@ struct EditProfileDataSheet: View {
                                 pl: "Wolę nie podawać",
                                 en: "Prefer not to say",
                                 uk: "Не хочу вказувати",
-                                ru: "Предпочитаю не указывать",
+                                ru: "Не хочу указывать",
                                 es: "Prefiero no decirlo"
                             )
                         ),

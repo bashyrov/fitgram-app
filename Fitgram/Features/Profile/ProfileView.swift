@@ -303,7 +303,7 @@ struct ProfileView: View {
                 unit: "/ \(AchievementCatalog.all.count)",
                 dark: true
             )
-            MonoStat(label: L("Waga"), value: heroWeightValue, unit: user?.weightKg == nil ? "" : "kg", dark: true)
+            MonoStat(label: L("Waga"), value: heroWeightValue, unit: user?.weightKg == nil ? "" : L("kg"), dark: true)
         }
         .padding(.top, 14)
         .overlay(alignment: .top) {
@@ -315,7 +315,7 @@ struct ProfileView: View {
 
     private var heroWeightValue: String {
         guard let weight = user?.weightKg else { return "—" }
-        return String(format: "%.1f", weight).replacingOccurrences(of: ".", with: ",")
+        return String(format: "%.1f", locale: .app, weight)
     }
 
     private var avatarHero: some View {
@@ -353,11 +353,11 @@ struct ProfileView: View {
                 number: "01",
                 title: L("Centrum profilu"),
                 caption: TL(
-                    pl: "Najważniejsze skróty",
-                    en: "Key shortcuts",
-                    uk: "Головні ярлики",
-                    ru: "Главные ярлыки",
-                    es: "Atajos clave"
+                    pl: "Szybki dostęp",
+                    en: "Quick access",
+                    uk: "Швидкий доступ",
+                    ru: "Быстрый доступ",
+                    es: "Acceso rápido"
                 )
             )
             LazyVGrid(
@@ -484,11 +484,11 @@ struct ProfileView: View {
                 symbol: "sparkles",
                 title: L("Odblokuj pełną Olę"),
                 subtitle: TL(
-                    pl: "7 dni za darmo · duże limity · Ola AI",
-                    en: "7 days free · high limits · Ola AI",
-                    uk: "7 днів безкоштовно · великі ліміти · ШІ-коуч Оля",
-                    ru: "7 дней бесплатно · большие лимиты · ИИ-коуч Оля",
-                    es: "7 días gratis · límites altos · Ola AI"
+                    pl: "7 dni za darmo · duże limity · porady Oli",
+                    en: "7 days free · high limits · Ola's tips",
+                    uk: "7 днів безкоштовно · великі ліміти · поради Олі",
+                    ru: "7 дней бесплатно · большие лимиты · советы Оли",
+                    es: "7 días gratis · límites altos · consejos de Ola"
                 ),
                 showsChevron: true
             )
@@ -762,7 +762,8 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 0) {
             profileSectionHeader(
                 number: "06",
-                title: TL(pl: "Skróty", en: "Shortcuts", uk: "Ярлики", ru: "Ярлыки", es: "Atajos")
+                title: TL(
+                    pl: "Na skróty", en: "Shortcuts", uk: "Швидкий доступ", ru: "Быстрый доступ", es: "Accesos rápidos")
             )
             VStack(spacing: 0) {
                 Button {
@@ -808,8 +809,7 @@ struct ProfileView: View {
 
     private var weightAuxiliary: String? {
         guard let weight = user?.weightKg else { return nil }
-        return String(format: "%.1f kg", weight)
-            .replacingOccurrences(of: ".", with: ",")
+        return String(format: "%.1f", locale: .app, weight) + " " + L("kg")
     }
 
     private var challengesAuxiliary: String? {

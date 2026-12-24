@@ -259,11 +259,11 @@ struct TodayView: View {
                 title: L("Dzienny cel wody"),
                 message: String.localizedStringWithFormat(
                     TL(
-                        pl: "500–8000 ml. Twoja norma: %lld ml.",
-                        en: "500–8000 ml. Your recommended goal: %lld ml.",
-                        uk: "500–8000 мл. Твоя норма: %lld мл.",
-                        ru: "500–8000 мл. Твоя норма: %lld мл.",
-                        es: "500–8000 ml. Tu objetivo recomendado: %lld ml."
+                        pl: "500–8000 ml. Dla Ciebie: %lld ml.",
+                        en: "500–8000 ml. We suggest %lld ml.",
+                        uk: "500–8000 мл. Для тебе: %lld мл.",
+                        ru: "500–8000 мл. Для тебя: %lld мл.",
+                        es: "500–8000 ml. Para ti: %lld ml."
                     ),
                     recommendedWaterGoal
                 ),
@@ -318,19 +318,19 @@ struct TodayView: View {
             TodayGoalDialog(
                 icon: nil,
                 title: TL(
-                    pl: "Cel kalorii na ten dzień",
-                    en: "Calorie goal for this day",
-                    uk: "Ціль калорій на цей день",
-                    ru: "Цель калорий на этот день",
-                    es: "Objetivo de calorías de este día"
+                    pl: "Kalorie na ten dzień",
+                    en: "Calories for this day",
+                    uk: "Калорії на цей день",
+                    ru: "Калории на этот день",
+                    es: "Calorías de este día"
                 ),
                 message: TL(
-                    pl: "1000–4500 kcal. Ta zmiana działa tylko dla tego dnia. Przyszłe normy zmienisz w Profilu.",
-                    en: "1000–4500 kcal. This change applies only to this day. Future targets are edited in Profile.",
-                    uk: "1000–4500 ккал. Ця зміна діє лише для цього дня. Майбутні цілі змінюються в профілі.",
+                    pl: "1000–4500 kcal, tylko na ten dzień. Stałą normę zmienisz w Profilu.",
+                    en: "1000–4500 kcal, just for this day. Change your regular goal in Profile.",
+                    uk: "1000–4500 ккал, лише на цей день. Постійну норму можна змінити в Профілі.",
                     ru:
-                        "1000–4500 ккал. Это изменение действует только для этого дня. Будущие цели меняются в профиле.",
-                    es: "1000–4500 kcal. Este cambio solo aplica a este día. Los objetivos futuros se editan en Perfil."
+                        "1000–4500 ккал, только на этот день. Постоянную норму можно изменить в Профиле.",
+                    es: "1000–4500 kcal, solo para este día. Tu objetivo habitual se cambia en Perfil."
                 ),
                 value: $calorieGoalDraft,
                 unit: L("kcal"),
@@ -432,22 +432,22 @@ private struct DailyMacroGoalEditorSheet: View {
                     MonoH1(
                         text: title,
                         sub: TL(
-                            pl: "Zmieniasz tylko wybrany dzień. Przyszłe cele zostają w Profilu.",
-                            en: "You are changing only the selected day. Future targets stay in Profile.",
-                            uk: "Ти змінюєш лише вибраний день. Майбутні цілі залишаються в профілі.",
-                            ru: "Ты меняешь только выбранный день. Будущие цели остаются в профиле.",
-                            es: "Solo cambias el día elegido. Los objetivos futuros quedan en Perfil."
+                            pl: "Zmieniasz tylko ten dzień. Stałą normę znajdziesz w Profilu.",
+                            en: "This changes only this day. Your regular goal is in Profile.",
+                            uk: "Зміниться лише цей день. Постійна норма — у Профілі.",
+                            ru: "Изменится только этот день. Постоянная норма — в Профиле.",
+                            es: "Solo cambias este día. Tu objetivo habitual está en Perfil."
                         )
                     )
                     .padding(.bottom, 8)
                     TodayMacroEditorRow(
                         title: L("Protein"),
                         subtitle: TL(
-                            pl: "Sytość i ochrona mięśni",
-                            en: "Satiety and muscle support",
-                            uk: "Ситість і підтримка мʼязів",
-                            ru: "Сытость и поддержка мышц",
-                            es: "Saciedad y soporte muscular"
+                            pl: "Syci i chroni mięśnie",
+                            en: "Keeps you full, protects muscle",
+                            uk: "Дає ситість, береже м'язи",
+                            ru: "Даёт сытость, бережёт мышцы",
+                            es: "Sacia y protege el músculo"
                         ),
                         symbol: "bolt",
                         color: Tokens.Mono.strong,
@@ -458,7 +458,7 @@ private struct DailyMacroGoalEditorSheet: View {
                         title: L("Carbs"),
                         subtitle: TL(
                             pl: "Energia na dzień i trening",
-                            en: "Energy for the day and training",
+                            en: "Energy for the day and workouts",
                             uk: "Енергія на день і тренування",
                             ru: "Энергия на день и тренировки",
                             es: "Energía para el día y entrenar"
@@ -471,11 +471,11 @@ private struct DailyMacroGoalEditorSheet: View {
                     TodayMacroEditorRow(
                         title: L("Fat"),
                         subtitle: TL(
-                            pl: "Hormony, smak i stabilność",
-                            en: "Hormones, flavor and steadiness",
-                            uk: "Гормони, смак і стабільність",
-                            ru: "Гормоны, вкус и стабильность",
-                            es: "Hormonas, sabor y estabilidad"
+                            pl: "Dla hormonów i smaku",
+                            en: "For hormones and flavor",
+                            uk: "Для гормонів і смаку",
+                            ru: "Для гормонов и вкуса",
+                            es: "Para las hormonas y el sabor"
                         ),
                         symbol: "drop",
                         color: Tokens.Mono.fat,
@@ -503,7 +503,9 @@ private struct DailyMacroGoalEditorSheet: View {
     }
 
     private var title: String {
-        TL(pl: "Makro dnia", en: "Daily macros", uk: "Макро дня", ru: "Макро дня", es: "Macros del día")
+        TL(
+            pl: "Makro na ten dzień", en: "Macros for the day", uk: "БЖВ на день", ru: "БЖУ на день",
+            es: "Macros del día")
     }
 
     // Mockup: dark hero strip with a hi chart icon and the B/W/T total.

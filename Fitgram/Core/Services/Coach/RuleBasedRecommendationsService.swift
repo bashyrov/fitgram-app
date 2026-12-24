@@ -72,21 +72,20 @@ final class RuleBasedRecommendationsService: RecommendationsServing {
             warnings.append(
                 TL(
                     pl:
-                        "Tempo było zbyt agresywne — ustawiliśmy minimalne kalorie, żeby chronić zdrowie. Rozważ spokojniejszy plan.",
+                        "To tempo było za szybkie, więc podnieśliśmy kalorie do bezpiecznego minimum. Pomyśl o "
+                        + "spokojniejszym planie.",
                     en:
-                        "Your pace was too aggressive — we set a calorie minimum to protect your health. Consider a slower plan.",
+                        "That pace was too fast, so we raised your calories to a safe minimum. Consider a slower "
+                        + "plan.",
                     uk:
-                        "Темп був занадто агресивний — ми поставили мінімум калорій, щоб захистити здоровʼя. Розглянь спокійніший план.",
+                        "Темп був зашвидкий, тож ми підняли калорії до безпечного мінімуму. Подумай про спокійніший "
+                        + "план.",
                     ru:
-                        """
-                        Темп был слишком агрессивным — мы поставили минимум калорий, чтобы защитить здоровье. Рассмотри более \
-                        спокойный план.
-                        """,
+                        "Темп был слишком быстрым, поэтому мы подняли калории до безопасного минимума. Подумай о "
+                        + "более спокойном плане.",
                     es:
-                        """
-                        El ritmo era demasiado agresivo: fijamos un mínimo de calorías para proteger tu salud. Considera un plan más \
-                        lento.
-                        """
+                        "Era demasiado rápido, así que hemos subido las calorías a un mínimo seguro. Piensa en un "
+                        + "plan más tranquilo."
                 )
             )
         }
@@ -95,14 +94,16 @@ final class RuleBasedRecommendationsService: RecommendationsServing {
                 String.localizedStringWithFormat(
                     TL(
                         pl:
-                            "Tempo %@ kg/tydzień jest dość intensywne. Większość osób trwale dowozi wyniki przy 0.25-0.5 kg/tydzień.",
-                        en: "Pace %@ kg/week is quite intense. Most people get lasting results at 0.25-0.5 kg/week.",
+                            "%@ kg na tydzień to szybko. Zwykle najlepiej utrzymuje się efekt przy 0,25-0,5 kg na "
+                            + "tydzień.",
+                        en: "%@ kg a week is fast. Results usually last best at 0.25-0.5 kg a week.",
                         uk:
-                            "Темп %@ кг/тиждень доволі інтенсивний. Більшість людей стабільно тримають результат при 0.25-0.5 кг/тиждень.",
+                            "%@ кг на тиждень — це швидко. Зазвичай результат найкраще тримається при 0,25-0,5 кг на "
+                            + "тиждень.",
                         ru:
-                            "Темп %@ кг/неделю довольно интенсивный. Большинство людей стабильно держат результат при 0.25-0.5 кг/неделю.",
+                            "%@ кг в неделю — это быстро. Обычно результат лучше держится при 0,25-0,5 кг в неделю.",
                         es:
-                            "Un ritmo de %@ kg/semana es bastante intenso. La mayoría logra resultados duraderos con 0.25-0.5 kg/semana."
+                            "%@ kg por semana es rápido. Los resultados suelen durar más con 0,25-0,5 kg por semana."
                     ),
                     formatted(pace)
                 )
