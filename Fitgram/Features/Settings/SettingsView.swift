@@ -369,28 +369,28 @@ struct SettingsView: View {
         switch result {
         case .unavailable:
             return TL(
-                pl: "Apple Health jest niedostępne na tym urządzeniu",
-                en: "Apple Health is unavailable on this device",
-                uk: "Apple Health недоступний на цьому пристрої",
-                ru: "Apple Health недоступен на этом устройстве",
+                pl: "Na tym urządzeniu nie ma Apple Health",
+                en: "Apple Health isn't available on this device",
+                uk: "На цьому пристрої немає Apple Health",
+                ru: "На этом устройстве нет Apple Health",
                 es: "Apple Health no está disponible en este dispositivo"
             )
         case .denied:
             return TL(
-                pl: "Brak zgody — możesz włączyć w Ustawieniach iOS",
-                en: "No permission — you can enable it in iOS Settings",
-                uk: "Немає дозволу — його можна ввімкнути в налаштуваннях iOS",
-                ru: "Нет разрешения — его можно включить в настройках iOS",
-                es: "Sin permiso — puedes activarlo en Ajustes de iOS"
+                pl: "Brak zgody. Włączysz ją w Ustawieniach iPhone'a",
+                en: "No permission. Turn it on in iPhone Settings",
+                uk: "Немає дозволу. Увімкни його в Налаштуваннях iPhone",
+                ru: "Нет доступа. Включи его в Настройках iPhone",
+                es: "Sin permiso. Actívalo en los Ajustes del iPhone"
             )
         case .imported(let count):
             return String.localizedStringWithFormat(
                 TL(
-                    pl: "Zaimportowano %lld wpisów",
-                    en: "Imported %lld entries",
-                    uk: "Імпортовано %lld записів",
-                    ru: "Импортировано %lld записей",
-                    es: "Se importaron %lld entradas"
+                    pl: "Zaimportowane wpisy: %lld",
+                    en: "Entries imported: %lld",
+                    uk: "Імпортовано записів: %lld",
+                    ru: "Импортировано записей: %lld",
+                    es: "Registros importados: %lld"
                 ),
                 count
             )
@@ -407,7 +407,7 @@ struct SettingsView: View {
                 pl: "Spróbuj ponownie za chwilę",
                 en: "Try again in a moment",
                 uk: "Спробуй ще раз трохи пізніше",
-                ru: "Попробуйте еще раз чуть позже",
+                ru: "Попробуй ещё раз чуть позже",
                 es: "Inténtalo de nuevo en un momento"
             )
         }
@@ -638,7 +638,7 @@ struct SettingsView: View {
     }
 
     private var preferencesTitle: String {
-        TL(pl: "Preferencje", en: "Preferences", uk: "Параметри", ru: "Параметры", es: "Preferencias")
+        TL(pl: "Preferencje", en: "Preferences", uk: "Налаштування", ru: "Настройки", es: "Preferencias")
     }
 
     private var appLanguageTitle: String {
@@ -649,8 +649,8 @@ struct SettingsView: View {
 
     private var aiCalibrationTitle: String {
         TL(
-            pl: "Kalibracja AI", en: "AI calibration", uk: "Калібрування AI", ru: "Калибровка AI",
-            es: "Calibración de AI")
+            pl: "Dopasowanie AI", en: "AI tuning", uk: "Налаштування ШІ", ru: "Настройка ИИ",
+            es: "Ajuste de la IA")
     }
 
     private var appearanceTitle: String {
@@ -671,8 +671,9 @@ struct SettingsView: View {
 
     private var restartOnboardingTitle: String {
         TL(
-            pl: "Powtórz onboarding", en: "Replay onboarding", uk: "Повторити онбординг", ru: "Повторить онбординг",
-            es: "Repetir introducción")
+            pl: "Przejdź konfigurację od nowa", en: "Redo the setup", uk: "Пройти налаштування ще раз",
+            ru: "Пройти настройку заново",
+            es: "Repetir la configuración")
     }
 
     private var remindersThemeUnitsTitle: String {
@@ -687,36 +688,36 @@ struct SettingsView: View {
 
     private var remindersMutedTitle: String {
         TL(
-            pl: "Przypomnienia wyciszone", en: "Reminders muted", uk: "Нагадування вимкнено",
-            ru: "Напоминания выключены", es: "Recordatorios silenciados")
+            pl: "Przypomnienia wyłączone", en: "Reminders off", uk: "Нагадування вимкнено",
+            ru: "Напоминания выключены", es: "Recordatorios desactivados")
     }
 
     private var remindersActiveFormat: String {
         TL(
-            pl: "Przypomnienia (%lld / 3 aktywne)",
-            en: "Reminders (%lld / 3 active)",
-            uk: "Нагадування (%lld / 3 активні)",
-            ru: "Напоминания (%lld / 3 активны)",
-            es: "Recordatorios (%lld / 3 activos)"
+            pl: "Przypomnienia (włączone %lld z 3)",
+            en: "Reminders (%lld of 3 on)",
+            uk: "Нагадування (увімкнено %lld з 3)",
+            ru: "Напоминания (включено %lld из 3)",
+            es: "Recordatorios (%lld de 3 activos)"
         )
     }
 
     private var privacyOffTitle: String {
         TL(
-            pl: "Prywatność — wyłączone", en: "Privacy — off", uk: "Приватність — вимкнено",
-            ru: "Приватность — выключено", es: "Privacidad — desactivada")
+            pl: "Prywatność: tylko ja", en: "Privacy: just me", uk: "Приватність: тільки я",
+            ru: "Приватность: только я", es: "Privacidad: solo yo")
     }
 
     private var privacyFriendsTitle: String {
         TL(
-            pl: "Prywatność — znajomi", en: "Privacy — friends", uk: "Приватність — друзі", ru: "Приватность — друзья",
-            es: "Privacidad — amigos")
+            pl: "Prywatność: znajomi", en: "Privacy: friends", uk: "Приватність: друзі", ru: "Приватность: друзья",
+            es: "Privacidad: amigos")
     }
 
     private var privacyLinkTitle: String {
         TL(
-            pl: "Prywatność — z linkiem", en: "Privacy — with link", uk: "Приватність — за посиланням",
-            ru: "Приватность — по ссылке", es: "Privacidad — con enlace")
+            pl: "Prywatność: osoby z linkiem", en: "Privacy: anyone with the link", uk: "Приватність: за посиланням",
+            ru: "Приватность: по ссылке", es: "Privacidad: con enlace")
     }
 
     private var integrationsTitle: String {
@@ -725,11 +726,11 @@ struct SettingsView: View {
 
     private var connectionsHint: String {
         TL(
-            pl: "Treningi z integracji i ręcznego wpisu zwiększają dzienny budżet kcal.",
-            en: "Connected and manual workouts increase today's kcal budget.",
-            uk: "Інтеграції та ручні тренування збільшують денний бюджет ккал.",
-            ru: "Интеграции и ручные тренировки увеличивают дневной бюджет ккал.",
-            es: "Entrenamientos conectados y manuales aumentan el presupuesto kcal.")
+            pl: "Treningi podnoszą dzienną normę kalorii.",
+            en: "Workouts raise your daily calorie goal.",
+            uk: "Тренування збільшують денну норму калорій.",
+            ru: "Тренировки увеличивают дневную норму калорий.",
+            es: "Los entrenos suben tu objetivo diario de calorías.")
     }
 
     private var activitySettingsTitle: String {
@@ -740,11 +741,11 @@ struct SettingsView: View {
 
     private var activitySettingsSubtitle: String {
         TL(
-            pl: "Czy treningi mają zwiększać dzienny cel kcal",
-            en: "Choose whether workouts increase the daily kcal target",
-            uk: "Чи мають тренування збільшувати денну ціль ккал",
-            ru: "Выбрать, будут ли тренировки увеличивать дневную норму ккал",
-            es: "Elige si los entrenos aumentan el objetivo diario de kcal")
+            pl: "Czy doliczać treningi do dziennej normy",
+            en: "Whether workouts add to your daily goal",
+            uk: "Чи додавати тренування до денної норми",
+            ru: "Добавлять ли тренировки к дневной норме",
+            es: "Si los entrenos suman a tu objetivo diario")
     }
 
     private var importWeightHealthTitle: String {
@@ -762,11 +763,11 @@ struct SettingsView: View {
 
     private var appleHealthHint: String {
         TL(
-            pl: "Wczytuje wpisy wagi z Apple Health. O zgodę poprosimy dopiero po stuknięciu przycisku.",
-            en: "Reads weight entries from Apple Health. Permission is requested only when you tap the button.",
-            uk: "Зчитує записи ваги з Apple Health. Дозвіл запитується тільки після натискання кнопки.",
-            ru: "Загружает записи веса из Apple Health. Разрешение запрашивается только после нажатия кнопки.",
-            es: "Lee los registros de peso de Apple Health. El permiso se solicita solo al tocar el botón."
+            pl: "Pobiera wagę z Apple Health. O zgodę zapytamy, gdy stukniesz przycisk.",
+            en: "Gets your weight from Apple Health. We'll ask for permission when you tap the button.",
+            uk: "Бере вагу з Apple Health. Дозвіл попросимо, коли натиснеш кнопку.",
+            ru: "Берёт вес из Apple Health. Разрешение спросим, когда нажмёшь кнопку.",
+            es: "Toma tu peso de Apple Health. Te pediremos permiso al tocar el botón."
         )
     }
 
@@ -780,14 +781,15 @@ struct SettingsView: View {
 
     private var jsonExportTitle: String {
         TL(
-            pl: "Pobierz eksport JSON", en: "Download JSON export", uk: "Завантажити експорт JSON",
-            ru: "Скачать экспорт JSON", es: "Descargar exportación JSON")
+            pl: "Pobierz dane (JSON)", en: "Download data (JSON)", uk: "Завантажити дані (JSON)",
+            ru: "Скачать данные (JSON)", es: "Descargar datos (JSON)")
     }
 
     private var csvExportTitle: String {
         TL(
-            pl: "Eksport CSV (Excel)", en: "Export CSV (Excel)", uk: "Експорт CSV (Excel)", ru: "Экспорт CSV (Excel)",
-            es: "Exportar CSV (Excel)")
+            pl: "Pobierz dane (CSV, Excel)", en: "Download data (CSV, Excel)", uk: "Завантажити дані (CSV, Excel)",
+            ru: "Скачать данные (CSV, Excel)",
+            es: "Descargar datos (CSV, Excel)")
     }
 
     private var searchHistoryTitle: String {
@@ -798,34 +800,39 @@ struct SettingsView: View {
 
     private var fullBundleTitle: String {
         TL(
-            pl: "Pełny pakiet (ZIP)", en: "Full bundle (ZIP)", uk: "Повний пакет (ZIP)", ru: "Полный пакет (ZIP)",
-            es: "Paquete completo (ZIP)")
+            pl: "Wszystkie dane (ZIP)", en: "All data (ZIP)", uk: "Усі дані (ZIP)", ru: "Все данные (ZIP)",
+            es: "Todos los datos (ZIP)")
     }
 
     private var bundlingTitle: String {
-        TL(pl: "Pakowanie…", en: "Bundling…", uk: "Пакування…", ru: "Упаковка…", es: "Empaquetando…")
+        TL(
+            pl: "Pakuję dane…", en: "Packing your data…", uk: "Збираю дані…", ru: "Собираю данные…",
+            es: "Preparando tus datos…")
     }
 
     private var cleanPhotosTitle: String {
         TL(
-            pl: "Wyczyść osierocone zdjęcia", en: "Clean orphan photos", uk: "Очистити зайві фото",
-            ru: "Очистить лишние фото", es: "Limpiar fotos huérfanas")
+            pl: "Usuń nieużywane zdjęcia", en: "Delete unused photos", uk: "Видалити непотрібні фото",
+            ru: "Удалить ненужные фото", es: "Borrar fotos sin usar")
     }
 
     private var cleanPhotosWithSizeFormat: String {
         TL(
-            pl: "Wyczyść osierocone zdjęcia (%@)", en: "Clean orphan photos (%@)", uk: "Очистити зайві фото (%@)",
-            ru: "Очистить лишние фото (%@)", es: "Limpiar fotos huérfanas (%@)")
+            pl: "Usuń nieużywane zdjęcia (%@)", en: "Delete unused photos (%@)", uk: "Видалити непотрібні фото (%@)",
+            ru: "Удалить ненужные фото (%@)", es: "Borrar fotos sin usar (%@)")
     }
 
     private var removedPhotosFormat: String {
         TL(
-            pl: "Usunięto %lld zdjęć", en: "Removed %lld photos", uk: "Видалено %lld фото", ru: "Удалено %lld фото",
-            es: "Se eliminaron %lld fotos")
+            pl: "Usunięte zdjęcia: %lld", en: "Photos deleted: %lld", uk: "Видалено фото: %lld",
+            ru: "Удалено фото: %lld",
+            es: "Fotos borradas: %lld")
     }
 
     private var legalHelpTitle: String {
-        TL(pl: "Prawo i pomoc", en: "Legal and help", uk: "Право і допомога", ru: "Право и помощь", es: "Legal y ayuda")
+        TL(
+            pl: "Prawo i pomoc", en: "Legal and help", uk: "Документи й допомога", ru: "Документы и помощь",
+            es: "Legal y ayuda")
     }
 
     private var helpFAQTitle: String {
@@ -834,7 +841,8 @@ struct SettingsView: View {
 
     private var legalPrivacyTitle: String {
         TL(
-            pl: "Prawo i prywatność", en: "Legal and privacy", uk: "Право і приватність", ru: "Право и приватность",
+            pl: "Prawo i prywatność", en: "Legal and privacy", uk: "Документи й приватність",
+            ru: "Документы и приватность",
             es: "Legal y privacidad")
     }
 
@@ -862,38 +870,38 @@ struct SettingsView: View {
 
     private var accountActionFailedTitle: String {
         TL(
-            pl: "Nie udało się wykonać akcji",
-            en: "Action failed",
-            uk: "Не вдалося виконати дію",
-            ru: "Не удалось выполнить действие",
-            es: "No se pudo completar la acción"
+            pl: "Coś się nie udało",
+            en: "Something didn't work",
+            uk: "Щось не вийшло",
+            ru: "Что-то не получилось",
+            es: "Algo no ha funcionado"
         )
     }
 
     private var deleteAccountFailedMessage: String {
         TL(
-            pl: "Nie usunęliśmy konta. Sprawdź połączenie i spróbuj ponownie.",
-            en: "We did not delete the account. Check your connection and try again.",
-            uk: "Ми не видалили акаунт. Перевір з'єднання й спробуй ще раз.",
-            ru: "Мы не удалили аккаунт. Проверь соединение и попробуй ещё раз.",
-            es: "No eliminamos la cuenta. Revisa la conexión e inténtalo de nuevo."
+            pl: "Konto nie zostało usunięte. Sprawdź internet i spróbuj ponownie.",
+            en: "Your account wasn't deleted. Check your connection and try again.",
+            uk: "Акаунт не видалено. Перевір інтернет і спробуй ще раз.",
+            ru: "Аккаунт не удалён. Проверь интернет и попробуй ещё раз.",
+            es: "La cuenta no se ha eliminado. Revisa internet e inténtalo de nuevo."
         )
     }
 
     private var restartOnboardingFailedMessage: String {
         TL(
-            pl: "Nie udało się ponownie uruchomić onboardingu. Spróbuj jeszcze raz.",
-            en: "We could not restart onboarding. Try again.",
-            uk: "Не вдалося перезапустити онбординг. Спробуй ще раз.",
-            ru: "Не удалось перезапустить онбординг. Попробуйте ещё раз.",
-            es: "No pudimos reiniciar la introducción. Inténtalo de nuevo."
+            pl: "Nie udało się zacząć konfiguracji. Spróbuj jeszcze raz.",
+            en: "Couldn't start the setup. Try again.",
+            uk: "Не вдалося почати налаштування. Спробуй ще раз.",
+            ru: "Не удалось начать настройку. Попробуй ещё раз.",
+            es: "No se pudo empezar la configuración. Inténtalo de nuevo."
         )
     }
 
     private var madeInPolandTitle: String {
         TL(
-            pl: "Zrobione z miłością w Polsce", en: "Made with care in Poland", uk: "Створено з турботою в Польщі",
-            ru: "Сделано с заботой в Польше", es: "Hecho con cariño en Polonia")
+            pl: "Zrobione z miłością w Polsce", en: "Made with love in Poland", uk: "Зроблено з любов'ю в Польщі",
+            ru: "Сделано с любовью в Польше", es: "Hecho con cariño en Polonia")
     }
 
     private var cancelTitle: String {
@@ -913,7 +921,7 @@ struct SettingsView: View {
     }
 
     private var repeatTitle: String {
-        TL(pl: "Powtórz", en: "Replay", uk: "Повторити", ru: "Повторить", es: "Repetir")
+        TL(pl: "Od nowa", en: "Start over", uk: "Почати", ru: "Начать", es: "Empezar")
     }
 
     private var deleteAccountQuestion: String {
@@ -925,43 +933,43 @@ struct SettingsView: View {
     private var deleteAccountMessage: String {
         TL(
             pl:
-                "Operacja usuwa wszystkie Twoje dane lokalne i serwerowe. Nie można cofnąć. "
-                + "Jeśli masz aktywną subskrypcję, anuluj ją osobno: Ustawienia → Subskrypcja.",
+                "Usuniemy wszystkie Twoje dane z telefonu i z serwera. Tego nie da się cofnąć. Subskrypcję anuluj "
+                + "osobno: Ustawienia → Subskrypcja.",
             en:
-                "This removes all your local and server data. It cannot be undone. "
-                + "If you have an active subscription, cancel it separately: Settings → Subscription.",
+                "We'll delete all your data from this phone and our server. This can't be undone. Cancel any "
+                + "subscription separately: Settings → Subscription.",
             uk:
-                "Ця дія видалить усі локальні та серверні дані. Її не можна скасувати. "
-                + "Якщо у вас є активна підписка, скасуйте її окремо: Налаштування → Підписка.",
+                "Ми видалимо всі твої дані з телефона й сервера. Це не можна скасувати. Підписку скасуй окремо: "
+                + "Налаштування → Підписка.",
             ru:
-                "Это удалит все ваши локальные и серверные данные. Действие нельзя отменить. "
-                + "Если у вас есть активная подписка, отмените её отдельно: Настройки → Подписка.",
+                "Мы удалим все твои данные с телефона и сервера. Это нельзя отменить. Подписку отмени отдельно: "
+                + "Настройки → Подписка.",
             es:
-                "Esto elimina todos tus datos locales y del servidor. No se puede deshacer. "
-                + "Si tienes una suscripción activa, cancélala por separado: Ajustes → Suscripción."
+                "Borraremos todos tus datos del teléfono y del servidor. No se puede deshacer. Cancela la "
+                + "suscripción aparte: Ajustes → Suscripción."
         )
     }
 
     private var repeatOnboardingQuestion: String {
         TL(
-            pl: "Powtórzyć onboarding?", en: "Replay onboarding?", uk: "Повторити онбординг?",
-            ru: "Повторить онбординг?", es: "¿Repetir introducción?")
+            pl: "Przejść konfigurację od nowa?", en: "Redo the setup?", uk: "Пройти налаштування ще раз?",
+            ru: "Пройти настройку заново?", es: "¿Repetir la configuración?")
     }
 
     private var repeatOnboardingMessage: String {
         TL(
-            pl: "Twoje dane zostaną — przeprowadzimy Cię tylko jeszcze raz przez ustawienia.",
-            en: "Your data stays. We will only guide you through setup again.",
-            uk: "Твої дані залишаться. Ми лише ще раз проведемо тебе через налаштування.",
-            ru: "Твои данные останутся. Мы только снова проведём тебя через настройки.",
-            es: "Tus datos se conservan. Solo te guiaremos de nuevo por la configuración."
+            pl: "Twoje dane zostaną. Przejdziesz tylko ustawienia jeszcze raz.",
+            en: "Your data stays. You'll just go through the setup again.",
+            uk: "Дані залишаться. Просто пройдеш налаштування ще раз.",
+            ru: "Данные останутся. Просто пройдёшь настройку ещё раз.",
+            es: "Tus datos se quedan. Solo repetirás la configuración."
         )
     }
 
     private var exportFailedTitle: String {
         TL(
-            pl: "Eksport nieudany", en: "Export failed", uk: "Експорт не вдався", ru: "Экспорт не удался",
-            es: "Error al exportar")
+            pl: "Eksport się nie udał", en: "Export failed", uk: "Експорт не вдався", ru: "Экспорт не удался",
+            es: "No se pudo exportar")
     }
 
     // MARK: - Helpers
@@ -1084,56 +1092,56 @@ struct ActivitySettingsView: View {
 
     private var subtitle: String {
         TL(
-            pl: "Zdecyduj, czy spalone kalorie mają powiększać dzienny budżet kcal.",
-            en: "Choose whether burned calories should increase the daily kcal budget.",
-            uk: "Виріши, чи спалені калорії мають збільшувати денний бюджет ккал.",
-            ru: "Выбери, будут ли сожжённые калории увеличивать дневную норму ккал.",
-            es: "Elige si las calorías quemadas aumentan el presupuesto diario de kcal.")
+            pl: "Czy spalone kalorie mają podnosić dzienną normę?",
+            en: "Should burned calories raise your daily goal?",
+            uk: "Чи мають спалені калорії збільшувати денну норму?",
+            ru: "Должны ли сожжённые калории увеличивать дневную норму?",
+            es: "¿Las calorías quemadas deben subir tu objetivo diario?")
     }
 
     private var toggleTitle: String {
         TL(
-            pl: "Dodawaj kalorie z aktywności do celu",
-            en: "Add activity calories to the target",
-            uk: "Додавати калорії активностей до цілі",
-            ru: "Добавлять калории активностей к цели",
-            es: "Sumar calorías de actividad al objetivo")
+            pl: "Doliczaj spalone kalorie",
+            en: "Add burned calories",
+            uk: "Додавати спалені калорії",
+            ru: "Добавлять сожжённые калории",
+            es: "Sumar las calorías quemadas")
     }
 
     private var enabledSubtitle: String {
         TL(
-            pl: "Dzisiejszy cel rośnie o treningi i ruch zaimportowany z Health.",
-            en: "Today's target grows with workouts and movement imported from Health.",
-            uk: "Сьогоднішня ціль зростає через тренування й рух з Health.",
-            ru: "Сегодняшняя цель растёт за счёт тренировок и движения из Health.",
-            es: "El objetivo de hoy sube con entrenos y movimiento importado de Health.")
+            pl: "Dzisiejsza norma rośnie o treningi i ruch z Apple Health.",
+            en: "Today's goal goes up with workouts and movement from Apple Health.",
+            uk: "Сьогоднішня норма зростає за рахунок тренувань і руху з Apple Health.",
+            ru: "Сегодняшняя норма растёт за счёт тренировок и движения из Apple Health.",
+            es: "El objetivo de hoy sube con tus entrenos y movimiento de Apple Health.")
     }
 
     private var disabledSubtitle: String {
         TL(
-            pl: "Treningi zostają w dzienniku, ale cel kcal zostaje bazowy.",
-            en: "Workouts stay in the diary, but the kcal target stays at the base value.",
-            uk: "Тренування лишаються в щоденнику, але ціль ккал лишається базовою.",
-            ru: "Тренировки остаются в дневнике, но цель ккал остаётся базовой.",
-            es: "Los entrenos quedan en el diario, pero el objetivo kcal se mantiene base.")
+            pl: "Treningi zapiszą się w dzienniku, ale norma się nie zmieni.",
+            en: "Workouts stay in your diary, but your goal won't change.",
+            uk: "Тренування будуть у щоденнику, але норма не зміниться.",
+            ru: "Тренировки будут в дневнике, но норма не изменится.",
+            es: "Los entrenos quedan en el diario, pero el objetivo no cambia.")
     }
 
     private var historyTitle: String {
         TL(
-            pl: "Działa od wybranego dnia",
-            en: "Applies from the selected day",
-            uk: "Діє з вибраного дня",
-            ru: "Работает с выбранного дня",
-            es: "Se aplica desde el día elegido")
+            pl: "Działa od dziś",
+            en: "Works from today",
+            uk: "Діє від сьогодні",
+            ru: "Действует с сегодняшнего дня",
+            es: "Se aplica desde hoy")
     }
 
     private var historyDescription: String {
         TL(
-            pl: "Zmiana zapisuje ustawienie dla dzisiejszej daty. Wczorajszy cel zostaje taki, jaki był wtedy.",
-            en: "Changing this saves the setting for today's date. Yesterday keeps the target it had then.",
-            uk: "Зміна зберігає налаштування для сьогоднішньої дати. Учорашня ціль не змінюється.",
-            ru: "Изменение сохраняется для сегодняшней даты. Вчерашняя цель остаётся такой, какой была тогда.",
-            es: "El cambio se guarda para la fecha de hoy. Ayer conserva el objetivo que tenía entonces.")
+            pl: "Wcześniejsze dni zostaną bez zmian.",
+            en: "Earlier days stay as they were.",
+            uk: "Попередні дні залишаться без змін.",
+            ru: "Прошлые дни останутся без изменений.",
+            es: "Los días anteriores se quedan igual.")
     }
 }
 // swiftlint:enable type_body_length file_length

@@ -16,10 +16,10 @@ extension FriendProfileView {
                 Text(
                     connection == .friend
                         ? TL(
-                            pl: "Ta osoba nikomu nie pokazuje szczegółów profilu.",
-                            en: "This person doesn't show profile details to anyone.",
-                            uk: "Ця людина нікому не показує деталі профілю.",
-                            ru: "Этот человек никому не показывает детали профиля.",
+                            pl: "Ta osoba nie pokazuje szczegółów profilu.",
+                            en: "This person keeps their profile private.",
+                            uk: "Ця людина не показує деталі профілю.",
+                            ru: "Этот человек не показывает детали профиля.",
                             es: "Esta persona no muestra los detalles de su perfil.")
                         : TL(
                             pl: "Statystyki widzą tylko znajomi. Wyślij zaproszenie, żeby zobaczyć więcej.",
@@ -46,11 +46,11 @@ extension FriendProfileView {
                     .foregroundStyle(Tokens.Palette.ink)
                 Text(
                     TL(
-                        pl: "Zależy od ustawień prywatności znajomego.",
-                        en: "Depends on your friend's privacy settings.",
-                        uk: "Залежить від налаштувань приватності друга.",
-                        ru: "Зависит от настроек приватности друга.",
-                        es: "Depende de la configuración de privacidad de tu amigo."
+                        pl: "To zależy od ustawień prywatności tej osoby.",
+                        en: "This depends on their privacy settings.",
+                        uk: "Залежить від налаштувань приватності цієї людини.",
+                        ru: "Зависит от настроек приватности этого человека.",
+                        es: "Depende de su configuración de privacidad."
                     )
                 )
                 .font(Tokens.Font.manrope(12, weight: 600))

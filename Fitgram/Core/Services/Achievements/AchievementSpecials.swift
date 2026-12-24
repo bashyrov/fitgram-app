@@ -21,7 +21,7 @@ enum AchievementSpecials {
             special(
                 "full_weekend", "sun.max.circle.fill", 1102,
                 TL(
-                    pl: "Pełny weekend", en: "Full weekend", uk: "Повні вихідні", ru: "Полные выходные",
+                    pl: "Cały weekend", en: "Full weekend", uk: "Усі вихідні", ru: "Все выходные",
                     es: "Fin de semana completo"),
                 TL(
                     pl: "Wpisy w sobotę i niedzielę tego samego weekendu.",
@@ -32,7 +32,7 @@ enum AchievementSpecials {
             special(
                 "five_meals", "square.stack.3d.up.fill", 1103,
                 TL(
-                    pl: "Pięć posiłków", en: "Five meals", uk: "П'ять прийомів", ru: "Пять приёмов", es: "Cinco comidas"
+                    pl: "Pięć posiłków", en: "Five meals", uk: "П'ять страв", ru: "Пять блюд", es: "Cinco comidas"
                 ),
                 TL(
                     pl: "Pięć wpisów jednego dnia.", en: "Five entries in a single day.", uk: "П'ять записів за день.",
@@ -103,19 +103,19 @@ enum AchievementSpecials {
             special(
                 "documented", "doc.richtext.fill", 1112,
                 TL(
-                    pl: "Pełna dokumentacja", en: "Fully documented", uk: "Повна документація",
-                    ru: "Полная документация", es: "Totalmente documentado"),
+                    pl: "Wszystko zapisane", en: "All noted down", uk: "Усе записано",
+                    ru: "Всё записано", es: "Todo apuntado"),
                 TL(
                     pl: "Posiłek ze zdjęciem, notatką i tagiem.", en: "A meal with a photo, a note and a tag.",
                     uk: "Страва з фото, нотаткою й тегом.", ru: "Блюдо с фото, заметкой и тегом.",
                     es: "Una comida con foto, nota y etiqueta.")),
             special(
                 "full_month", "calendar.badge.clock", 1113,
-                TL(pl: "Pełny miesiąc", en: "Full month", uk: "Повний місяць", ru: "Полный месяц", es: "Mes completo"),
+                TL(pl: "Cały miesiąc", en: "A full month", uk: "Цілий місяць", ru: "Целый месяц", es: "Un mes entero"),
                 TL(
-                    pl: "Wpis każdego dnia kalendarzowego miesiąca.", en: "An entry on every day of a calendar month.",
-                    uk: "Запис щодня протягом календарного місяця.", ru: "Запись каждый день календарного месяца.",
-                    es: "Un registro cada día de un mes natural.")),
+                    pl: "Wpis każdego dnia miesiąca.", en: "An entry every day of the month.",
+                    uk: "Запис кожного дня місяця.", ru: "Запись каждый день месяца.",
+                    es: "Un registro cada día del mes.")),
             special(
                 "marathon", "figure.run.circle.fill", 1114,
                 TL(
@@ -165,7 +165,7 @@ enum AchievementSpecials {
             special(
                 "sylwester", "sparkles", 1125,
                 TL(
-                    pl: "Sylwester", en: "New Year's Eve", uk: "Переддень Нового року", ru: "Канун Нового года",
+                    pl: "Sylwester", en: "New Year's Eve", uk: "Новорічна ніч", ru: "Новогодняя ночь",
                     es: "Nochevieja"),
                 TL(
                     pl: "Wpis 31 grudnia.", en: "An entry on 31 December.", uk: "Запис 31 грудня.",

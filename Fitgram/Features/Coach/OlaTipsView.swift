@@ -29,7 +29,7 @@ struct OlaTipsView: View {
                 .background(Tokens.Palette.background.ignoresSafeArea())
                 .monoNavigationTitle(
                     TL(
-                        pl: "Porady od Oli", en: "Tips from Ola", uk: "Поради від Ola", ru: "Советы от Ola",
+                        pl: "Porady od Oli", en: "Tips from Ola", uk: "Поради від Олі", ru: "Советы от Оли",
                         es: "Consejos de Ola")
                 )
                 .toolbar {
@@ -49,11 +49,11 @@ extension OlaTipsView {
         VStack(alignment: .leading, spacing: 8) {
             Text(
                 TL(
-                    pl: "Porady Oli mają charakter ogólny i nie zastępują porady lekarza ani dietetyka.",
-                    en: "Ola's tips are general guidance and don't replace advice from a doctor or dietitian.",
-                    uk: "Поради Ola мають загальний характер і не замінюють консультації лікаря чи дієтолога.",
-                    ru: "Советы Ola носят общий характер и не заменяют консультацию врача или диетолога.",
-                    es: "Los consejos de Ola son orientativos y no sustituyen el consejo de un médico o dietista.")
+                    pl: "Porady Oli są ogólne i nie zastąpią lekarza ani dietetyka.",
+                    en: "Ola's tips are general and don't replace a doctor or dietitian.",
+                    uk: "Поради Олі загальні й не замінюють лікаря чи дієтолога.",
+                    ru: "Советы Оли общие и не заменяют врача или диетолога.",
+                    es: "Los consejos de Ola son generales y no sustituyen a un médico o nutricionista.")
             )
             .font(Tokens.Font.manrope(12, weight: 600))
             .foregroundStyle(Tokens.Mono.muted)
@@ -129,7 +129,7 @@ extension OlaTipsView {
             if let dailyPlan {
                 OlaTipsSectionHead(number: "01", title: L("Plan na dziś"), top: 22) {
                     MonoLabel(
-                        text: TL(pl: "Ola dziś", en: "Ola today", uk: "Ola сьогодні", ru: "Ola сегодня", es: "Ola hoy"))
+                        text: TL(pl: "Ola dziś", en: "Ola today", uk: "Оля сьогодні", ru: "Оля сегодня", es: "Ola hoy"))
                 }
                 if dailyPlan.source == .fallback {
                     aiUnavailableCard
@@ -146,7 +146,9 @@ extension OlaTipsView {
             if !warnings.isEmpty {
                 OlaTipsSectionHead(
                     number: Self.sectionNumber(warningsNumber),
-                    title: TL(pl: "Ostrzeżenia", en: "Warnings", uk: "Попередження", ru: "Предупреждения", es: "Avisos")
+                    title: TL(
+                        pl: "Na co uważać", en: "Watch out for", uk: "На що зважати", ru: "На что обратить внимание",
+                        es: "A tener en cuenta")
                 )
                 OlaWarningsBlock(warnings: warnings)
             }
@@ -209,11 +211,11 @@ extension OlaTipsView {
                 .multilineTextAlignment(.center)
             Text(
                 TL(
-                    pl: "Ola nie widzi teraz nic pilnego w tej kategorii.",
-                    en: "Ola does not see anything urgent in this category right now.",
-                    uk: "Ola зараз не бачить нічого термінового в цій категорії.",
-                    ru: "Ola сейчас не видит ничего срочного в этой категории.",
-                    es: "Ola no ve nada urgente en esta categoría ahora."
+                    pl: "Tu na razie nie ma nic pilnego.",
+                    en: "Nothing urgent here right now.",
+                    uk: "Тут поки немає нічого термінового.",
+                    ru: "Здесь пока ничего срочного.",
+                    es: "Aquí no hay nada urgente por ahora."
                 )
             )
             .font(Tokens.Font.manrope(14, weight: 600))
@@ -250,7 +252,9 @@ extension OlaTipsView {
             planLine(
                 symbol: "target",
                 tint: Tokens.Mono.hi,
-                label: TL(pl: "Cel dnia", en: "Today's goal", uk: "Ціль дня", ru: "Цель дня", es: "Objetivo del día"),
+                label: TL(
+                    pl: "Cel na dziś", en: "Today's goal", uk: "Ціль на сьогодні", ru: "Цель на сегодня",
+                    es: "Objetivo de hoy"),
                 text: plan.todayGoal
             )
             if let risk = plan.risk {
@@ -326,30 +330,25 @@ extension OlaTipsView {
             VStack(alignment: .leading, spacing: 2) {
                 Text(
                     TL(
-                        pl: "Ola używa bezpiecznego planu", en: "Ola is using a safe backup",
-                        uk: "Ola використовує безпечний план", ru: "Ola использует безопасный план",
-                        es: "Ola usa un plan seguro")
+                        pl: "Plan bez AI", en: "Plan without AI",
+                        uk: "План без ШІ", ru: "План без ИИ",
+                        es: "Plan sin IA")
                 )
                 .font(Tokens.Font.manrope(14, weight: 800))
                 .foregroundStyle(Tokens.Palette.ink)
                 Text(
                     TL(
                         pl:
-                            "AI teraz nie odpowiada, więc Fitgram pokazuje mądry plan lokalny. Nadal możesz dodawać posiłki ręcznie.",
+                            "AI teraz nie odpowiada, więc pokazujemy prostszy plan. Posiłki możesz dodawać ręcznie.",
                         en:
-                            "AI is not responding right now, so Fitgram shows a smart local plan. You can still add meals manually.",
+                            "The AI isn't responding, so here's a simpler plan. You can still add meals by hand.",
                         uk:
-                            "AI зараз не відповідає, тому Fitgram показує розумний локальний план. Ти все ще можеш додавати їжу вручну.",
+                            "ШІ зараз не відповідає, тому показуємо простіший план. Їжу можна додавати вручну.",
                         ru:
-                            """
-                            AI сейчас не отвечает, поэтому Fitgram показывает умный локальный план. Ты все еще можешь добавлять еду \
-                            вручную.
-                            """,
+                            "ИИ сейчас не отвечает, поэтому показываем план попроще. Еду можно добавлять вручную.",
                         es:
-                            """
-                            La IA no responde ahora, así que Fitgram muestra un plan local inteligente. Aún puedes añadir comidas \
-                            manualmente.
-                            """
+                            "La IA no responde ahora, así que te mostramos un plan más sencillo. Puedes añadir "
+                            + "comidas a mano."
                     )
                 )
                 .font(Tokens.Font.manrope(12, weight: 600))
@@ -372,9 +371,9 @@ extension OlaTipsView {
                     .foregroundStyle(Tokens.Mono.onHero)
                 Text(
                     TL(
-                        pl: "Twój spokojny coach od decyzji żywieniowych", en: "Your calm coach for food decisions",
-                        uk: "Твій спокійний коуч для рішень про їжу", ru: "Твой спокойный коуч для решений о еде",
-                        es: "Tu coach tranquila para decisiones de comida")
+                        pl: "Spokojnie podpowie, co i ile jeść", en: "Your calm guide to what to eat",
+                        uk: "Спокійно підкаже, що їсти", ru: "Спокойно подскажет, что есть",
+                        es: "Te ayuda a decidir qué comer, sin agobios")
                 )
                 .font(Tokens.Font.manrope(13, weight: 600))
                 .foregroundStyle(Tokens.Mono.heroMuted)
@@ -398,7 +397,7 @@ extension OlaTipsView {
             OlaTipsSectionHead(
                 number: number,
                 title: TL(
-                    pl: "Plan Oli", en: "Ola's plan", uk: "План Ola", ru: "План Ola", es: "Plan de Ola"),
+                    pl: "Plan Oli", en: "Ola's plan", uk: "План Олі", ru: "План Оли", es: "Plan de Ola"),
                 top: top
             )
             VStack(spacing: 0) {
@@ -409,11 +408,11 @@ extension OlaTipsView {
                         ? recs?.nextSteps ?? ""
                         : dailyPlan?.todayGoal
                             ?? TL(
-                                pl: "Ola dopasowuje plan do Twojej aktualnej normy.",
-                                en: "Ola adjusts the plan to your current target.",
-                                uk: "Ola підлаштовує план під твою поточну норму.",
-                                ru: "Ola подстраивает план под твою текущую норму.",
-                                es: "Ola ajusta el plan a tu objetivo actual."
+                                pl: "Ola układa plan pod Twoją normę.",
+                                en: "Ola builds the plan around your daily goal.",
+                                uk: "Оля складає план під твою норму.",
+                                ru: "Оля составляет план под твою норму.",
+                                es: "Ola hace el plan según tu objetivo."
                             ),
                     tint: Tokens.Palette.primary
                 )
@@ -422,11 +421,11 @@ extension OlaTipsView {
                     symbol: "sparkles",
                     title: L("Conversation style"),
                     value: TL(
-                        pl: "Krótko, konkretnie i bez presji. Ola podpowiada następny mały ruch.",
-                        en: "Short, specific and pressure-free. Ola suggests the next small move.",
-                        uk: "Коротко, конкретно і без тиску. Ola підказує наступний маленький крок.",
-                        ru: "Коротко, конкретно и без давления. Ola подсказывает следующий маленький шаг.",
-                        es: "Corto, concreto y sin presión. Ola sugiere el siguiente pequeño paso."
+                        pl: "Krótko i konkretnie: co warto zrobić teraz.",
+                        en: "Short and to the point: what to do next.",
+                        uk: "Коротко й по суті: що зробити далі.",
+                        ru: "Коротко и по делу: что сделать дальше.",
+                        es: "Breve y al grano: qué hacer ahora."
                     ),
                     tint: Tokens.Palette.accent
                 )
@@ -436,8 +435,8 @@ extension OlaTipsView {
                     title: L("Last update"),
                     value: lastUpdated?.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(.app))
                         ?? TL(
-                            pl: "Po pierwszych posiłkach", en: "After the first meals", uk: "Після перших прийомів їжі",
-                            ru: "После первых приемов пищи", es: "Después de las primeras comidas"),
+                            pl: "Po pierwszych posiłkach", en: "After your first meals", uk: "Після перших страв",
+                            ru: "После первых записей", es: "Después de tus primeras comidas"),
                     tint: Tokens.Palette.warning
                 )
             }
@@ -488,9 +487,9 @@ extension OlaTipsView {
                                         pl: "Najnowsza rada", en: "Newest tip", uk: "Найновіша порада",
                                         ru: "Самый новый совет", es: "Consejo más reciente")
                                     : TL(
-                                        pl: "Wróć do tej wskazówki później", en: "Return to this tip later",
-                                        uk: "Повернись до цієї поради пізніше", ru: "Вернись к этому совету позже",
-                                        es: "Vuelve a este consejo más tarde")
+                                        pl: "Wróć do tej wskazówki później", en: "Come back to this tip later",
+                                        uk: "Повернутися до поради пізніше", ru: "Вернуться к совету позже",
+                                        es: "Ver este consejo más tarde")
                             )
                             .font(Tokens.Font.manrope(12, weight: 600))
                             .foregroundStyle(Tokens.Mono.muted)

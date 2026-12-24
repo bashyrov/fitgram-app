@@ -190,24 +190,24 @@ struct GoalsAndTargetsCard: View {
     }
 
     private var goalGainTitle: String {
-        TL(pl: "Przybrać masę", en: "Gain weight", uk: "Набрати вагу", ru: "Набрать вес", es: "Ganar peso")
+        TL(pl: "Przytyć", en: "Gain weight", uk: "Набрати вагу", ru: "Набрать вес", es: "Ganar peso")
     }
 
     private var goalMaintainTitle: String {
-        TL(pl: "Utrzymać wagę", en: "Maintain weight", uk: "Утримувати вагу", ru: "Удерживать вес", es: "Mantener peso")
+        TL(pl: "Utrzymać wagę", en: "Maintain weight", uk: "Тримати вагу", ru: "Держать вес", es: "Mantener el peso")
     }
 
     private var goalHealthTitle: String {
-        TL(pl: "Cel zdrowotny", en: "Health goal", uk: "Ціль здоровʼя", ru: "Цель здоровья", es: "Objetivo de salud")
+        TL(pl: "Cel zdrowotny", en: "Health goal", uk: "Здоров'я", ru: "Здоровье", es: "Objetivo de salud")
     }
 
     private var goalTrackingTitle: String {
         TL(
-            pl: "Tylko obserwuję",
-            en: "No goal, just tracking",
-            uk: "Без цілі, просто відстежую",
-            ru: "Без цели, просто отслеживаю",
-            es: "Sin objetivo, solo seguimiento"
+            pl: "Bez celu, tylko zapisuję",
+            en: "No goal, just logging",
+            uk: "Без цілі, просто записую",
+            ru: "Без цели, просто записываю",
+            es: "Sin objetivo, solo registro"
         )
     }
 
@@ -306,7 +306,7 @@ struct GoalsAndTargetsCard: View {
             } label: {
                 secondaryItem(
                     label: TL(pl: "Błonnik", en: "Fiber", uk: "Клітковина", ru: "Клетчатка", es: "Fibra"),
-                    value: "\(user.fiberGoalGrams) g",
+                    value: "\(user.fiberGoalGrams) \(L("g"))",
                     overridden: user.fiberOverridden
                 )
             }
@@ -317,7 +317,7 @@ struct GoalsAndTargetsCard: View {
             } label: {
                 secondaryItem(
                     label: TL(pl: "Woda", en: "Water", uk: "Вода", ru: "Вода", es: "Agua"),
-                    value: "\(user.waterGoalMl) ml",
+                    value: "\(user.waterGoalMl) \(L("ml"))",
                     overridden: user.waterOverridden
                 )
             }
@@ -354,19 +354,18 @@ struct GoalsAndTargetsCard: View {
             Text(
                 TL(
                     pl:
-                        "Kalorie są liczone z celu, wagi, aktywności i diety. Żeby zmienić stałą normę, przelicz cały plan.",
-                    en: """
-                        Calories are calculated from your goal, weight, activity and diet. Recalculate the full plan to change the \
-                        future target.
-                        """,
+                        "Kalorie liczymy z celu, wagi, aktywności i diety. Żeby zmienić normę na stałe, przelicz "
+                        + "plan.",
+                    en:
+                        "Your calories come from your goal, weight, activity and diet. To change them for good, recalculate the plan.",
                     uk:
-                        "Калорії рахуються з цілі, ваги, активності й дієти. Щоб змінити майбутню норму, перерахуй увесь план.",
+                        "Калорії рахуємо за ціллю, вагою, активністю та раціоном. Щоб змінити норму назавжди, "
+                        + "перерахуй план.",
                     ru:
-                        "Калории считаются из цели, веса, активности и диеты. Чтобы изменить норму на будущее, пересчитай весь план.",
-                    es: """
-                        Las calorías se calculan desde tu objetivo, peso, actividad y dieta. Recalcula todo el plan para cambiar el \
-                        objetivo futuro.
-                        """
+                        "Калории считаем по цели, весу, активности и рациону. Чтобы изменить норму насовсем, "
+                        + "пересчитай план.",
+                    es:
+                        "Las calorías salen de tu objetivo, peso, actividad y dieta. Para cambiarlas para siempre, recalcula el plan."
                 )
             )
             .font(Tokens.Font.manrope(12, weight: 600))
@@ -466,7 +465,7 @@ struct GoalsAndTargetsCard: View {
 
     private var activityShortLabel: String {
         switch user.activityLevel {
-        case .sedentary: return TL(pl: "Siedzący", en: "Sedentary", uk: "Сидячий", ru: "Сидячий", es: "Sedentario")
+        case .sedentary: return TL(pl: "Mało", en: "Low", uk: "Мало", ru: "Мало", es: "Poca")
         case .light: return TL(pl: "Lekki", en: "Light", uk: "Легка", ru: "Легкая", es: "Ligera")
         case .moderate: return TL(pl: "Umiark.", en: "Moderate", uk: "Помірна", ru: "Средняя", es: "Moderada")
         case .active: return TL(pl: "Aktywny", en: "Active", uk: "Активна", ru: "Активная", es: "Activa")
@@ -527,7 +526,7 @@ struct GoalsAndTargetsCard: View {
                 pl: "Wolę nie podawać",
                 en: "Prefer not to say",
                 uk: "Не хочу вказувати",
-                ru: "Предпочитаю не указывать",
+                ru: "Не хочу указывать",
                 es: "Prefiero no decirlo"
             )
         }
@@ -542,15 +541,16 @@ struct GoalsAndTargetsCard: View {
     private var activityLabel: String {
         switch user.activityLevel {
         case .sedentary:
-            return TL(pl: "Siedzący", en: "Sedentary", uk: "Сидячий", ru: "Сидячий", es: "Sedentario")
+            return TL(
+                pl: "Mało ruchu", en: "Mostly sitting", uk: "Мало руху", ru: "Мало движения", es: "Poco movimiento")
         case .light:
             return TL(
-                pl: "Lekko aktywny", en: "Lightly active", uk: "Легка активність", ru: "Легкая активность",
-                es: "Actividad ligera")
+                pl: "Trochę ruchu", en: "Lightly active", uk: "Трохи руху", ru: "Немного движения",
+                es: "Algo activo")
         case .moderate:
             return TL(
-                pl: "Umiarkowany", en: "Moderate", uk: "Помірна активність", ru: "Средняя активность",
-                es: "Actividad moderada")
+                pl: "Umiarkowanie aktywny", en: "Moderately active", uk: "Помірно активний", ru: "Умеренно активный",
+                es: "Moderadamente activo")
         case .active:
             return TL(pl: "Aktywny", en: "Active", uk: "Активний", ru: "Активный", es: "Activo")
         case .veryActive:

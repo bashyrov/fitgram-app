@@ -39,7 +39,9 @@ struct VoiceCaptureView: View {
             MonoLabel(
                 text: isListening
                     ? TL(pl: "Słucham…", en: "Listening…", uk: "Слухаю…", ru: "Слушаю…", es: "Escuchando…")
-                    : TL(pl: "Gotowy", en: "Ready", uk: "Готовий", ru: "Готов", es: "Listo"),
+                    : TL(
+                        pl: "Można mówić", en: "Ready", uk: "Можна говорити", ru: "Можно говорить",
+                        es: "Ya puedes hablar"),
                 onHero: true
             )
             VoiceWaveform(meter: meter, isListening: isListening, idleHeights: Self.waveHeights)

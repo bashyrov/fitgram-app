@@ -86,7 +86,7 @@ struct PostActivityCard: View {
         if let meters = activity.distanceMeters {
             result.append(
                 Extra(
-                    label: TL(pl: "Dystans", en: "Distance", uk: "Дистанція", ru: "Дистанция", es: "Distancia"),
+                    label: TL(pl: "Dystans", en: "Distance", uk: "Відстань", ru: "Расстояние", es: "Distancia"),
                     value: meters >= 1000 ? String(format: "%.1f km", meters / 1000) : "\(Int(meters)) m"))
         }
         if let steps = activity.steps {

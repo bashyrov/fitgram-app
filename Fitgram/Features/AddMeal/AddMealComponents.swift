@@ -153,7 +153,7 @@ struct AddMealQuotaBadge: View {
 
 enum AddFlowCopy {
     static var fillWithAI: String {
-        TL(pl: "Uzupełnij AI", en: "Fill with AI", uk: "Доповнити AI", ru: "Дополнить AI", es: "Completar con IA")
+        TL(pl: "Uzupełnij AI", en: "Fill with AI", uk: "Заповнити з ШІ", ru: "Заполнить с ИИ", es: "Completar con IA")
     }
 }
 // Shared by the scan / voice / manual / database / barcode confirmation sheets. Each mirrors one

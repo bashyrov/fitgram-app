@@ -18,14 +18,14 @@ struct DietaryStepView: View {
     var body: some View {
         OnboardingStepScaffold(
             title: TL(
-                pl: "Jaki styl diety wybierasz?", en: "Choose your diet style", uk: "Який стиль харчування обираєш?",
-                ru: "Какой стиль питания выбираешь?", es: "Elige tu estilo de dieta"),
+                pl: "Jak chcesz jeść?", en: "How do you want to eat?", uk: "Як хочеш харчуватися?",
+                ru: "Как хочешь питаться?", es: "¿Cómo quieres comer?"),
             subtitle: TL(
-                pl: "Makro policzymy automatycznie. Ograniczenia możesz dodać niżej.",
-                en: "We calculate macros automatically. Add restrictions below.",
-                uk: "Макро порахуємо автоматично. Обмеження можна додати нижче.",
-                ru: "Макро посчитаем автоматически. Ограничения можно добавить ниже.",
-                es: "Calculamos macros automáticamente. Añade restricciones abajo."),
+                pl: "Makro policzymy za Ciebie. Niżej zaznacz, czego nie jesz.",
+                en: "We'll work out the macros. Mark what you don't eat below.",
+                uk: "БЖВ порахуємо самі. Нижче познач, чого не їси.",
+                ru: "БЖУ посчитаем сами. Ниже отметь, чего не ешь.",
+                es: "Nosotros calculamos los macros. Marca abajo lo que no comes."),
             primaryTitle: selected.isEmpty ? "Next" : "Next",
             primarySystemImage: "arrow.right",
             onPrimary: onContinue,
@@ -39,8 +39,8 @@ struct DietaryStepView: View {
 
                     MonoSectionHeader(
                         title: TL(
-                            pl: "Ograniczenia", en: "Restrictions", uk: "Обмеження", ru: "Ограничения",
-                            es: "Restricciones")
+                            pl: "Czego nie jesz", en: "What you don't eat", uk: "Чого не їси", ru: "Чего не ешь",
+                            es: "Lo que no comes")
                     ) {
                         MonoLabel(
                             text: TL(
@@ -93,7 +93,7 @@ struct DietaryStepView: View {
                     if isRecommended {
                         Text(
                             TL(
-                                pl: "Polecana", en: "Recommended", uk: "Рекомендована", ru: "Рекомендуемая",
+                                pl: "Polecana", en: "Recommended", uk: "Радимо", ru: "Советуем",
                                 es: "Recomendada")
                         )
                         .font(Tokens.Font.manrope(10, weight: 800))

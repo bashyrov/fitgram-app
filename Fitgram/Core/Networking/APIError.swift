@@ -47,11 +47,11 @@ extension APIError {
             return L("Brak połączenia. Sprawdź internet i spróbuj jeszcze raz.")
         case .http(429, _) where isFreeTierQuota:
             return TL(
-                pl: "Tygodniowy limit AI wykorzystany. Wróci w poniedziałek albo skorzystaj z dużych limitów w Pro.",
-                en: "Weekly AI limit used up. It resets on Monday, or get high limits with Pro.",
-                uk: "Тижневий ліміт AI вичерпано. Оновиться в понеділок, або отримай великі ліміти в Pro.",
-                ru: "Недельный лимит ИИ исчерпан. Обновится в понедельник, или получи большие лимиты в Pro.",
-                es: "Límite semanal de AI agotado. Se renueva el lunes, o consigue límites altos con Pro."
+                pl: "Limit AI na ten tydzień się skończył. Odnowi się w poniedziałek, a w Pro jest dużo większy.",
+                en: "You're out of AI requests for this week. They reset on Monday, or get far more with Pro.",
+                uk: "Ліміт ШІ на цей тиждень закінчився. Оновиться в понеділок, а в Pro він значно більший.",
+                ru: "Лимит ИИ на эту неделю закончился. Обновится в понедельник, а в Pro он намного больше.",
+                es: "Se ha acabado el límite de IA de esta semana. Se renueva el lunes, y con Pro es mucho mayor."
             )
         case .http(429, _):
             return L("AI odpocznie do jutra. Dzienny limit bezpieczeństwa został wykorzystany.")

@@ -316,19 +316,19 @@ final class WorkoutService {
         let source: String
         if isEstimated {
             source = TL(
-                pl: "szacunek ze kroków/dystansu",
-                en: "estimated from steps/distance",
-                uk: "оцінка за кроками/дистанцією",
-                ru: "оценка по шагам/дистанции",
-                es: "estimado por pasos/distancia"
+                pl: "szacunek z kroków i dystansu",
+                en: "estimated from steps and distance",
+                uk: "приблизно, за кроками й відстанню",
+                ru: "примерно, по шагам и расстоянию",
+                es: "estimado por pasos y distancia"
             )
         } else {
             source = TL(
-                pl: "aktywna energia poza treningami",
-                en: "active energy outside workouts",
-                uk: "активна енергія поза тренуваннями",
-                ru: "активная энергия вне тренировок",
-                es: "energía activa fuera de entrenos"
+                pl: "ruch poza treningami",
+                en: "movement outside workouts",
+                uk: "рух поза тренуваннями",
+                ru: "движение вне тренировок",
+                es: "movimiento fuera de los entrenos"
             )
         }
         var parts = ["Apple Health", source]

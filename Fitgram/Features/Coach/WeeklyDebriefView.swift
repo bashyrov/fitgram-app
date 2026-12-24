@@ -30,9 +30,9 @@ struct WeeklyDebriefView: View {
                         WeeklySectionHead(
                             number: "02",
                             title: TL(
-                                pl: "Co zauważyła Ola", en: "What Ola noticed", uk: "Що помітила Ola",
-                                ru: "Что заметила Ola",
-                                es: "Lo que notó Ola")
+                                pl: "Co zauważyła Ola", en: "What Ola noticed", uk: "Що помітила Оля",
+                                ru: "Что заметила Оля",
+                                es: "Qué ha visto Ola")
                         )
                         sectionsList
                     }
@@ -40,9 +40,9 @@ struct WeeklyDebriefView: View {
                         WeeklySectionHead(
                             number: debrief.sections.isEmpty ? "02" : "03",
                             title: TL(
-                                pl: "3 zasady na kolejny tydzień", en: "3 rules for next week",
-                                uk: "3 правила на наступний тиждень", ru: "3 правила на следующую неделю",
-                                es: "3 reglas para la próxima semana")
+                                pl: "3 rzeczy na następny tydzień", en: "3 things for next week",
+                                uk: "3 речі на наступний тиждень", ru: "3 вещи на следующую неделю",
+                                es: "3 cosas para la próxima semana")
                         )
                         nextWeekRules
                     }
@@ -79,8 +79,8 @@ struct WeeklyDebriefView: View {
         VStack(alignment: .leading, spacing: 14) {
             MonoLabel(
                 text: TL(
-                    pl: "Tygodniowy coach Ola", en: "Ola weekly coach", uk: "Тижневий коуч Ola",
-                    ru: "Недельный коуч Ola", es: "Coach semanal Ola"),
+                    pl: "Tydzień z Olą", en: "Your week with Ola", uk: "Тиждень з Олею",
+                    ru: "Неделя с Олей", es: "Tu semana con Ola"),
                 onHero: true
             )
             Text(debrief.headline)
@@ -204,11 +204,11 @@ struct WeeklyDebriefView: View {
                             pl: "Dzięki za opinię!", en: "Thanks for the feedback!", uk: "Дякуємо за відгук!",
                             ru: "Спасибо за отзыв!", es: "¡Gracias por tu opinión!")
                         : TL(
-                            pl: "Zanotowane — Ola postara się lepiej dopasować.",
-                            en: "Noted — Ola will try to fit you better.",
-                            uk: "Записано — Ola спробує краще підлаштуватися.",
-                            ru: "Записано — Ola попробует лучше подстроиться.",
-                            es: "Anotado: Ola intentará adaptarse mejor."
+                            pl: "Jasne, następnym razem będzie lepiej.",
+                            en: "Got it, Ola will do better next time.",
+                            uk: "Зрозуміло, наступного разу буде краще.",
+                            ru: "Понятно, в следующий раз будет лучше.",
+                            es: "Entendido, la próxima vez será mejor."
                         )
                 )
                 .font(Tokens.Font.manrope(14, weight: 700))
@@ -219,7 +219,7 @@ struct WeeklyDebriefView: View {
             .monoCard(padding: 16)
         } else {
             VStack(alignment: .leading, spacing: 12) {
-                Text(TL(pl: "Pomocne?", en: "Helpful?", uk: "Корисно?", ru: "Полезно?", es: "¿Útil?"))
+                Text(TL(pl: "Pomogło?", en: "Was this helpful?", uk: "Корисно?", ru: "Полезно?", es: "¿Te ha servido?"))
                     .font(Tokens.Font.manrope(16, weight: 800))
                     .foregroundStyle(Tokens.Palette.ink)
                 HStack(spacing: 8) {
@@ -253,7 +253,7 @@ struct WeeklyDebriefView: View {
             WeeklySectionHead(
                 number: nil,
                 title: TL(
-                    pl: "Wskazówka Oli", en: "Ola insight", uk: "Порада Ola", ru: "Совет Ola", es: "Insight de Ola")
+                    pl: "Od Oli", en: "From Ola", uk: "Від Олі", ru: "От Оли", es: "De Ola")
             )
             VStack(spacing: 8) {
                 ForEach(debrief.insights) { insight in

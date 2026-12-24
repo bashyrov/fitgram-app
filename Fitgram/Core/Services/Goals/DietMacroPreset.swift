@@ -52,10 +52,11 @@ enum DietMacroPreset: String, Codable, CaseIterable, Sendable, Identifiable, Has
                 es: "Alta en proteína")
         case .highCarb:
             return TL(
-                pl: "Energetyczna", en: "High-carb energy", uk: "Енергетична", ru: "Энергетическая", es: "Energética")
+                pl: "Dużo węglowodanów", en: "High-carb", uk: "Багато вуглеводів", ru: "Много углеводов",
+                es: "Alta en carbohidratos")
         case .lowCarb:
             return TL(
-                pl: "Low-carb", en: "Low-carb", uk: "Низьковуглеводна", ru: "Низкоуглеводная",
+                pl: "Mało węglowodanów", en: "Low-carb", uk: "Низьковуглеводна", ru: "Низкоуглеводная",
                 es: "Baja en carbohidratos")
         case .keto:
             return TL(pl: "Keto", en: "Keto", uk: "Кето", ru: "Кето", es: "Keto")
@@ -66,43 +67,43 @@ enum DietMacroPreset: String, Codable, CaseIterable, Sendable, Identifiable, Has
         switch self {
         case .balanced:
             return TL(
-                pl: "Zdrowo i spokojnie na długi termin.",
-                en: "A steady long-term healthy split.",
-                uk: "Спокійний здоровий спліт на довгу дистанцію.",
-                ru: "Спокойный здоровый сплит на долгий срок.",
-                es: "Un reparto saludable y sostenible."
+                pl: "Zdrowo i na co dzień.",
+                en: "Healthy and easy to keep up.",
+                uk: "Здорово й на щодень.",
+                ru: "Здорово и на каждый день.",
+                es: "Sana y para el día a día."
             )
         case .highProtein:
             return TL(
-                pl: "Więcej sytości i ochrona mięśni na redukcji.",
-                en: "More satiety and muscle retention while cutting.",
-                uk: "Більше ситості та збереження м'язів на дефіциті.",
-                ru: "Больше сытости и сохранение мышц на дефиците.",
-                es: "Más saciedad y protección muscular en déficit."
+                pl: "Syci na dłużej i chroni mięśnie przy chudnięciu.",
+                en: "Keeps you full and protects muscle while losing weight.",
+                uk: "Довше ситість і захист м'язів під час схуднення.",
+                ru: "Дольше сытость и защита мышц при похудении.",
+                es: "Sacia más y protege el músculo al adelgazar."
             )
         case .highCarb:
             return TL(
-                pl: "Więcej paliwa do treningu i budowy masy.",
-                en: "More fuel for training and gaining.",
-                uk: "Більше енергії для тренувань і набору.",
-                ru: "Больше топлива для тренировок и набора.",
-                es: "Más energía para entrenar y ganar masa."
+                pl: "Energia na treningi i budowanie masy.",
+                en: "Energy for training and building muscle.",
+                uk: "Енергія для тренувань і набору маси.",
+                ru: "Энергия для тренировок и набора массы.",
+                es: "Energía para entrenar y ganar masa."
             )
         case .lowCarb:
             return TL(
-                pl: "Mniej skrobi, stabilniejszy apetyt.",
-                en: "Less starch, steadier appetite.",
-                uk: "Менше крохмалю, стабільніший апетит.",
-                ru: "Меньше крахмала, стабильнее аппетит.",
-                es: "Menos almidón, apetito más estable."
+                pl: "Mniej pieczywa i makaronu, mniej napadów głodu.",
+                en: "Less bread and pasta, fewer cravings.",
+                uk: "Менше хліба й макаронів, менше нападів голоду.",
+                ru: "Меньше хлеба и макарон, меньше приступов голода.",
+                es: "Menos pan y pasta, menos antojos."
             )
         case .keto:
             return TL(
-                pl: "Bardzo mało węgli, tylko dla świadomych użytkowników.",
-                en: "Very low carb, for experienced users.",
-                uk: "Дуже мало вуглеводів, для досвідчених користувачів.",
-                ru: "Очень мало углеводов, для опытных пользователей.",
-                es: "Muy baja en carbohidratos, para usuarios expertos."
+                pl: "Prawie bez węglowodanów. Dla osób, które już to znają.",
+                en: "Almost no carbs. For people who know keto.",
+                uk: "Майже без вуглеводів. Для тих, хто вже знає кето.",
+                ru: "Почти без углеводов. Для тех, кто уже знает кето.",
+                es: "Casi sin carbohidratos. Para quien ya conoce la dieta keto."
             )
         }
     }

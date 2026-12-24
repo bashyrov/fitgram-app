@@ -36,11 +36,11 @@ struct AIQuotaBadge: View {
         }
         return String.localizedStringWithFormat(
             TL(
-                pl: "Pozostało %lld działań AI w tym tygodniu",
-                en: "%lld AI actions left this week",
-                uk: "Залишилось %lld дій AI цього тижня",
-                ru: "Осталось %lld ИИ-действий на этой неделе",
-                es: "Te quedan %lld acciones de AI esta semana"
+                pl: "Użycia AI w tym tygodniu: %lld",
+                en: "AI uses left this week: %lld",
+                uk: "Залишилось використань ШІ цього тижня: %lld",
+                ru: "Осталось использований ИИ на этой неделе: %lld",
+                es: "Usos de IA esta semana: te quedan %lld"
             ),
             remaining
         )
@@ -116,14 +116,14 @@ struct AIRequestHint: View {
         AIRequestHint(
             text: TL(
                 pl:
-                    "Popraw nazwę dania i odśwież AI. Jeśli wpiszesz tylko kalorie lub wagę, AI uzupełni brakujące makro.",
+                    "Popraw nazwę i odśwież AI. Możesz podać tylko kalorie albo wagę, resztę AI uzupełni.",
                 en:
-                    "Edit the meal name and refresh AI. If you enter only calories or weight, AI will fill the missing macros.",
-                uk: "Виправ назву страви й онови AI. Якщо ввести лише калорії або вагу, AI заповнить відсутні макро.",
+                    "Edit the name and refresh the AI. Just calories or weight is enough, AI fills in the rest.",
+                uk: "Виправ назву й онови ШІ. Можна вказати лише калорії або вагу, решту ШІ заповнить.",
                 ru:
-                    "Поправь название блюда и обнови AI. Можно вписать только калории или вес — AI досчитает недостающие Б/Ж/У.",
+                    "Поправь название и обнови ИИ. Можно указать только калории или вес, остальное ИИ заполнит.",
                 es:
-                    "Edita el nombre del plato y actualiza con AI. Si pones solo calorías o peso, AI completará los macros."
+                    "Corrige el nombre y actualiza la IA. Basta con las calorías o el peso, la IA rellena el resto."
             )
         )
     }
@@ -132,15 +132,16 @@ struct AIRequestHint: View {
         AIRequestHint(
             text: TL(
                 pl:
-                    "W produkcie wystarczy nazwa i gramatura. Możesz wpisać same kalorie — AI doliczy białko, węgle i tłuszcz.",
+                    "Wystarczy nazwa i waga. Możesz też podać same kalorie, a AI policzy białko, węgle i tłuszcz.",
                 en:
-                    "For a product, name and grams are enough. You can enter only calories — AI will calculate protein, carbs and fat.",
+                    "A name and weight are enough. Or enter just calories and AI works out protein, carbs and fat.",
                 uk:
-                    "Для продукту достатньо назви й грамів. Можна ввести лише калорії — AI порахує білки, вуглеводи й жири.",
+                    "Досить назви й ваги. Або вкажи лише калорії, а ШІ порахує білки, вуглеводи й жири.",
                 ru:
-                    "Для продукта достаточно названия и граммовки. Можно вписать только калории — AI досчитает белки, углеводы и жиры.",
+                    "Достаточно названия и веса. Или укажи только калории, а ИИ посчитает белки, углеводы и жиры.",
                 es:
-                    "Para un producto basta el nombre y los gramos. Puedes poner solo calorías: AI calculará proteína, carbos y grasa."
+                    "Basta con el nombre y el peso. O pon solo las calorías y la IA calcula proteína, carbohidratos "
+                    + "y grasa."
             )
         )
     }
@@ -160,11 +161,11 @@ struct AISaveCostNote: View {
                 Text(
                     String.localizedStringWithFormat(
                         TL(
-                            pl: "Brakujące makro doliczy AI · 1 działanie (zostało %lld z %lld)",
-                            en: "AI fills the missing macros · 1 action (%lld of %lld left)",
-                            uk: "Відсутні макро дорахує AI · 1 дія (залишилось %lld з %lld)",
-                            ru: "Недостающие БЖУ досчитает ИИ · 1 действие (осталось %lld из %lld)",
-                            es: "AI completa los macros que faltan · 1 acción (quedan %lld de %lld)"
+                            pl: "AI uzupełni brakujące makro · 1 użycie (zostało %lld z %lld)",
+                            en: "AI fills in missing macros · 1 use (%lld of %lld left)",
+                            uk: "ШІ заповнить БЖВ, яких бракує · 1 використання (залишилось %lld з %lld)",
+                            ru: "ИИ заполнит недостающие БЖУ · 1 использование (осталось %lld из %lld)",
+                            es: "La IA completa los macros que faltan · 1 uso (quedan %lld de %lld)"
                         ),
                         remaining,
                         cap

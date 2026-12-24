@@ -67,12 +67,16 @@ struct FactCard: View {
     @ViewBuilder
     private var trailingMark: some View {
         if highlighted {
-            Text(TL(pl: "Fakt dnia", en: "Fact of the day", uk: "Факт дня", ru: "Факт дня", es: "Dato del día"))
-                .font(Tokens.Font.manrope(11, weight: 900))
-                .foregroundStyle(Tokens.Mono.onHi)
-                .padding(.horizontal, 10)
-                .frame(height: 24)
-                .background(Capsule().fill(Tokens.Mono.hi))
+            Text(
+                TL(
+                    pl: "Ciekawostka dnia", en: "Fact of the day", uk: "Цікавинка дня", ru: "Факт дня",
+                    es: "Curiosidad del día")
+            )
+            .font(Tokens.Font.manrope(11, weight: 900))
+            .foregroundStyle(Tokens.Mono.onHi)
+            .padding(.horizontal, 10)
+            .frame(height: 24)
+            .background(Capsule().fill(Tokens.Mono.hi))
         } else {
             Text(fact.icon)
                 .font(.system(size: 16))

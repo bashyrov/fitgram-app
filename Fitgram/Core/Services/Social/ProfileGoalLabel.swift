@@ -31,7 +31,7 @@ enum ProfileGoalLabel {
     }
 
     private static func amount(_ kg: Double) -> String {
-        String(format: "%.1f kg", kg).replacingOccurrences(of: ".", with: ",")
+        String(format: "%.1f", locale: .app, kg) + " " + L("kg")
     }
 
     private static func day(_ date: Date) -> String {

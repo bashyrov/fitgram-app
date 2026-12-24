@@ -122,7 +122,7 @@ final class RuleBasedCoachTests: XCTestCase {
         let result = await coach.generate(
             for: context(calorieGoal: 1800, todayKcal: 2300, entryCount: 3, hour: 19)
         )
-        XCTAssertTrue(result.contains { $0.tone == .nudge && $0.headline.contains("bogato") })
+        XCTAssertTrue(result.contains { $0.tone == .nudge && $0.headline.contains("sporo") })
     }
 
     // MARK: - Welcome fallback
@@ -137,7 +137,7 @@ final class RuleBasedCoachTests: XCTestCase {
 
     func testWeightDropCelebrated() async {
         let result = await coach.generate(for: context(weight30Delta: -1.5))
-        XCTAssertTrue(result.contains { $0.tone == .celebration && $0.headline.contains("trajektoria") })
+        XCTAssertTrue(result.contains { $0.tone == .celebration && $0.headline.contains("świetnie") })
     }
 
     func testWeightSpikeIsEncouragementWithAction() async {
@@ -221,7 +221,7 @@ final class RuleBasedCoachTests: XCTestCase {
             now: Date(timeIntervalSince1970: 1_715_500_000)
         )
 
-        XCTAssertTrue(plan.todayGoal.contains("Сегодня"))
+        XCTAssertTrue(plan.todayGoal.contains("сегодня"))
         XCTAssertTrue(plan.focuses.contains { $0.title == "Калории" })
         XCTAssertTrue(plan.focuses.contains { $0.title == "Белок" })
         XCTAssertFalse(plan.body.contains("Protein is behind"))

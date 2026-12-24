@@ -1,1 +1,1 @@
-1.0.1: Claude zamiast Gemini, prośba o ocenę po skanie, nowe teksty w App Store.
+1.0.2: naturalniejsze teksty w pięciu językach, zrzuty ekranu w każdym języku.

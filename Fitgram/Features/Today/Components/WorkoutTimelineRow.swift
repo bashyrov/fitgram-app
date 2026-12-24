@@ -140,18 +140,18 @@ struct WorkoutTimelineRow: View {
     private var deleteMessage: String {
         if workout.source == .appleHealth {
             return TL(
-                pl: "Usuniemy tylko wpis w Fitgram. Dane w Apple Health zostaną bez zmian.",
-                en: "Only the Fitgram entry will be removed. Apple Health data stays unchanged.",
-                uk: "Буде видалено лише запис у Fitgram. Дані Apple Health не зміняться.",
-                ru: "Удалится только запись в Fitgram. Данные Apple Health не изменятся.",
-                es: "Solo se eliminará la entrada de Fitgram. Apple Health no cambiará.")
+                pl: "Usuniesz trening tylko z Fitgram. W Apple Health zostanie.",
+                en: "This removes the workout from Fitgram only. It stays in Apple Health.",
+                uk: "Тренування зникне лише з Fitgram. В Apple Health воно залишиться.",
+                ru: "Тренировка исчезнет только из Fitgram. В Apple Health она останется.",
+                es: "Solo se borra de Fitgram. En Apple Health se queda.")
         }
         return TL(
-            pl: "Ten trening zniknie z dzisiejszego budżetu kalorii.",
-            en: "This workout will be removed from today's calorie budget.",
-            uk: "Це тренування зникне з денного бюджету калорій.",
-            ru: "Эта тренировка исчезнет из дневного бюджета калорий.",
-            es: "Este entrenamiento se quitará del presupuesto de hoy.")
+            pl: "Dzisiejsza norma kalorii znów będzie niższa.",
+            en: "Today's calorie goal goes back down.",
+            uk: "Сьогоднішня норма калорій знову стане нижчою.",
+            ru: "Сегодняшняя норма калорий снова станет ниже.",
+            es: "El objetivo de hoy volverá a bajar.")
     }
 
     private var cancelTitle: String {
@@ -161,8 +161,8 @@ struct WorkoutTimelineRow: View {
     private var deleteAccessibilityLabel: String {
         String.localizedStringWithFormat(
             TL(
-                pl: "Usuń aktywność %@", en: "Delete activity %@", uk: "Видалити активність %@",
-                ru: "Удалить активность %@", es: "Eliminar actividad %@"),
+                pl: "Usuń: %@", en: "Delete: %@", uk: "Видалити: %@",
+                ru: "Удалить: %@", es: "Eliminar: %@"),
             workout.activityName
         )
     }

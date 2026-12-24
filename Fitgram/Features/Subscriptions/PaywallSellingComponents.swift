@@ -92,8 +92,8 @@ struct PaywallBenefitList: View {
                             "Do \(PostLimits.dailyMax) postów dziennie ze zdjęciem i makro, plus znaczek Premium przy imieniu.",
                         en:
                             "Up to \(PostLimits.dailyMax) posts a day with photos and macros, plus a Premium mark by your name.",
-                        uk: "До \(PostLimits.dailyMax) постів на день з фото й макро та значок Premium біля імені.",
-                        ru: "До \(PostLimits.dailyMax) постов в день с фото и макро и значок Premium рядом с именем.",
+                        uk: "До \(PostLimits.dailyMax) постів на день з фото й БЖВ та значок Premium біля імені.",
+                        ru: "До \(PostLimits.dailyMax) постов в день с фото и БЖУ, плюс значок Premium рядом с именем.",
                         es: "Hasta \(PostLimits.dailyMax) publicaciones al día con fotos y macros, y la marca Premium.")
                 )
             }
@@ -126,11 +126,11 @@ extension SubscriptionOffering {
     /// Pro keeps a daily safety cap on AI, so never promise "no limits" here.
     static var photoScansBenefit: String {
         TL(
-            pl: "Skanowanie zdjęć z dużym limitem",
-            en: "Photo scans with high limits",
-            uk: "Сканування фото з великими лімітами",
-            ru: "Сканирование фото с большими лимитами",
-            es: "Escaneos de fotos con límites altos"
+            pl: "Dużo więcej skanów ze zdjęć",
+            en: "Many more photo scans",
+            uk: "Значно більше сканів за фото",
+            ru: "Намного больше сканов по фото",
+            es: "Muchos más escaneos con foto"
         )
     }
 

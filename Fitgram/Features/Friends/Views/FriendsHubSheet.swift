@@ -18,10 +18,10 @@ struct FriendsHubSheet: View {
                         text: TL(
                             pl: "Znajomi", en: "Friends", uk: "Друзі", ru: "Друзья", es: "Amigos"),
                         sub: TL(
-                            pl: "Zaproszenia, Twoi znajomi i wyszukiwanie po username.",
-                            en: "Requests, your friends and search by username.",
-                            uk: "Запити, твої друзі й пошук за username.",
-                            ru: "Заявки, твои друзья и поиск по username.",
+                            pl: "Zaproszenia, znajomi i wyszukiwanie po nicku.",
+                            en: "Requests, friends and username search.",
+                            uk: "Запити, друзі й пошук за ніком.",
+                            ru: "Заявки, друзья и поиск по нику.",
                             es: "Solicitudes, tus amigos y búsqueda por usuario.")
                     )
                     Color.clear.frame(height: 14)
@@ -71,9 +71,9 @@ struct FriendsHubSheet: View {
                 .foregroundStyle(Tokens.Mono.muted)
             TextField(
                 TL(
-                    pl: "@username, imię albo kod QR", en: "@username, name or QR code",
-                    uk: "@username, ім'я або QR-код",
-                    ru: "@username, имя или QR-код", es: "@usuario, nombre o código QR"),
+                    pl: "@nick, imię albo kod QR", en: "@username, name or QR code",
+                    uk: "@нік, ім'я або QR-код",
+                    ru: "@ник, имя или QR-код", es: "@usuario, nombre o código QR"),
                 text: Binding(
                     get: { state.searchQuery },
                     set: { value in
@@ -110,10 +110,10 @@ struct FriendsHubSheet: View {
         if state.searchResults.isEmpty {
             MonoHint(
                 text: TL(
-                    pl: "Nikogo nie znaleziono. Sprawdź pisownię username.",
+                    pl: "Nikogo nie znaleziono. Sprawdź, czy nick jest dobrze wpisany.",
                     en: "No one found. Check the username spelling.",
-                    uk: "Нікого не знайдено. Перевір написання username.",
-                    ru: "Никого не найдено. Проверь написание username.",
+                    uk: "Нікого не знайдено. Перевір, чи правильно введено нік.",
+                    ru: "Никого не найдено. Проверь, правильно ли введён ник.",
                     es: "No se encontró a nadie. Revisa el nombre de usuario."))
         } else {
             VStack(spacing: 0) {
@@ -230,10 +230,10 @@ struct FriendsHubSheet: View {
         if state.friends.isEmpty {
             MonoHint(
                 text: TL(
-                    pl: "Jeszcze nikogo. Wyszukaj znajomego po username albo pokaż swój kod.",
-                    en: "No one yet. Search a friend by username or show your code.",
-                    uk: "Поки нікого. Знайди друга за username або покажи свій код.",
-                    ru: "Пока никого. Найди друга по username или покажи свой код.",
+                    pl: "Jeszcze nikogo tu nie ma. Znajdź kogoś po nicku albo pokaż swój kod.",
+                    en: "No one here yet. Find a friend by username or show your code.",
+                    uk: "Поки нікого. Знайди друга за ніком або покажи свій код.",
+                    ru: "Пока никого. Найди друга по нику или покажи свой код.",
                     es: "Aún nadie. Busca a un amigo por usuario o muestra tu código."))
         } else {
             VStack(spacing: 0) {

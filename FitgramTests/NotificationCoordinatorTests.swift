@@ -37,10 +37,10 @@ final class NotificationCoordinatorTests: XCTestCase {
         await coordinator.notifyAchievement(definition)
 
         XCTAssertEqual(scheduler.achievements.count, 1)
-        XCTAssertEqual(scheduler.achievements.first?.title, "Odblokowano: Tydzień!")
+        XCTAssertEqual(scheduler.achievements.first?.title, "Nowa odznaka: Tydzień!")
         XCTAssertEqual(
             scheduler.achievements.first?.body,
-            "Siedem dni z rzędu wpisów. Zobacz odznakę i zachowaj ten rytm."
+            "Siedem dni z rzędu wpisów. Zobacz swoją odznakę i tak trzymaj."
         )
     }
 

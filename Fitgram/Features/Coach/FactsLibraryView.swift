@@ -93,7 +93,7 @@ struct FactsLibraryView: View {
     }
 
     private var factsTitle: String {
-        TL(pl: "Fakty", en: "Facts", uk: "Факти", ru: "Факты", es: "Datos")
+        TL(pl: "Ciekawostki", en: "Facts", uk: "Цікавинки", ru: "Факты", es: "Curiosidades")
     }
 
     private func factRow(_ fact: NutritionFact) -> some View {

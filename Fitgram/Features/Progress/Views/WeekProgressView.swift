@@ -33,7 +33,7 @@ struct WeekProgressView: View {
                     breakdownSectionHeader
                     breakdownCard
                     if let onOpenWeeklyDebrief {
-                        weekSection("04", TL(pl: "Coach", en: "Coach", uk: "Коуч", ru: "Коуч", es: "Coach"))
+                        weekSection("04", TL(pl: "Ola", en: "Ola", uk: "Оля", ru: "Оля", es: "Ola"))
                         coachRows(onOpen: onOpenWeeklyDebrief)
                     }
                     if !hasWeekEntries {

@@ -177,7 +177,7 @@ enum AchievementTracks {
             },
             track(
                 "tenure", .daysWithUs, [7, 30, 90, 180, 365, 730, 1095], "hourglass", .rhythm, 580,
-                TL(pl: "Staż", en: "Tenure", uk: "Стаж", ru: "Стаж", es: "Antigüedad")
+                TL(pl: "Staż", en: "Time with us", uk: "Стаж", ru: "Стаж", es: "Tiempo con Fitgram")
             ) {
                 TL(
                     pl: "\($0) dni od pierwszego wpisu.", en: "\($0) days since your first entry.",
@@ -210,8 +210,8 @@ enum AchievementTracks {
                     ru: "Дни в пределах лимита", es: "Días dentro del límite")
             ) {
                 TL(
-                    pl: "\($0) dni nie przekraczając celu kalorii.", en: "\($0) days without going over your goal.",
-                    uk: "\($0) днів без перевищення цілі калорій.", ru: "\($0) дней без превышения цели калорий.",
+                    pl: "\($0) dni bez przekroczenia kalorii.", en: "\($0) days without going over your goal.",
+                    uk: "\($0) днів без перевищення норми калорій.", ru: "\($0) дней без превышения нормы калорий.",
                     es: "\($0) días sin pasar tu objetivo.")
             },
             track(
@@ -277,7 +277,7 @@ enum AchievementTracks {
             },
             track(
                 "water", .waterLiters, [5, 25, 50, 100, 250, 500, 1000], "drop.fill", .activity, 800,
-                TL(pl: "Nawodnienie", en: "Hydration", uk: "Гідратація", ru: "Гидратация", es: "Hidratación")
+                TL(pl: "Woda", en: "Water", uk: "Вода", ru: "Вода", es: "Agua")
             ) {
                 TL(
                     pl: "Wypito \($0) l wody.", en: "\($0) L of water logged.", uk: "Випито \($0) л води.",
@@ -350,9 +350,9 @@ enum AchievementTracks {
                     es: "Recetario")
             ) {
                 TL(
-                    pl: "\($0) przepisów w bibliotece.", en: "\($0) recipes in your library.",
-                    uk: "\($0) рецептів у бібліотеці.", ru: "\($0) рецептов в библиотеке.",
-                    es: "\($0) recetas en tu biblioteca.")
+                    pl: "\($0) własnych przepisów.", en: "\($0) recipes saved.",
+                    uk: "\($0) збережених рецептів.", ru: "\($0) сохранённых рецептов.",
+                    es: "\($0) recetas guardadas.")
             },
             track(
                 "goals", .goalsCompleted, [1, 3, 5, 10, 25], "flag.checkered", .lifestyle, 960,
@@ -371,8 +371,8 @@ enum AchievementTracks {
                     es: "Charlas con Ola")
             ) {
                 TL(
-                    pl: "\($0) tygodniowych podsumowań.", en: "\($0) weekly debriefs.",
-                    uk: "\($0) тижневих підсумків.", ru: "\($0) недельных итогов.", es: "\($0) resúmenes semanales.")
+                    pl: "\($0) tygodniowych podsumowań.", en: "\($0) weekly summaries.",
+                    uk: "\($0) підсумків тижня.", ru: "\($0) итогов недели.", es: "\($0) resúmenes semanales.")
             },
             track(
                 "friends", .friends, [1, 3, 5, 10, 20, 50], "person.2.fill", .social, 1000,

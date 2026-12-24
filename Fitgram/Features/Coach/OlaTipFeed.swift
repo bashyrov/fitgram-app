@@ -78,37 +78,38 @@ struct OlaTipFeed {
             RecommendationTip(
                 icon: "🥚",
                 title: TL(
-                    pl: "Białko najpierw", en: "Protein first", uk: "Білок першим", ru: "Белок первым",
+                    pl: "Białko najpierw", en: "Protein first", uk: "Спочатку білок", ru: "Сначала белок",
                     es: "Proteína primero"),
                 description: TL(
-                    pl: "Zacznij od porcji białka, a kalorie łatwiej utrzymać do wieczora.",
-                    en: "Start with a protein portion and calories are easier to keep until evening.",
-                    uk: "Почни з порції білка, і калорії легше втримати до вечора.",
-                    ru: "Начни с порции белка, и калории проще удержать до вечера.",
-                    es: "Empieza con una porción de proteína y será más fácil mantener calorías hasta la noche.")
+                    pl: "Zacznij od białka, wtedy łatwiej zmieścić się w kaloriach do wieczora.",
+                    en: "Start with protein and it's easier to stay on track until evening.",
+                    uk: "Почни з білка — тоді легше вкластися в калорії до вечора.",
+                    ru: "Начни с белка — тогда проще уложиться в калории до вечера.",
+                    es: "Empieza con proteína y te será más fácil llegar bien a la noche.")
             ),
             RecommendationTip(
                 icon: "💧",
                 title: TL(
-                    pl: "Woda wcześniej", en: "Water earlier", uk: "Вода раніше", ru: "Вода раньше", es: "Agua antes"),
+                    pl: "Pij wodę wcześniej", en: "Drink water earlier", uk: "Пий воду раніше", ru: "Пей воду пораньше",
+                    es: "Bebe agua antes"),
                 description: TL(
-                    pl: "Pierwsza szklanka przed obiadem często zmniejsza wieczorne podjadanie.",
-                    en: "The first glass before lunch often reduces evening snacking.",
-                    uk: "Перша склянка до обіду часто зменшує вечірні перекуси.",
-                    ru: "Первый стакан до обеда часто снижает вечерние перекусы.",
-                    es: "El primer vaso antes de comer suele reducir los picoteos nocturnos.")
+                    pl: "Szklanka wody przed obiadem często pomaga nie podjadać wieczorem.",
+                    en: "A glass of water before lunch often means less snacking at night.",
+                    uk: "Склянка води до обіду часто допомагає не перекушувати ввечері.",
+                    ru: "Стакан воды до обеда часто помогает не перекусывать вечером.",
+                    es: "Un vaso de agua antes de comer suele ayudarte a picar menos por la noche.")
             ),
             RecommendationTip(
                 icon: "🍽️",
                 title: TL(
-                    pl: "Prosty talerz", en: "Simple plate", uk: "Проста тарілка", ru: "Простая тарелка",
-                    es: "Plato simple"),
+                    pl: "Prosty posiłek", en: "Keep it simple", uk: "Проста страва", ru: "Простое блюдо",
+                    es: "Un plato sencillo"),
                 description: TL(
-                    pl: "Białko, warzywa i jeden spokojny dodatek węgli wystarczą na dobry posiłek.",
-                    en: "Protein, vegetables and one calm carb side are enough for a good meal.",
-                    uk: "Білок, овочі та один спокійний гарнір вуглеводів достатні для хорошої їжі.",
-                    ru: "Белок, овощи и один спокойный углеводный гарнир достаточны для хорошего приема пищи.",
-                    es: "Proteína, verduras y un carbohidrato sencillo bastan para una buena comida.")
+                    pl: "Białko, warzywa i trochę węglowodanów. Tyle wystarczy na dobry posiłek.",
+                    en: "Protein, veg and some carbs. That's all a good meal needs.",
+                    uk: "Білок, овочі й трохи вуглеводів. Для хорошої страви цього досить.",
+                    ru: "Белок, овощи и немного углеводов. Для хорошей еды этого достаточно.",
+                    es: "Proteína, verdura y algo de carbohidratos. Con eso basta para comer bien.")
             ),
         ]
     }

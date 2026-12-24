@@ -26,11 +26,11 @@ struct PostMacroPickerSheet: View {
                     if meals.isEmpty {
                         MonoHint(
                             text: TL(
-                                pl: "Tego dnia nic nie zapisano. Wybierz inny dzień.",
-                                en: "Nothing was logged that day. Pick another day.",
-                                uk: "Цього дня нічого не записано. Обери інший день.",
-                                ru: "В этот день ничего не записано. Выбери другой день.",
-                                es: "Ese día no se registró nada. Elige otro día."))
+                                pl: "Tego dnia nic nie ma. Wybierz inny.",
+                                en: "Nothing logged that day. Pick another.",
+                                uk: "Цього дня записів немає. Обери інший.",
+                                ru: "В этот день записей нет. Выбери другой.",
+                                es: "Ese día no hay nada. Elige otro."))
                     } else {
                         if let whole = PostMacroBuilder.day(meals, goalKcal: calorieGoalKcal) {
                             option(
@@ -53,8 +53,8 @@ struct PostMacroPickerSheet: View {
             .background(Tokens.Palette.background.ignoresSafeArea())
             .monoNavigationTitle(
                 TL(
-                    pl: "Makro do posta", en: "Macros for the post", uk: "Макро для поста",
-                    ru: "Макро для поста", es: "Macros para la publicación")
+                    pl: "Makro do posta", en: "Macros for the post", uk: "БЖВ для поста",
+                    ru: "БЖУ для поста", es: "Macros para la publicación")
             )
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

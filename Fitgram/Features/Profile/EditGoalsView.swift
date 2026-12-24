@@ -76,19 +76,19 @@ struct EditGoalsView: View {
         TL(
             pl: "Szybki podział makro",
             en: "Quick macro split",
-            uk: "Швидкий розподіл макро",
-            ru: "Быстрый сплит макро",
+            uk: "Швидкий розподіл БЖВ",
+            ru: "Быстрое распределение БЖУ",
             es: "Reparto rápido de macros"
         )
     }
 
     private var quickSplitHint: String {
         TL(
-            pl: "Przeliczane z aktualnej puli kalorii — możesz dalej dostroić ręcznie.",
-            en: "Calculated from your current calories — you can still fine-tune it manually.",
-            uk: "Розраховано з поточної норми калорій — далі можна налаштувати вручну.",
-            ru: "Считается от текущей нормы калорий — дальше можно настроить вручную.",
-            es: "Calculado desde tus calorías actuales; puedes ajustarlo manualmente."
+            pl: "Liczymy to z Twoich kalorii. Potem możesz poprawić ręcznie.",
+            en: "Based on your calorie goal. You can still tweak it.",
+            uk: "Рахуємо від твоїх калорій. Потім можна підправити вручну.",
+            ru: "Считаем от твоих калорий. Потом можно подправить вручную.",
+            es: "Se calcula con tus calorías. Luego puedes retocarlo."
         )
     }
 

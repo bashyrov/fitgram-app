@@ -32,11 +32,11 @@ enum DailyOlaPlanBuilder {
             ),
             todayGoal: String.localizedStringWithFormat(
                 TL(
-                    pl: "Dzisiaj trzymamy %lld kcal i celujemy w %lld g białka.",
-                    en: "Today we keep %lld kcal and aim for %lld g protein.",
-                    uk: "Сьогодні тримаємо %lld ккал і ціль %lld г білка.",
-                    ru: "Сегодня держим %lld ккал и цель %lld г белка.",
-                    es: "Hoy mantenemos %lld kcal y buscamos %lld g de proteína."
+                    pl: "Na dziś: %lld kcal i %lld g białka.",
+                    en: "For today: %lld kcal and %lld g of protein.",
+                    uk: "На сьогодні: %lld ккал і %lld г білка.",
+                    ru: "На сегодня: %lld ккал и %lld г белка.",
+                    es: "Para hoy: %lld kcal y %lld g de proteína."
                 ),
                 calorieGoal,
                 proteinGoal
@@ -119,11 +119,11 @@ extension DailyOlaPlanBuilder {
             )
         case .overshoot:
             return TL(
-                pl: "Bez paniki, wracamy do rytmu",
-                en: "No panic, just return to rhythm",
-                uk: "Без паніки, повертаємось у ритм",
-                ru: "Без паники, возвращаемся в ритм",
-                es: "Sin pánico, volvemos al ritmo"
+                pl: "Spokojnie, nic się nie stało",
+                en: "No stress, it's fine",
+                uk: "Спокійно, нічого страшного",
+                ru: "Спокойно, ничего страшного",
+                es: "Tranquilidad, no pasa nada"
             )
         }
     }
@@ -142,11 +142,11 @@ extension DailyOlaPlanBuilder {
         case .morning:
             return String.localizedStringWithFormat(
                 TL(
-                    pl: "Dzisiaj trzymamy około %lld kcal. Zacznij od białka, wtedy łatwiej sterować dniem.",
-                    en: "Today we hold around %lld kcal. Start with protein so the day is easier to steer.",
-                    uk: "Сьогодні тримаємо близько %lld ккал. Почни з білка, так днем легше керувати.",
-                    ru: "Сегодня держим около %lld ккал. Начни с белка, так днем проще управлять.",
-                    es: "Hoy mantenemos unas %lld kcal. Empieza con proteína para dirigir mejor el día."
+                    pl: "Na dziś masz około %lld kcal. Zacznij od białka, będzie łatwiej.",
+                    en: "You have about %lld kcal today. Start with protein, it makes the day easier.",
+                    uk: "На сьогодні в тебе близько %lld ккал. Почни з білка — буде легше.",
+                    ru: "На сегодня у тебя около %lld ккал. Начни с белка — будет проще.",
+                    es: "Hoy tienes unas %lld kcal. Empieza con proteína y será más fácil."
                 ),
                 calorieGoal
             )
@@ -155,42 +155,43 @@ extension DailyOlaPlanBuilder {
                 return String.localizedStringWithFormat(
                     TL(
                         pl:
-                            "Białko jest z tyłu: zostało około %lld g. Skyr, kurczak, jajka albo tofu szybko to domkną.",
-                        en: "Protein is behind: about %lld g left. Skyr, chicken, eggs or tofu will fix it fast.",
-                        uk: "Білок відстає: залишилось близько %lld г. Скир, курка, яйця або тофу швидко це закриють.",
-                        ru: "Белок отстает: осталось около %lld г. Скир, курица, яйца или тофу быстро это закроют.",
+                            "Brakuje jeszcze około %lld g białka. Skyr, kurczak, jajka albo tofu załatwią sprawę.",
+                        en: "You're about %lld g short on protein. Skyr, chicken, eggs or tofu will sort that out.",
+                        uk: "Бракує ще близько %lld г білка. Скір, курка, яйця або тофу швидко це виправлять.",
+                        ru: "Не хватает ещё около %lld г белка. Скир, курица, яйца или тофу быстро это исправят.",
                         es:
-                            "La proteína va atrasada: quedan unos %lld g. Skyr, pollo, huevos o tofu lo arreglan rápido."
+                            "Te faltan unos %lld g de proteína. Con skyr, pollo, huevos o tofu lo arreglas."
                     ),
                     remainingProtein
                 )
             }
             return TL(
-                pl: "Dzień idzie spokojnie. Następny posiłek zrób prosty i trzymaj się blisko planu.",
-                en: "The day is moving calmly. Keep the next meal simple and stay close to your plan.",
-                uk: "День іде спокійно. Наступний прийом їжі зроби простим і тримайся близько до плану.",
-                ru: "День идет спокойно. Следующий прием пищи сделай простым и держись ближе к плану.",
-                es: "El día va tranquilo. Haz sencilla la próxima comida y mantente cerca del plan."
+                pl: "Dzień idzie dobrze. Zjedz teraz coś prostego i trzymaj się planu.",
+                en: "The day's going well. Keep your next meal simple and stick to the plan.",
+                uk: "День іде добре. З'їж щось просте й тримайся плану.",
+                ru: "День идёт хорошо. Съешь что-нибудь простое и держись плана.",
+                es: "El día va bien. Come algo sencillo y sigue con el plan."
             )
         case .evening:
             return String.localizedStringWithFormat(
                 TL(
                     pl:
-                        "Zostało około %lld kcal. Lekka kolacja wystarczy; jeśli jesteś najedzony, nie wciskaj jedzenia na siłę.",
-                    en: "About %lld kcal remain. A light dinner is enough; no need to force food if you are full.",
-                    uk: "Залишилось близько %lld ккал. Легкої вечері достатньо; якщо ситий, не змушуй себе їсти.",
-                    ru: "Осталось около %lld ккал. Легкого ужина достаточно; если ты сыт, не заставляй себя есть.",
-                    es: "Quedan unas %lld kcal. Una cena ligera basta; no fuerces comida si ya estás lleno."
+                        "Zostało około %lld kcal. Lekka kolacja wystarczy. Nie musisz jeść na siłę, jeśli nie masz "
+                        + "ochoty.",
+                    en: "You have about %lld kcal left. A light dinner is plenty. Don't force it if you're full.",
+                    uk: "Залишилось близько %lld ккал. Легкої вечері досить. Якщо не голодно — не змушуй себе.",
+                    ru: "Осталось около %lld ккал. Лёгкого ужина хватит. Если не хочется есть — не заставляй себя.",
+                    es: "Quedan unas %lld kcal. Con una cena ligera basta. Si no tienes hambre, no te obligues."
                 ),
                 remainingCalories
             )
         case .overshoot:
             return TL(
-                pl: "Jutro nie tnij agresywnie kalorii. Jeden wyższy dzień ogarnia się powrotem do normalnej normy.",
-                en: "Do not cut tomorrow aggressively. One high day is handled by returning to your normal target.",
-                uk: "Завтра не ріж калорії різко. Один високий день вирішується поверненням до звичайної норми.",
-                ru: "Завтра не режь калории резко. Один высокий день решается возвращением к обычной норме.",
-                es: "Mañana no recortes de golpe. Un día alto se corrige volviendo a tu objetivo normal."
+                pl: "Nie głodź się jutro. Po jednym większym dniu wystarczy wrócić do normalnego jedzenia.",
+                en: "Don't starve yourself tomorrow. After one bigger day, just go back to eating normally.",
+                uk: "Не голодуй завтра. Після одного ситного дня досить просто повернутися до звичної норми.",
+                ru: "Не голодай завтра. После одного сытного дня достаточно просто вернуться к обычной норме.",
+                es: "No pases hambre mañana. Tras un día de más, basta con volver a comer como siempre."
             )
         }
     }
@@ -201,30 +202,17 @@ extension DailyOlaPlanBuilder {
         String.localizedStringWithFormat(
             TL(
                 pl:
-                    """
-                    Widzę dzisiejszy ruch: około %lld kcal aktywności. Traktujemy to jako kontekst dnia i spokojnie domykamy \
-                    białko, wodę oraz kalorie.
-                    """,
+                    "Widzę dzisiejszy ruch: około %lld kcal. Super! Teraz pilnuj białka, wody i kalorii.",
                 en:
-                    """
-                    I see today's movement: about %lld kcal of activity. We use it as context for the day and calmly close \
-                    protein, water, and calories.
-                    """,
+                    "I can see you've been moving: about %lld kcal. Nice! Now keep an eye on protein, water and "
+                    + "calories.",
                 uk:
-                    """
-                    Бачу сьогоднішню активність: близько %lld ккал руху. Використовуємо це як контекст дня і спокійно закриваємо \
-                    білок, воду та калорії.
-                    """,
+                    "Бачу сьогоднішній рух: близько %lld ккал. Супер! Тепер стеж за білком, водою й калоріями.",
                 ru:
-                    """
-                    Вижу сегодняшнюю активность: около %lld ккал движения. Используем это как контекст дня и спокойно закрываем \
-                    белок, воду и калории.
-                    """,
+                    "Вижу сегодняшнее движение: около %lld ккал. Супер! Теперь следи за белком, водой и калориями.",
                 es:
-                    """
-                    Veo movimiento hoy: unas %lld kcal de actividad. Lo usamos como contexto del día y cerramos proteína, agua y \
-                    calorías con calma.
-                    """
+                    "Veo que hoy te has movido: unas %lld kcal. ¡Genial! Ahora atención a la proteína, el agua y las "
+                    + "calorías."
             ),
             workoutCalories
         )
@@ -234,43 +222,43 @@ extension DailyOlaPlanBuilder {
         switch GoalKind(rawValue: context.goals.goalKindRaw) ?? .maintain {
         case .lose:
             return TL(
-                pl: "Pierwszy posiłek: 30 g białka + warzywa albo owoc.",
-                en: "First meal: 30 g protein + vegetables or fruit.",
-                uk: "Перший прийом: 30 г білка + овочі або фрукт.",
-                ru: "Первый прием: 30 г белка + овощи или фрукт.",
-                es: "Primera comida: 30 g de proteína + verduras o fruta."
+                pl: "Na start: 30 g białka i warzywa albo owoce.",
+                en: "To start: 30 g of protein plus veg or fruit.",
+                uk: "На початок: 30 г білка й овочі або фрукти.",
+                ru: "Для начала: 30 г белка и овощи или фрукты.",
+                es: "Para empezar: 30 g de proteína y verdura o fruta."
             )
         case .gain:
             return TL(
-                pl: "Pierwszy posiłek: białko plus konkretna baza węgli.",
-                en: "First meal: protein plus a solid carb base.",
-                uk: "Перший прийом: білок плюс хороша база вуглеводів.",
-                ru: "Первый прием: белок плюс хорошая база углеводов.",
-                es: "Primera comida: proteína más una buena base de carbohidratos."
+                pl: "Na start: białko i porządna porcja węglowodanów.",
+                en: "To start: protein and a good portion of carbs.",
+                uk: "На початок: білок і добра порція вуглеводів.",
+                ru: "Для начала: белок и хорошая порция углеводов.",
+                es: "Para empezar: proteína y una buena ración de carbohidratos."
             )
         case .maintain:
             return TL(
-                pl: "Pierwszy posiłek: zbilansowany talerz, białko jako pierwsze.",
-                en: "First meal: balanced plate, protein first.",
-                uk: "Перший прийом: збалансована тарілка, білок першим.",
-                ru: "Первый прием: сбалансированная тарелка, белок первым.",
-                es: "Primera comida: plato equilibrado, proteína primero."
+                pl: "Na start: normalny, zbilansowany posiłek z białkiem.",
+                en: "To start: a balanced meal with some protein.",
+                uk: "На початок: збалансована страва з білком.",
+                ru: "Для начала: сбалансированное блюдо с белком.",
+                es: "Para empezar: un plato equilibrado con proteína."
             )
         case .healthCondition:
             return TL(
-                pl: "Pierwszy posiłek: stabilne białko i błonnik, bez ekstremów.",
-                en: "First meal: steady protein and fiber, nothing extreme.",
-                uk: "Перший прийом: стабільний білок і клітковина, без крайнощів.",
-                ru: "Первый прием: стабильный белок и клетчатка, без крайностей.",
-                es: "Primera comida: proteína estable y fibra, nada extremo."
+                pl: "Na start: trochę białka i błonnika, bez przesady.",
+                en: "To start: some protein and fiber, nothing extreme.",
+                uk: "На початок: трохи білка й клітковини, без крайнощів.",
+                ru: "Для начала: немного белка и клетчатки, без крайностей.",
+                es: "Para empezar: algo de proteína y fibra, sin pasarse."
             )
         case .justTracking:
             return TL(
-                pl: "Pierwszy posiłek: zapisz uczciwie i trzymaj rytm.",
-                en: "First meal: log it honestly and keep the rhythm.",
-                uk: "Перший прийом: запиши чесно і тримай ритм.",
-                ru: "Первый прием: запиши честно и держи ритм.",
-                es: "Primera comida: regístrala con honestidad y mantén el ritmo."
+                pl: "Na start: po prostu zapisz, co jesz.",
+                en: "To start: just log what you eat.",
+                uk: "На початок: просто запиши, що їси.",
+                ru: "Для начала: просто запиши, что ешь.",
+                es: "Para empezar: apunta lo que comas, sin más."
             )
         }
     }
@@ -286,42 +274,42 @@ extension DailyOlaPlanBuilder {
             yesterdayProtein < Double(context.goals.proteinGoalGrams) * 0.65
         {
             return TL(
-                pl: "Wczoraj białko było nisko. Zacznij dziś od 30 g i wieczór będzie łatwiejszy.",
-                en: "Yesterday protein was low. Start today with 30 g and the evening gets easier.",
-                uk: "Вчора білка було мало. Почни сьогодні з 30 г, і вечір буде легшим.",
-                ru: "Вчера белка было мало. Начни сегодня с 30 г, и вечер будет легче.",
-                es: "Ayer faltó proteína. Empieza hoy con 30 g y la noche será más fácil."
+                pl: "Wczoraj było mało białka. Zjedz 30 g na start, a wieczorem będzie łatwiej.",
+                en: "You were low on protein yesterday. Start with 30 g and the evening gets easier.",
+                uk: "Учора було замало білка. З'їж 30 г зранку — і ввечері буде легше.",
+                ru: "Вчера было мало белка. Съешь 30 г утром — и вечером будет легче.",
+                es: "Ayer te faltó proteína. Empieza con 30 g y la noche será más fácil."
             )
         }
         if context.goals.calorieGoalKcal > 0,
             yesterdayCalories > Double(context.goals.calorieGoalKcal) * 1.2
         {
             return TL(
-                pl: "Wczoraj było ponad normę. Dzisiaj po prostu wracamy do zwykłego planu.",
-                en: "Yesterday was above target. Today we simply return to the normal plan.",
-                uk: "Учора було вище цілі. Сьогодні просто повертаємось до звичайного плану.",
-                ru: "Вчера было выше цели. Сегодня просто возвращаемся к обычному плану.",
-                es: "Ayer pasaste el objetivo. Hoy simplemente volvemos al plan normal."
+                pl: "Wczoraj było trochę ponad normę. Nic się nie stało, dziś jemy normalnie.",
+                en: "You went a bit over yesterday. No big deal, today is a normal day.",
+                uk: "Учора вийшло трохи більше норми. Нічого страшного, сьогодні їмо як завжди.",
+                ru: "Вчера вышло чуть больше нормы. Ничего страшного, сегодня едим как обычно.",
+                es: "Ayer te pasaste un poco. No pasa nada, hoy es un día normal."
             )
         }
         if context.goals.waterGoalMl > 0, yesterdayWater > 0,
             yesterdayWater < Int(Double(context.goals.waterGoalMl) * 0.6)
         {
             return TL(
-                pl: "Wczoraj wody było mało. Pierwszą szklankę wypij wcześnie, przed kawą albo śniadaniem.",
-                en: "Yesterday water was low. Put the first glass early, before coffee or breakfast.",
-                uk: "Вчора води було мало. Першу склянку випий рано, до кави або сніданку.",
-                ru: "Вчера воды было мало. Первый стакан выпей рано, до кофе или завтрака.",
-                es: "Ayer faltó agua. Toma el primer vaso temprano, antes del café o desayuno."
+                pl: "Wczoraj było mało wody. Wypij pierwszą szklankę jeszcze przed kawą albo śniadaniem.",
+                en: "You didn't drink much water yesterday. Have a glass before coffee or breakfast.",
+                uk: "Учора було мало води. Випий першу склянку ще до кави чи сніданку.",
+                ru: "Вчера было мало воды. Выпей первый стакан ещё до кофе или завтрака.",
+                es: "Ayer bebiste poca agua. Toma un vaso antes del café o el desayuno."
             )
         }
         if context.streak.atRiskToday {
             return TL(
-                pl: "Seria potrzebuje dziś jednego wpisu. Nawet prosty posiłek utrzyma rytm.",
-                en: "Your streak needs one entry today. Even a simple meal keeps the rhythm alive.",
-                uk: "Для серії потрібен один запис сьогодні. Навіть проста їжа збереже ритм.",
-                ru: "Для серии нужна одна запись сегодня. Даже простой прием пищи сохранит ритм.",
-                es: "Tu racha necesita una entrada hoy. Incluso una comida simple mantiene el ritmo."
+                pl: "Zapisz dziś choć jeden posiłek, żeby nie stracić serii. Może być coś prostego.",
+                en: "Log one meal today to keep your streak. Anything counts.",
+                uk: "Запиши сьогодні хоча б одну страву, щоб не втратити серію. Підійде будь-що.",
+                ru: "Запиши сегодня хотя бы одно блюдо, чтобы не потерять серию. Подойдёт что угодно.",
+                es: "Registra una comida hoy para no perder la racha. Vale cualquier cosa."
             )
         }
         return nil
@@ -384,11 +372,11 @@ extension DailyOlaPlanBuilder {
                     title: TL(pl: "Ruch", en: "Activity", uk: "Активність", ru: "Активность", es: "Actividad"),
                     value: "+\(today.workoutCalories) kcal",
                     detail: TL(
-                        pl: "Ola uwzględnia trening w dzisiejszym planie",
-                        en: "Ola includes the workout in today's plan",
-                        uk: "Ola враховує тренування в сьогоднішньому плані",
-                        ru: "Ola учитывает тренировку в сегодняшнем плане",
-                        es: "Ola incluye el entrenamiento en el plan de hoy"
+                        pl: "Trening jest już uwzględniony w planie",
+                        en: "Your workout is already in the plan",
+                        uk: "Тренування вже враховано в плані",
+                        ru: "Тренировка уже учтена в плане",
+                        es: "El entrenamiento ya cuenta en el plan"
                     )
                 )
             )

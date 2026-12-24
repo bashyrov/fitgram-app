@@ -59,25 +59,25 @@ final class WeeklyDebriefTests: XCTestCase {
             context: context(weekCalorieDays: 6),
             generator: generator, now: Self.now
         )
-        XCTAssertEqual(cudowny.headline, "Cudowny tydzień")
+        XCTAssertEqual(cudowny.headline, "Świetny tydzień")
 
         let solidny = await WeeklyDebrief.from(
             context: context(weekCalorieDays: 4),
             generator: generator, now: Self.now
         )
-        XCTAssertEqual(solidny.headline, "Solidny tydzień")
+        XCTAssertEqual(solidny.headline, "Dobry tydzień")
 
         let mieszany = await WeeklyDebrief.from(
             context: context(weekCalorieDays: 2),
             generator: generator, now: Self.now
         )
-        XCTAssertEqual(mieszany.headline, "Mieszany tydzień")
+        XCTAssertEqual(mieszany.headline, "Tydzień w kratkę")
 
         let rytm = await WeeklyDebrief.from(
             context: context(weekCalorieDays: 1),
             generator: generator, now: Self.now
         )
-        XCTAssertEqual(rytm.headline, "Spróbujmy łapać rytm")
+        XCTAssertEqual(rytm.headline, "Łapiemy rytm")
     }
 
     func testStatsContainAllKinds() async {
@@ -125,7 +125,7 @@ final class WeeklyDebriefTests: XCTestCase {
             now: Self.now
         )
 
-        XCTAssertEqual(debrief.headline, "Возвращаем ритм")
+        XCTAssertEqual(debrief.headline, "Входим в ритм")
         XCTAssertTrue(debrief.stats.contains { $0.caption.contains("среднем") })
         XCTAssertTrue(debrief.sections.contains { $0.body.contains("калор") || $0.title == "Калории" })
         XCTAssertFalse(debrief.nextWeekRules.contains { $0.contains("Start the first meal") })

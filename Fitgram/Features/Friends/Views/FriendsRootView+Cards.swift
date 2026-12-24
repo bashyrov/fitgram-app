@@ -11,8 +11,8 @@ extension FriendsRootView {
                 icon: "at",
                 iconStyle: .accent,
                 title: TL(
-                    pl: "Wybierz swój username", en: "Pick your username", uk: "Обери свій username",
-                    ru: "Выбери свой username", es: "Elige tu usuario"),
+                    pl: "Wybierz swój nick", en: "Pick your username", uk: "Обери нік",
+                    ru: "Выбери ник", es: "Elige tu nombre de usuario"),
                 sub: TL(
                     pl: "Dzięki niemu znajomi znajdą Cię w wyszukiwarce.", en: "So friends can find you in search.",
                     uk: "Так друзі знайдуть тебе в пошуку.", ru: "Так друзья найдут тебя в поиске.",
@@ -32,9 +32,9 @@ extension FriendsRootView {
             VStack(alignment: .leading, spacing: 8) {
                 Text(
                     TL(
-                        pl: "Posty piszą użytkownicy Premium", en: "Posts are written by Premium members",
-                        uk: "Пости пишуть користувачі Premium", ru: "Посты пишут пользователи Premium",
-                        es: "Las publicaciones son de Premium")
+                        pl: "Posty można pisać w Premium", en: "Posting is part of Premium",
+                        uk: "Писати пости можна в Premium", ru: "Писать посты можно в Premium",
+                        es: "Publicar es parte de Premium")
                 )
                 .font(Tokens.Font.manrope(15, weight: 800))
                 .foregroundStyle(Tokens.Palette.ink)
@@ -47,9 +47,9 @@ extension FriendsRootView {
                             "Reading and liking is free. With Premium you can share up to \(PostLimits.dailyMax) posts a day — "
                             + "with photos and macros.",
                         uk:
-                            "Читати й лайкати можна безкоштовно. З Premium — до \(PostLimits.dailyMax) постів на день з фото й макро.",
+                            "Читати й лайкати можна безкоштовно. З Premium — до \(PostLimits.dailyMax) постів на день з фото й БЖВ.",
                         ru:
-                            "Читать и лайкать можно бесплатно. С Premium — до \(PostLimits.dailyMax) постов в день с фото и макро.",
+                            "Читать и лайкать можно бесплатно. С Premium — до \(PostLimits.dailyMax) постов в день с фото и БЖУ.",
                         es:
                             "Leer y dar me gusta es gratis. Con Premium publicas hasta \(PostLimits.dailyMax) al día, con fotos y macros."
                     )
@@ -91,11 +91,11 @@ extension FriendsRootView {
                                 ru: "Добавь друзей, чтобы видеть их посты.",
                                 es: "Añade amigos para ver sus publicaciones.")
                             : TL(
-                                pl: "Znajomi jeszcze nic nie napisali. Zacznij pierwszy!",
-                                en: "Your friends haven't posted yet. Be the first!",
-                                uk: "Друзі ще нічого не написали. Почни першим!",
-                                ru: "Друзья ещё ничего не написали. Начни первым!",
-                                es: "Tus amigos aún no publicaron. ¡Sé el primero!")
+                                pl: "Znajomi jeszcze nic nie napisali. Zacznij!",
+                                en: "Your friends haven't posted yet. Go first!",
+                                uk: "Друзі ще нічого не написали. Почни!",
+                                ru: "Друзья ещё ничего не написали. Начни!",
+                                es: "Tus amigos aún no han publicado. ¡Empieza tú!")
                     )
                     .font(Tokens.Font.manrope(12, weight: 600))
                     .foregroundStyle(Tokens.Mono.muted)

@@ -224,31 +224,31 @@ extension WorkoutDetailSheet {
     private var sourceDescription: String {
         if !countsTowardDailyGoal {
             return TL(
-                pl: "Trening jest zapisany w dzienniku, ale jego kcal nie zwiększają celu tego dnia.",
-                en: "The workout stays in the diary, but its kcal do not increase this day's target.",
-                uk: "Тренування збережене в щоденнику, але його ккал не збільшують ціль цього дня.",
-                ru: "Тренировка сохранена в дневнике, но её ккал не увеличивают цель этого дня.",
-                es: "El entreno queda en el diario, pero sus kcal no aumentan el objetivo de ese día."
+                pl: "Trening jest w dzienniku, ale nie zmienia normy tego dnia.",
+                en: "The workout is in your diary but doesn't change that day's goal.",
+                uk: "Тренування є в щоденнику, але не змінює норму цього дня.",
+                ru: "Тренировка есть в дневнике, но не меняет норму этого дня.",
+                es: "El entreno está en el diario, pero no cambia el objetivo de ese día."
             )
         }
         if workout.source == .appleHealth {
             return TL(
                 pl:
-                    "Usunięcie tej pozycji usuwa ją tylko z Fitgram. Oryginalny trening w Apple Health zostaje bez zmian.",
+                    "Usuniesz trening tylko z Fitgram. W Apple Health zostanie.",
                 en:
-                    "Deleting this entry removes it only from Fitgram. The original Apple Health workout stays unchanged.",
-                uk: "Видалення прибере запис лише з Fitgram. Оригінальне тренування в Apple Health не зміниться.",
-                ru: "Удаление уберет запись только из Fitgram. Оригинальная тренировка в Apple Health не изменится.",
+                    "This removes the workout from Fitgram only. It stays in Apple Health.",
+                uk: "Тренування зникне лише з Fitgram. В Apple Health воно залишиться.",
+                ru: "Тренировка исчезнет только из Fitgram. В Apple Health она останется.",
                 es:
-                    "Eliminar esta entrada solo la quita de Fitgram. El entrenamiento original de Apple Health no cambia."
+                    "Solo se borra de Fitgram. En Apple Health se queda."
             )
         }
         return TL(
-            pl: "Ta aktywność zwiększa budżet kalorii wybranego dnia i może zostać usunięta w każdej chwili.",
-            en: "This activity increases the calorie budget for the selected day and can be deleted anytime.",
-            uk: "Ця активність збільшує бюджет калорій вибраного дня, її можна видалити будь-коли.",
-            ru: "Эта активность увеличивает бюджет калорий выбранного дня, ее можно удалить в любой момент.",
-            es: "Esta actividad aumenta el presupuesto de calorías del día elegido y se puede eliminar cuando quieras."
+            pl: "Ten trening podnosi normę kalorii w tym dniu. Możesz go usunąć w każdej chwili.",
+            en: "This raises that day's calorie goal. You can delete it anytime.",
+            uk: "Це тренування збільшує норму калорій того дня. Видалити можна будь-коли.",
+            ru: "Эта тренировка увеличивает норму калорий того дня. Удалить можно в любой момент.",
+            es: "Este entreno sube el objetivo de ese día. Puedes borrarlo cuando quieras."
         )
     }
 
@@ -306,7 +306,7 @@ extension WorkoutDetailSheet {
     }
 
     private var distanceTitle: String {
-        TL(pl: "Dystans", en: "Distance", uk: "Дистанція", ru: "Дистанция", es: "Distancia")
+        TL(pl: "Dystans", en: "Distance", uk: "Відстань", ru: "Расстояние", es: "Distancia")
     }
 
     private var paceTitle: String {
@@ -318,42 +318,42 @@ extension WorkoutDetailSheet {
     }
 
     private var flightsTitle: String {
-        TL(pl: "Piętra", en: "Flights", uk: "Поверхи", ru: "Этажи", es: "Pisos")
+        TL(pl: "Piętra", en: "Floors", uk: "Поверхи", ru: "Этажи", es: "Pisos")
     }
 
     private var averageHeartRateTitle: String {
-        TL(pl: "Śr. tętno", en: "Avg HR", uk: "Сер. пульс", ru: "Ср. пульс", es: "FC media")
+        TL(pl: "Średnie tętno", en: "Avg HR", uk: "Середній пульс", ru: "Средний пульс", es: "Pulso medio")
     }
 
     private var heartRateRangeTitle: String {
-        TL(pl: "Zakres tętna", en: "HR range", uk: "Діапазон пульсу", ru: "Диапазон пульса", es: "Rango FC")
+        TL(pl: "Tętno min–maks", en: "HR min–max", uk: "Пульс мін–макс", ru: "Пульс мин–макс", es: "Pulso mín–máx")
     }
 
     private var goalImpactTitle: String {
         TL(
-            pl: "Liczyć kcal w celu dnia",
-            en: "Count kcal in daily target",
-            uk: "Враховувати ккал у денній цілі",
-            ru: "Учитывать ккал в дневной норме",
-            es: "Contar kcal en el objetivo diario")
+            pl: "Dolicz kcal do normy",
+            en: "Add kcal to the goal",
+            uk: "Додати ккал до норми",
+            ru: "Добавить ккал к норме",
+            es: "Sumar kcal al objetivo")
     }
 
     private var goalImpactEnabledSubtitle: String {
         TL(
-            pl: "Ta aktywność zwiększa budżet kcal wybranego dnia.",
-            en: "This activity increases the kcal budget for the selected day.",
-            uk: "Ця активність збільшує бюджет ккал вибраного дня.",
-            ru: "Эта активность увеличивает бюджет ккал выбранного дня.",
-            es: "Esta actividad aumenta el presupuesto kcal del día elegido.")
+            pl: "Norma kalorii w tym dniu będzie wyższa.",
+            en: "That day's calorie goal goes up.",
+            uk: "Норма калорій того дня буде вищою.",
+            ru: "Норма калорий в этот день будет выше.",
+            es: "El objetivo de ese día será mayor.")
     }
 
     private var goalImpactDisabledSubtitle: String {
         TL(
-            pl: "Zostaje w historii, ale cel kcal nie rośnie.",
-            en: "It stays in history, but the kcal target does not increase.",
-            uk: "Вона лишається в історії, але ціль ккал не зростає.",
-            ru: "Она остаётся в истории, но цель ккал не растёт.",
-            es: "Queda en el historial, pero el objetivo kcal no sube.")
+            pl: "Trening zostaje w historii, ale norma się nie zmienia.",
+            en: "It stays in your history, but the goal doesn't change.",
+            uk: "Тренування лишається в історії, але норма не змінюється.",
+            ru: "Тренировка остаётся в истории, но норма не меняется.",
+            es: "Se queda en el historial, pero el objetivo no cambia.")
     }
 
     private var timeText: String {
@@ -377,18 +377,18 @@ extension WorkoutDetailSheet {
     private var deleteMessage: String {
         workout.source == .appleHealth
             ? TL(
-                pl: "Dane w Apple Health zostaną bez zmian.",
-                en: "Apple Health data stays unchanged.",
-                uk: "Дані Apple Health не зміняться.",
-                ru: "Данные Apple Health не изменятся.",
-                es: "Apple Health no cambiará."
+                pl: "W Apple Health nic się nie zmieni.",
+                en: "Nothing changes in Apple Health.",
+                uk: "В Apple Health нічого не зміниться.",
+                ru: "В Apple Health ничего не изменится.",
+                es: "En Apple Health no cambia nada."
             )
             : TL(
-                pl: "Trening zniknie z budżetu kalorii tego dnia.",
-                en: "The workout will be removed from this day's calorie budget.",
-                uk: "Тренування зникне з бюджету калорій цього дня.",
-                ru: "Тренировка исчезнет из бюджета калорий этого дня.",
-                es: "El entrenamiento se quitará del presupuesto de ese día."
+                pl: "Norma kalorii w tym dniu znów będzie niższa.",
+                en: "That day's calorie goal goes back down.",
+                uk: "Норма калорій того дня знову стане нижчою.",
+                ru: "Норма калорий в этот день снова станет ниже.",
+                es: "El objetivo de ese día volverá a bajar."
             )
     }
 }

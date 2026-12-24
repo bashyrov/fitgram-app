@@ -24,7 +24,7 @@ struct UsernameField: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            MonoField(label: TL(pl: "Username", en: "Username", uk: "Username", ru: "Username", es: "Usuario")) {
+            MonoField(label: TL(pl: "Nick", en: "Username", uk: "Нік", ru: "Ник", es: "Usuario")) {
                 HStack(spacing: 2) {
                     Text(verbatim: "@")
                         .font(Tokens.Font.manrope(15, weight: 800))
@@ -87,31 +87,31 @@ struct UsernameField: View {
         switch status {
         case .idle, .checking:
             return TL(
-                pl: "Litery a–z, cyfry, „.” i „_”. Nie da się go później zmienić.",
+                pl: "Litery a–z, cyfry, „.” i „_”. Potem nie da się go zmienić.",
                 en: "Letters a–z, digits, \".\" and \"_\". It can't be changed later.",
                 uk: "Літери a–z, цифри, «.» і «_». Змінити потім не можна.",
                 ru: "Буквы a–z, цифры, «.» и «_». Потом изменить нельзя.",
                 es: "Letras a–z, números, \".\" y \"_\". No se podrá cambiar después.")
         case .available:
             return TL(
-                pl: "Wolny! Pamiętaj — tego nie zmienisz później.",
+                pl: "Wolny! Pamiętaj, potem go nie zmienisz.",
                 en: "Available! Remember, you can't change it later.",
-                uk: "Вільний! Пам'ятай — змінити потім не вийде.", ru: "Свободен! Помни — потом не изменить.",
+                uk: "Вільний! Пам'ятай: потім його не змінити.", ru: "Свободен! Помни: потом его не изменить.",
                 es: "¡Disponible! Recuerda que no podrás cambiarlo.")
         case .taken:
             return TL(
-                pl: "Ten username jest już zajęty.", en: "This username is already taken.",
-                uk: "Цей username вже зайнятий.",
-                ru: "Этот username уже занят.", es: "Ese nombre de usuario ya está en uso.")
+                pl: "Ten nick jest już zajęty.", en: "This username is already taken.",
+                uk: "Цей нік уже зайнятий.",
+                ru: "Этот ник уже занят.", es: "Ese nombre de usuario ya está en uso.")
         case .invalid(let message):
             return message
         case .locked:
             return TL(
-                pl: "Twój username jest już ustawiony i nie można go zmienić.",
-                en: "Your username is already set and can't be changed.",
-                uk: "Твій username вже встановлено, його не можна змінити.",
-                ru: "Твой username уже установлен, его нельзя изменить.",
-                es: "Tu nombre de usuario ya está definido y no se puede cambiar.")
+                pl: "Masz już nick i nie można go zmienić.",
+                en: "You already have a username and it can't be changed.",
+                uk: "У тебе вже є нік, змінити його не можна.",
+                ru: "У тебя уже есть ник, изменить его нельзя.",
+                es: "Ya tienes nombre de usuario y no se puede cambiar.")
         }
     }
 
@@ -162,15 +162,15 @@ struct UsernamePickerSheet: View {
                 VStack(alignment: .leading, spacing: 14) {
                     MonoH1(
                         text: TL(
-                            pl: "Wybierz username", en: "Pick a username", uk: "Обери username", ru: "Выбери username",
+                            pl: "Wybierz nick", en: "Pick a username", uk: "Обери нік", ru: "Выбери ник",
                             es: "Elige tu usuario"),
                         sub: TL(
                             pl:
-                                "Po nim znajomi znajdą Cię w wyszukiwarce. Wybierasz go raz — potem nie da się go zmienić.",
-                            en: "Friends will find you by it. You pick it once — it can't be changed later.",
-                            uk: "За ним друзі знайдуть тебе в пошуку. Обираєш один раз — змінити потім не можна.",
-                            ru: "По нему друзья найдут тебя в поиске. Выбираешь один раз — потом не изменить.",
-                            es: "Tus amigos te encontrarán por él. Lo eliges una vez y no se puede cambiar.")
+                                "Po nim znajdą Cię znajomi. Wybierz dobrze, potem nie da się go zmienić.",
+                            en: "Friends will find you by it. Choose carefully, it can't be changed later.",
+                            uk: "За ним тебе знайдуть друзі. Обирай уважно: потім змінити не можна.",
+                            ru: "По нему тебя найдут друзья. Выбирай внимательно: потом изменить нельзя.",
+                            es: "Así te encontrarán tus amigos. Elige bien: luego no se puede cambiar.")
                     )
                     UsernameField(username: $username, status: $status, socialProfile: state.socialProfile)
                         .monoCard(padding: 16)
@@ -185,7 +185,7 @@ struct UsernamePickerSheet: View {
                 .padding(.vertical, 12)
             }
             .background(Tokens.Palette.background.ignoresSafeArea())
-            .monoNavigationTitle(TL(pl: "Username", en: "Username", uk: "Username", ru: "Username", es: "Usuario"))
+            .monoNavigationTitle(TL(pl: "Nick", en: "Username", uk: "Нік", ru: "Ник", es: "Usuario"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     MonoNavIcon(systemName: "xmark", accessibilityLabel: L("Zamknij"), action: onDismiss)

@@ -106,7 +106,7 @@ extension AppAccentPalette {
                 ru: "Светлая, спортивная, свежая", es: "Clara, deportiva, fresca")
         case .copperBlush:
             return TL(
-                pl: "Blush, miedź, miękka", en: "Blush, copper, soft",
+                pl: "Różowa, miedziana, miękka", en: "Blush, copper, soft",
                 uk: "Тепла, м’яка, преміальна", ru: "Тёплая, мягкая, премиальная",
                 es: "Cálida, suave, premium")
         case .copperBlushApricot:
@@ -121,7 +121,7 @@ extension AppAccentPalette {
                 es: "Más profunda, contrastada, premium")
         case .oliveBerry:
             return TL(
-                pl: "Berry, oliwka, wyrazista", en: "Berry, olive, vivid",
+                pl: "Jagodowa, oliwkowa, wyrazista", en: "Berry, olive, vivid",
                 uk: "Ботанічна, світла, виразна", ru: "Ботаническая, светлая, выразительная",
                 es: "Botánica, clara, expresiva")
         case .oliveBerryOlive:
@@ -166,9 +166,9 @@ extension AppAccentPalette {
                 es: "Vainilla, azul, iOS")
         case .cherryCream:
             return TL(
-                pl: "Kremowa, wiśniowa, lifestyle", en: "Cream, cherry, lifestyle",
-                uk: "Кремова, вишнева, lifestyle", ru: "Кремовая, вишнёвая, lifestyle",
-                es: "Crema, cereza, lifestyle")
+                pl: "Kremowa, wiśniowa, przytulna", en: "Cream, cherry, cozy",
+                uk: "Кремова, вишнева, затишна", ru: "Кремовая, вишнёвая, уютная",
+                es: "Crema, cereza, acogedora")
         case .pistachioInk:
             return TL(
                 pl: "Ciemna zieleń, pistacja", en: "Dark green, pistachio",
@@ -176,9 +176,9 @@ extension AppAccentPalette {
                 es: "Verde oscuro, pistacho")
         case .nordicBerry:
             return TL(
-                pl: "Nordycka, chłodna, berry", en: "Nordic, cool, berry",
+                pl: "Nordycka, chłodna, jagodowa", en: "Nordic, cool, berry",
                 uk: "Нордична, холодна, ягідна", ru: "Нордическая, холодная, ягодная",
-                es: "Nórdica, fría, berry")
+                es: "Nórdica, fría, frutos rojos")
         case .mochaLime:
             return TL(
                 pl: "Mocha, limonka, kontrast", en: "Mocha, lime, contrast",

@@ -119,22 +119,22 @@ struct OlaChefView: View {  // swiftlint:disable:this type_body_length
             VStack(alignment: .leading, spacing: 2) {
                 Text(
                     TL(
-                        pl: "Free: lokalna baza dań",
-                        en: "Free: local dish base",
-                        uk: "Free: локальна база страв",
-                        ru: "Free: локальная база блюд",
-                        es: "Free: base local de platos"
+                        pl: "Bez Pro: dania z naszej bazy",
+                        en: "Free: dishes from our database",
+                        uk: "Без Pro: страви з нашої бази",
+                        ru: "Без Pro: блюда из нашей базы",
+                        es: "Sin Pro: platos de nuestra base"
                     )
                 )
                 .font(Tokens.Font.manrope(13, weight: 800))
                 .foregroundStyle(Tokens.Palette.ink)
                 Text(
                     TL(
-                        pl: "Pro: lokalna baza + AI dla lepszych propozycji.",
-                        en: "Pro: local base + AI for sharper suggestions.",
-                        uk: "Pro: локальна база + AI для кращих пропозицій.",
-                        ru: "Pro: локальная база + AI для более точных идей.",
-                        es: "Pro: base local + IA para mejores sugerencias."
+                        pl: "W Pro AI dorzuca też własne pomysły.",
+                        en: "With Pro, AI adds its own ideas too.",
+                        uk: "У Pro ШІ додає ще й свої ідеї.",
+                        ru: "В Pro ИИ добавляет ещё и свои идеи.",
+                        es: "Con Pro, la IA añade también sus ideas."
                     )
                 )
                 .font(Tokens.Font.manrope(12, weight: 600))

@@ -73,8 +73,8 @@ extension InMemoryPostService {
             authorUsername: "fitgram_test",
             authorIsPremium: true,
             title: TL(
-                pl: "Białko domknięte przed kolacją", en: "Protein goal closed before dinner",
-                uk: "Білок закрито до вечері", ru: "Белок закрыт до ужина", es: "Proteína cerrada antes de la cena"),
+                pl: "Białko zrobione jeszcze przed kolacją", en: "Hit my protein before dinner",
+                uk: "Норма білка — ще до вечері", ru: "Норма белка — ещё до ужина", es: "Proteína lista antes de cenar"),
             body: TL(
                 pl: "Skyr rano, kurczak z ryżem na obiad i bez podjadania. 47 dni serii!",
                 en: "Skyr in the morning, chicken and rice for lunch, no snacking. 47-day streak!",
@@ -85,7 +85,16 @@ extension InMemoryPostService {
             macros: PostMacroSnapshot(
                 scope: .day, label: nil, consumedAt: now.addingTimeInterval(-2 * hour), kcal: 2050, proteinG: 168,
                 carbsG: 190, fatG: 62, goalKcal: 2100,
-                items: ["Kurczak z ryżem", "Skyr z malinami", "Owsianka", "Jabłko"], mealCount: 4),
+                items: [
+                    TL(
+                        pl: "Kurczak z ryżem", en: "Chicken and rice", uk: "Курка з рисом", ru: "Курица с рисом",
+                        es: "Pollo con arroz"),
+                    TL(
+                        pl: "Skyr z malinami", en: "Skyr with raspberries", uk: "Скір з малиною", ru: "Скир с малиной",
+                        es: "Skyr con frambuesas"),
+                    TL(pl: "Owsianka", en: "Oatmeal", uk: "Вівсянка", ru: "Овсянка", es: "Avena"),
+                    TL(pl: "Jabłko", en: "Apple", uk: "Яблуко", ru: "Яблоко", es: "Manzana"),
+                ], mealCount: 4),
             createdAt: now.addingTimeInterval(-40 * 60),
             likeCount: 0,
             isLikedByMe: false
@@ -131,8 +140,8 @@ extension InMemoryPostService {
             authorUsername: "marta_fit",
             authorIsPremium: true,
             title: TL(
-                pl: "Pierwszy tydzień w celu", en: "First full week on target", uk: "Перший тиждень у цілі",
-                ru: "Первая неделя в цели", es: "Primera semana dentro del objetivo"),
+                pl: "Pierwszy tydzień w normie", en: "First full week on target", uk: "Перший тиждень у нормі",
+                ru: "Первая неделя в норме", es: "Primera semana cumplida"),
             body: TL(
                 pl: "6 z 7 dni w kaloriach. Weekend był trudny, ale się udało 💪",
                 en: "6 out of 7 days within calories. The weekend was tough, but I made it 💪",
@@ -157,8 +166,8 @@ extension InMemoryPostService {
             authorUsername: "ola_k",
             authorIsPremium: true,
             title: TL(
-                pl: "Wege dzień bez spiny", en: "Easy veggie day", uk: "Веганський день без стресу",
-                ru: "Веган-день без стресса", es: "Día vegetariano sin estrés"),
+                pl: "Wege dzień bez spiny", en: "Easy veggie day", uk: "Вегетаріанський день без стресу",
+                ru: "Вегетарианский день без стресса", es: "Día vegetariano sin estrés"),
             body: TL(
                 pl: "Tofu, ciecierzyca i dużo warzyw. Białko wyszło lepiej niż myślałam.",
                 en: "Tofu, chickpeas and lots of veg. Protein came out better than I expected.",

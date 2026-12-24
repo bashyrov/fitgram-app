@@ -161,7 +161,7 @@ extension TodayDashboardHero {
                 MonoLabel(
                     text: isGoalClosed
                         ? TL(
-                            pl: "Cel domknięty", en: "Goal closed", uk: "Ціль закрито", ru: "Цель закрыта",
+                            pl: "Cel osiągnięty", en: "Goal reached", uk: "Ціль досягнута", ru: "Цель достигнута",
                             es: "Objetivo cumplido")
                         : TL(pl: "Pozostało", en: "Remaining", uk: "Залишилось", ru: "Осталось", es: "Restante"),
                     onHero: true

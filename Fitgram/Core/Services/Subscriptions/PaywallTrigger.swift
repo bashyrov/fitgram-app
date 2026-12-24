@@ -115,9 +115,9 @@ extension PaywallTrigger {
         case .socialPosts:
             return Copy(
                 headline: TL(
-                    pl: "Posty dla znajomych — Premium", en: "Posts for friends — Premium",
-                    uk: "Пости для друзів — Premium", ru: "Посты для друзей — Premium",
-                    es: "Publicaciones para amigos: Premium"),
+                    pl: "Posty dla znajomych w Premium", en: "Posts for friends with Premium",
+                    uk: "Пости для друзів у Premium", ru: "Посты для друзей в Premium",
+                    es: "Publicaciones para amigos con Premium"),
                 body: TL(
                     pl:
                         "Z Premium publikujesz do \(PostLimits.dailyMax) postów dziennie: tytuł, opis, zdjęcie i makro z dowolnego dnia. "
@@ -127,27 +127,27 @@ extension PaywallTrigger {
                         + "title, description, photo and macros from any day. "
                         + "A Premium mark appears next to your name.",
                     uk:
-                        "З Premium ти публікуєш до \(PostLimits.dailyMax) постів на день: заголовок, опис, фото й макро за будь-який день. "
+                        "З Premium ти публікуєш до \(PostLimits.dailyMax) постів на день: заголовок, опис, фото й БЖВ за будь-який день. "
                         + "Біля імені з'явиться значок Premium.",
                     ru:
-                        "С Premium ты публикуешь до \(PostLimits.dailyMax) постов в день: заголовок, описание, фото и макро за любой день. "
+                        "С Premium ты публикуешь до \(PostLimits.dailyMax) постов в день: заголовок, описание, фото и БЖУ за любой день. "
                         + "Рядом с именем появится значок Premium.",
                     es:
                         "Con Premium publicas hasta \(PostLimits.dailyMax) veces al día: "
                         + "título, descripción, foto y macros de cualquier día. "
                         + "Junto a tu nombre aparecerá la marca Premium."
                 ),
-                badge: TL(pl: "Posty", en: "Posts", uk: "Пости", ru: "Посты", es: "Posts")
+                badge: TL(pl: "Posty", en: "Posts", uk: "Пости", ru: "Посты", es: "Publicaciones")
             )
         case .manual:
             return Copy(
                 headline: L("Wypróbuj Fitgram Premium"),
                 body: TL(
-                    pl: "Pełne AI, bardzo duże limity, AI Coach i eksporty.",
-                    en: "Full AI, very high limits, AI Coach and exports.",
-                    uk: "Повний ШІ, дуже великі ліміти, ШІ-коуч та експорт.",
-                    ru: "Полный ИИ, очень большие лимиты, ИИ-коуч и экспорт.",
-                    es: "IA completa, límites muy altos, AI Coach y exportaciones."),
+                    pl: "Dużo większe limity AI, porady Oli i eksport danych.",
+                    en: "Much higher AI limits, Ola's tips and data export.",
+                    uk: "Значно більші ліміти ШІ, поради Олі та експорт даних.",
+                    ru: "Намного больше лимиты ИИ, советы Оли и экспорт данных.",
+                    es: "Límites de IA mucho mayores, consejos de Ola y exportación de datos."),
                 badge: nil
             )
         }
@@ -159,34 +159,25 @@ extension PaywallTrigger {
         let cap = FreeTierLimits.aiActionsPerWeek ?? 0
         return Copy(
             headline: TL(
-                pl: "Tygodniowy limit AI wykorzystany",
-                en: "Weekly AI limit used up",
-                uk: "Тижневий ліміт AI вичерпано",
-                ru: "Недельный лимит ИИ исчерпан",
-                es: "Has usado el límite semanal de AI"
+                pl: "Limit AI na ten tydzień się skończył",
+                en: "You're out of AI requests this week",
+                uk: "Ліміт ШІ на цей тиждень закінчився",
+                ru: "Лимит ИИ на эту неделю закончился",
+                es: "Se ha acabado el límite de IA de esta semana"
             ),
             body: String.localizedStringWithFormat(
                 TL(
-                    pl: """
-                        Bezpłatnie masz %lld działań AI tygodniowo — zdjęcia, głos i poprawki. Kody kreskowe, baza \
-                        produktów i ręczne wpisy działają bez limitu. Pro daje duże limity AI.
-                        """,
-                    en: """
-                        Free includes %lld AI actions a week — photos, voice and fixes. Barcodes, the food database \
-                        and manual entries stay unlimited. Pro gives you high AI limits.
-                        """,
-                    uk: """
-                        Безкоштовно — %lld дій AI на тиждень: фото, голос і правки. Штрихкоди, база продуктів і \
-                        ручні записи без ліміту. Pro дає великі ліміти AI.
-                        """,
-                    ru: """
-                        Бесплатно — %lld ИИ-действий в неделю: фото, голос и правки. Штрихкоды, база продуктов и \
-                        ручной ввод без лимита. Pro даёт большие лимиты ИИ.
-                        """,
-                    es: """
-                        Gratis tienes %lld acciones de AI por semana: fotos, voz y ajustes. Códigos de barras, la base \
-                        de alimentos y las entradas manuales no tienen límite. Pro te da límites altos de AI.
-                        """
+                    pl: "Za darmo masz %lld użyć AI na tydzień: zdjęcia, głos i poprawki. Kody kreskowe, baza "
+                        + "produktów i wpisy ręczne są bez limitu. W Pro limity AI są dużo większe.",
+                    en: "The free plan has %lld AI uses a week: photos, voice and fixes. Barcodes, the food database "
+                        + "and manual entries are unlimited. Pro has much higher AI limits.",
+                    uk: "Безкоштовно — %lld використань ШІ на тиждень: фото, голос і правки. Штрихкоди, база "
+                        + "продуктів і записи вручну без ліміту. У Pro ліміти ШІ значно більші.",
+                    ru: "Бесплатно — %lld использований ИИ в неделю: фото, голос и правки. Штрихкоды, база продуктов "
+                        + "и записи вручную без лимита. В Pro лимиты ИИ намного больше.",
+                    es: "Gratis tienes %lld usos de IA por semana: fotos, voz y correcciones. Los códigos de barras, "
+                        + "la base de alimentos y las entradas manuales no tienen límite. Con Pro, los límites de IA "
+                        + "son mucho mayores."
                 ),
                 cap
             ),

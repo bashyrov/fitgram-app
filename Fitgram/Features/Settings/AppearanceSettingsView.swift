@@ -190,17 +190,17 @@ struct AppearanceSettingsView: View {
 
     private var heroTitle: String {
         TL(
-            pl: "Dopasuj Fitgram", en: "Tune Fitgram", uk: "Налаштуй Fitgram", ru: "Настрой Fitgram",
-            es: "Personaliza Fitgram")
+            pl: "Fitgram po Twojemu", en: "Make Fitgram yours", uk: "Fitgram на твій смак", ru: "Fitgram на твой вкус",
+            es: "Fitgram a tu gusto")
     }
 
     private var heroSubtitle: String {
         TL(
-            pl: "Wybierz jasny lub ciemny motyw oraz ikonę na ekranie iPhone'a.",
-            en: "Choose a light or dark theme and iPhone Home Screen icon.",
-            uk: "Обери світлу або темну тему й іконку на екрані iPhone.",
-            ru: "Выбери светлую или тёмную тему и иконку на экране iPhone.",
-            es: "Elige un tema claro u oscuro y el icono del iPhone.")
+            pl: "Wybierz motyw i ikonę aplikacji.",
+            en: "Choose a theme and app icon.",
+            uk: "Обери тему та іконку застосунку.",
+            ru: "Выбери тему и иконку приложения.",
+            es: "Elige el tema y el icono de la app.")
     }
 
     private var paletteTitle: String {
@@ -215,11 +215,11 @@ struct AppearanceSettingsView: View {
 
     private var iconSubtitle: String {
         TL(
-            pl: "iOS może pokazać krótkie potwierdzenie po zmianie ikony.",
-            en: "iOS may show a short confirmation after changing the icon.",
-            uk: "iOS може показати коротке підтвердження після зміни іконки.",
-            ru: "iOS может показать короткое подтверждение после смены иконки.",
-            es: "iOS puede mostrar una breve confirmación tras cambiar el icono.")
+            pl: "Po zmianie ikony iPhone może pokazać krótki komunikat.",
+            en: "Your iPhone may show a short message after changing the icon.",
+            uk: "Після зміни іконки iPhone може показати коротке повідомлення.",
+            ru: "После смены иконки iPhone может показать короткое сообщение.",
+            es: "Al cambiar el icono, el iPhone puede mostrar un breve aviso.")
     }
 
     private var errorTitle: String {
@@ -230,16 +230,16 @@ struct AppearanceSettingsView: View {
 
     private var unsupportedIconMessage: String {
         TL(
-            pl: "To urządzenie nie obsługuje alternatywnych ikon.", en: "This device does not support alternate icons.",
-            uk: "Цей пристрій не підтримує альтернативні іконки.",
-            ru: "Это устройство не поддерживает альтернативные иконки.",
-            es: "Este dispositivo no admite iconos alternativos.")
+            pl: "Na tym urządzeniu nie można zmienić ikony.", en: "You can't change the icon on this device.",
+            uk: "На цьому пристрої не можна змінити іконку.",
+            ru: "На этом устройстве нельзя сменить иконку.",
+            es: "En este dispositivo no se puede cambiar el icono.")
     }
 
     private var failedIconMessage: String {
         TL(
             pl: "Spróbuj ponownie za chwilę.", en: "Try again in a moment.", uk: "Спробуй ще раз трохи пізніше.",
-            ru: "Попробуй еще раз чуть позже.", es: "Inténtalo de nuevo en un momento.")
+            ru: "Попробуй ещё раз чуть позже.", es: "Inténtalo de nuevo en un momento.")
     }
 
     private var okTitle: String {

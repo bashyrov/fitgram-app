@@ -165,18 +165,18 @@ final class NotificationService: NotificationScheduling {
     private static func morningContent() -> UNNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = TL(
-            pl: "Ola ma plan na dziś",
-            en: "Ola has today's plan",
-            uk: "Оля має план на сьогодні",
-            ru: "У Оли есть план на сегодня",
-            es: "Ola tiene el plan de hoy"
+            pl: "Plan od Oli na dziś",
+            en: "Ola's plan for today",
+            uk: "План від Олі на сьогодні",
+            ru: "План от Оли на сегодня",
+            es: "El plan de Ola para hoy"
         )
         content.body = TL(
-            pl: "Zacznij od białka, a kalorie łatwiej utrzymają się w ryzach. Otwórz Fitgram po swój plan.",
-            en: "Start with protein and calories are easier to steer. Open Fitgram for your plan.",
-            uk: "Почни з білка, і калорії легше тримати в межах. Відкрий Fitgram для плану.",
-            ru: "Начни с белка, и калории проще удержать в рамках. Открой Fitgram за планом.",
-            es: "Empieza con proteína y será más fácil controlar calorías. Abre Fitgram para ver el plan."
+            pl: "Zacznij od białka, będzie łatwiej. Resztę planu znajdziesz w Fitgram.",
+            en: "Start with protein, it makes the day easier. The rest of the plan is in Fitgram.",
+            uk: "Почни з білка — буде легше. Решта плану у Fitgram.",
+            ru: "Начни с белка — будет проще. Остальной план в Fitgram.",
+            es: "Empieza con proteína y será más fácil. El resto del plan está en Fitgram."
         )
         content.sound = .default
         return content
@@ -186,33 +186,33 @@ final class NotificationService: NotificationScheduling {
         let content = UNMutableNotificationContent()
         if suggestsFreeze {
             content.title = TL(
-                pl: "Seria jest do uratowania",
-                en: "Your streak can still be saved",
+                pl: "Jeszcze uratujesz serię",
+                en: "You can still save your streak",
                 uk: "Серію ще можна врятувати",
                 ru: "Серию ещё можно спасти",
-                es: "Tu racha aún se puede salvar"
+                es: "Aún puedes salvar tu racha"
             )
             content.body = TL(
-                pl: "Nie ma dziś wpisu. Możesz użyć freeze jednym tapnięciem albo dodać szybki posiłek.",
-                en: "No entry today. Use a freeze with one tap or add a quick meal.",
-                uk: "Сьогодні ще немає запису. Використай фриз одним дотиком або додай швидку їжу.",
-                ru: "Сегодня ещё нет записи. Используй фриз одним касанием или добавь быстрый приём пищи.",
-                es: "Hoy no hay registro. Usa un freeze con un toque o añade una comida rápida."
+                pl: "Dziś nic jeszcze nie ma. Zamroź serię jednym stuknięciem albo dodaj coś szybkiego.",
+                en: "Nothing logged today. Freeze your streak with one tap or add something quick.",
+                uk: "Сьогодні ще немає записів. Заморозь серію одним дотиком або додай щось швидке.",
+                ru: "Сегодня ещё нет записей. Заморозь серию одним касанием или добавь что-то быстрое.",
+                es: "Hoy no hay nada registrado. Congela la racha con un toque o añade algo rápido."
             )
         } else {
             content.title = TL(
-                pl: "Twoja seria czeka na jeden ruch",
-                en: "Your streak needs one small move",
-                uk: "Твоїй серії потрібен один крок",
-                ru: "Твоей серии нужен один шаг",
-                es: "Tu racha necesita un pequeño paso"
+                pl: "Nie zgub swojej serii",
+                en: "Don't lose your streak",
+                uk: "Не загуби свою серію",
+                ru: "Не потеряй свою серию",
+                es: "No pierdas tu racha"
             )
             content.body = TL(
-                pl: "Dodaj cokolwiek z dzisiejszego dnia, nawet prostą przekąskę. Liczy się rytm.",
-                en: "Add anything from today, even a simple snack. The rhythm matters.",
-                uk: "Додай щось за сьогодні, навіть простий перекус. Важливий ритм.",
-                ru: "Добавь что-нибудь за сегодня, даже простой перекус. Важен ритм.",
-                es: "Añade algo de hoy, incluso un snack sencillo. El ritmo cuenta."
+                pl: "Dodaj cokolwiek z dzisiaj, wystarczy nawet przekąska.",
+                en: "Add anything from today, even a snack counts.",
+                uk: "Додай будь-що за сьогодні, вистачить навіть перекусу.",
+                ru: "Добавь что угодно за сегодня, хватит даже перекуса.",
+                es: "Añade cualquier cosa de hoy, vale hasta un snack."
             )
         }
         content.sound = .default
@@ -222,18 +222,18 @@ final class NotificationService: NotificationScheduling {
     private static func eveningContent() -> UNNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = TL(
-            pl: "Ola sprawdziła wieczór",
-            en: "Ola checked the evening",
-            uk: "Оля перевірила вечір",
-            ru: "Оля проверила вечер",
-            es: "Ola revisó la noche"
+            pl: "Jak minął dzień?",
+            en: "How was your day?",
+            uk: "Як минув день?",
+            ru: "Как прошёл день?",
+            es: "¿Qué tal el día?"
         )
         content.body = TL(
-            pl: "Jeśli zostały kalorie, wystarczy lekka kolacja. Jeśli dzień domknięty — nie wciskamy nic na siłę.",
-            en: "If calories are left, a light dinner is enough. If the day is closed, no need to force food.",
-            uk: "Якщо калорії лишились, вистачить легкої вечері. Якщо день закритий — не треба їсти силою.",
-            ru: "Если калории остались, хватит лёгкого ужина. Если день закрыт — не нужно есть через силу.",
-            es: "Si quedan calorías, basta una cena ligera. Si el día está cerrado, no hace falta forzar comida."
+            pl: "Zostały kalorie? Zjedz lekką kolację. Jeśli nie masz ochoty, też jest dobrze.",
+            en: "Calories left? Have a light dinner. Not hungry? That's fine too.",
+            uk: "Лишилися калорії? Легко повечеряй. Не хочеться — теж добре.",
+            ru: "Остались калории? Поужинай чем-то лёгким. Не хочется — тоже хорошо.",
+            es: "¿Te quedan calorías? Cena algo ligero. Si no tienes hambre, también está bien."
         )
         content.sound = .default
         return content
@@ -242,18 +242,18 @@ final class NotificationService: NotificationScheduling {
     private static func goalWeightContent() -> UNNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = TL(
-            pl: "Mały pomiar, lepszy plan",
-            en: "Small weigh-in, better plan",
-            uk: "Малий замір, кращий план",
-            ru: "Маленькое взвешивание, лучший план",
-            es: "Pequeña medición, mejor plan"
+            pl: "Czas się zważyć",
+            en: "Time to weigh in",
+            uk: "Час зважитися",
+            ru: "Пора взвеситься",
+            es: "Hora de pesarte"
         )
         content.body = TL(
-            pl: "Wpisz dzisiejszą wagę. Trend jest ważniejszy niż pojedyncza liczba.",
-            en: "Log today's weight. The trend matters more than one number.",
-            uk: "Запиши сьогоднішню вагу. Тренд важливіший за одне число.",
-            ru: "Запиши сегодняшний вес. Тренд важнее одной цифры.",
-            es: "Registra tu peso de hoy. La tendencia importa más que un número."
+            pl: "Zapisz dzisiejszą wagę. Jeden wynik niewiele znaczy, ważne, jak zmienia się z czasem.",
+            en: "Log today's weight. One number means little, it's the change over time that counts.",
+            uk: "Запиши сьогоднішню вагу. Одна цифра мало що значить, важливо, як вона змінюється.",
+            ru: "Запиши сегодняшний вес. Одна цифра мало что значит, важно, как он меняется.",
+            es: "Registra tu peso de hoy. Un número dice poco, lo que cuenta es cómo cambia."
         )
         content.sound = .default
         return content

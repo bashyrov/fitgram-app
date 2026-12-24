@@ -150,7 +150,7 @@ extension WeekProgressView {
             .frame(height: 18)
             .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
             HStack {
-                Text("\(L("Białko")) \(percent(macroShares.protein))% · \(safeWhole(weeklyProtein)) g")
+                Text("\(L("Białko")) \(percent(macroShares.protein))% · \(safeWhole(weeklyProtein)) \(L("g"))")
                 Spacer(minLength: 6)
                 Text("\(L("Węgle")) \(percent(macroShares.carbs))%")
                 Spacer(minLength: 6)
@@ -347,7 +347,7 @@ extension WeekProgressView {
         let carbs = state.lastSevenDays.reduce(0) { $0 + $1.carbs }
         let fat = state.lastSevenDays.reduce(0) { $0 + $1.fat }
         guard protein + carbs + fat > 0 else { return L("—") }
-        return "\(safeWhole(protein)) / \(safeWhole(carbs)) / \(safeWhole(fat))g"
+        return "\(safeWhole(protein)) / \(safeWhole(carbs)) / \(safeWhole(fat)) \(L("g"))"
     }
 
     private var chartUpperBound: Double {
