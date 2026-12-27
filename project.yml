@@ -37,6 +37,11 @@ settings:
       SWIFT_COMPILATION_MODE: wholemodule
       ENABLE_TESTABILITY: NO
 
+packages:
+  RevenueCat:
+    url: https://github.com/RevenueCat/purchases-ios-spm.git
+    exactVersion: 5.115.1
+
 configs:
   Debug: debug
   Release: release
@@ -55,6 +60,8 @@ targets:
       - target: FitgramWidget
         embed: true
         codeSign: true
+      - package: RevenueCat
+        product: RevenueCat
     resources:
       - path: Fitgram/Resources/Assets.xcassets
       - path: Fitgram/Resources/Seeds
@@ -155,6 +162,7 @@ targets:
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
         GOOGLE_OAUTH_CLIENT_ID: $(GOOGLE_OAUTH_CLIENT_ID)
         IS_PAYMENTS_ENABLED: $(IS_PAYMENTS_ENABLED)
+        REVENUECAT_API_KEY: $(REVENUECAT_API_KEY)
     entitlements:
       path: Fitgram/Supporting/Fitgram.entitlements
       properties:
@@ -183,6 +191,8 @@ targets:
         SUPABASE_ANON_KEY: "sb_publishable_qVVIG9LKOXpTzIQAN8ve2w_-i26wrMl"
         GOOGLE_OAUTH_CLIENT_ID: "849312185535-mlidbn8lrhfdsro4f9t2a1ruuqmucgi3.apps.googleusercontent.com"
         IS_PAYMENTS_ENABLED: "true"
+        # Public App Store key (appl_…). Empty = purchase tracking off.
+        REVENUECAT_API_KEY: ""
 
   FitgramWidget:
     type: app-extension

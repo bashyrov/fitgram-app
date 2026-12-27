@@ -26,6 +26,12 @@ enum AppConfig {
         urlValue(for: "WORKER_BASE_URL")
     }
 
+    /// RevenueCat's public App Store key (`appl_…`). Empty turns purchase
+    /// tracking off; subscriptions keep working without it.
+    static var revenueCatAPIKey: String? {
+        stringValue(for: "REVENUECAT_API_KEY")
+    }
+
     static var isSupabaseConfigured: Bool {
         supabaseURL != nil && supabaseAnonKey != nil
     }
