@@ -11,16 +11,19 @@ struct LoadingShimmer: View {
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
             .fill(Tokens.Mono.track)
             .overlay(
-                LinearGradient(
-                    stops: [
-                        .init(color: .clear, location: 0),
-                        .init(color: .white.opacity(0.55), location: 0.5),
-                        .init(color: .clear, location: 1),
-                    ],
-                    startPoint: UnitPoint(x: phase, y: 0.5),
-                    endPoint: UnitPoint(x: phase + 0.4, y: 0.5)
-                )
-                .blendMode(.plusLighter)
+                Rectangle()
+                    .fill(
+                        LinearGradient(
+                            stops: [
+                                .init(color: .clear, location: 0),
+                                .init(color: .white.opacity(0.55), location: 0.5),
+                                .init(color: .clear, location: 1),
+                            ],
+                            startPoint: UnitPoint(x: phase, y: 0.5),
+                            endPoint: UnitPoint(x: phase + 0.4, y: 0.5)
+                        )
+                    )
+                    .blendMode(.plusLighter)
             )
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .onAppear {

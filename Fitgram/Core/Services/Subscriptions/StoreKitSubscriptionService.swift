@@ -6,9 +6,10 @@ import StoreKit
 /// `AppConfig.isPaymentsEnabled` is true and IAP products exist in App
 /// Store Connect (`fitgram_premium_monthly`, `fitgram_premium_yearly`).
 ///
-/// No third-party SDKs — StoreKit 2's `Transaction.currentEntitlements`
+/// StoreKit 2's `Transaction.currentEntitlements`
 /// + `Product.products(for:)` + `Product.purchase()` give us everything
 /// we need: purchase, restore, expiration check, trial detection.
+/// RevenueCat, when configured, only observes (see `PurchaseTracking`).
 @MainActor
 @Observable
 final class StoreKitSubscriptionService: SubscriptionService {
@@ -18,9 +19,11 @@ final class StoreKitSubscriptionService: SubscriptionService {
     private(set) var snapshot: SubscriptionSnapshot = .free
     private var products: [String: Product] = [:]
     private let entitlementSyncClient: (any APIClient)?
+    private let tracker: (any PurchaseTracking)?
     @ObservationIgnored private var accountObserver: NSObjectProtocol?
 
-    init() {
+    init(tracker: (any PurchaseTracking)? = RevenueCatPurchaseTracker()) {
+        self.tracker = tracker
         if let baseURL = AppConfig.workerBaseURL {
             entitlementSyncClient = URLSessionAPIClient(
                 baseURL: baseURL,
@@ -105,6 +108,10 @@ final class StoreKitSubscriptionService: SubscriptionService {
         case .success(let verification):
             let transaction = try Self.checkVerified(verification)
             await transaction.finish()
+            if let tracker {
+                let userID = AccountScope.currentUserID
+                Task { await tracker.record(result, for: userID) }
+            }
             // Bought (or re-confirmed, when the Apple ID already had it)
             // from this account: the subscription belongs here now.
             await refresh(claimingForThisAccount: true)
@@ -159,6 +166,10 @@ final class StoreKitSubscriptionService: SubscriptionService {
             if !claim, let token = transaction.appAccountToken, token != Self.currentAccountToken { continue }
             guard await syncVerifiedEntitlement(transaction, transfer: claim) != .linkedToAnotherAccount else {
                 continue
+            }
+            if let tracker {
+                let userID = AccountScope.currentUserID
+                Task { await tracker.syncExisting(originalTransactionID: transaction.originalID, for: userID) }
             }
             let willRenew = await Self.willAutoRenew(transaction, product: products[transaction.productID])
             return SubscriptionSnapshot(
