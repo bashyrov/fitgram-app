@@ -1,23 +1,38 @@
-Fitgram is a smart calorie tracker built around speed and zero friction. No scale, no gram counting — just snap a photo of your plate, scan a barcode, or say what you ate.
+Snap a photo of your plate and see how many calories are on it. No kitchen scale, no typing in every ingredient.
 
-WHAT YOU GET
-• Photo meal scanning — AI recognises pierogi, schnitzel, kasza, soups, pasta, sushi, salads and 3000+ other dishes worldwide
-• Barcode scanner — Open Food Facts straight from the package
-• Add by voice — "I had tomato soup and a cheese sandwich"
-• Quick Database — 3000+ foods with precise nutrition data
-• Coach Ola — AI coach that works from your goals, diet, and habits
-• Goals and metrics — calories, macros, water, weight, BMI
-• Daily streak — keep the rhythm, earn badges, share progress
-• Friends — weekly challenges, leaderboard, lose weight together
-• Recipe book — cook, plan, import from any URL
-• Water tracking — daily goal + one-tap add
-• Apple Health — with your permission, Fitgram reads workouts, active calories, steps, distance, flights climbed, heart rate and weight from the Health app (read only)
+Fitgram adds up your calories, protein, carbs and fat, so you always know what you've got left for the day.
 
-PRIVACY & SECURITY
-Your data stays under your control: no ads, no selling personal data, and transparent AI processing.
+LOG FOOD YOUR WAY
+• Photo: AI works out what's on the plate and estimates the calories. Got something wrong? Fix it in seconds.
+• Voice: just say "tomato soup and a cheese sandwich."
+• Barcode: scan the packet and we'll pull the details from Open Food Facts.
+• Database: 3,000+ dishes and foods, from pasta and sushi to pierogi.
+• Recipes: save the meals you cook and log them in one tap.
 
-Fitgram is built by a small independent team — feedback goes directly to the people writing the code.
+SEE HOW IT'S GOING
+• Calories, macros and water on one screen
+• A weekly recap of the days that worked and the ones that didn't
+• Your weight and how close you are to your goal
+• Streaks and badges that keep you coming back
 
-LEGAL
+IT'S EASIER WITH FRIENDS
+Add your friends, see what they're eating and cheer each other on. There are new challenges every week.
+
+MEET OLA, YOUR AI COACH
+Ola knows your goal and what you've been eating. She'll tell you what you're short on today and what to have for dinner.
+
+APPLE HEALTH
+If you allow it, Fitgram reads your workouts, active calories, steps, distance, flights climbed, heart rate and weight. It never writes anything to Health.
+
+FREE AND PRO
+The database, barcode scanner and manual entry are free, with no limits. You also get a free batch of AI checks every week. Fitgram Pro adds much higher AI limits, Ola's tips, your own posts and unlimited recipes. New subscribers get 7 days free, and you can cancel in your Apple ID settings.
+
+YOUR DATA
+No ads, and we don't sell your personal data.
+
+Fitgram is made by a small independent team. Got an idea, or something not working? Write to onefitgram@gmail.com. We read every message.
+
+Fitgram gives estimates and isn't a substitute for advice from a doctor or dietitian.
+
 Terms of Use: https://fitgram.space/terms
 Privacy Policy: https://fitgram.space/privacy

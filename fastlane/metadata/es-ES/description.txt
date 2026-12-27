@@ -1,23 +1,38 @@
-Fitgram es un contador de calorías inteligente pensado para ser rápido y sencillo. Sin báscula y sin contar gramos: haz una foto de tu plato, escanea un código de barras o di lo que has comido.
+Haz una foto a tu plato y mira cuántas calorías tiene. Sin báscula de cocina y sin apuntar ingrediente por ingrediente.
 
-QUÉ INCLUYE
-• Escaneo de comidas por foto: la IA reconoce pierogi, schnitzel, kasha, sopas, pasta, sushi, ensaladas y más de 3000 platos de todo el mundo
-• Escáner de códigos de barras: datos de Open Food Facts directamente del envase
-• Añadir por voz: «he comido sopa de tomate y un sándwich de queso»
-• Base rápida: más de 3000 alimentos con datos nutricionales precisos
-• Coach Ola: coach con IA que se basa en tus objetivos, tu dieta y tus hábitos
-• Objetivos y métricas: calorías, macros, agua, peso, IMC
-• Racha diaria: mantén el ritmo, gana insignias y comparte tu progreso
-• Amigos: retos semanales, clasificación y perder peso en compañía
-• Libro de recetas: cocina, planifica e importa desde cualquier URL
-• Seguimiento del agua: objetivo diario y añadir con un toque
-• Apple Health — con tu permiso, Fitgram lee de la app Salud entrenos, calorías activas, pasos, distancia, pisos, frecuencia cardíaca y peso (solo lectura)
+Fitgram suma las calorías, proteínas, grasas y carbohidratos, y tú sabes en todo momento cuánto te queda para hoy.
 
-PRIVACIDAD Y SEGURIDAD
-Tus datos siguen bajo tu control: sin anuncios, sin venta de datos personales y con un procesamiento de IA transparente.
+APUNTA LO QUE COMES COMO QUIERAS
+• Foto: la IA reconoce el plato y calcula las calorías aproximadas. ¿Algo no cuadra? Lo corriges en segundos.
+• Voz: di simplemente «tortilla de patatas y una ensalada».
+• Código de barras: escanea el envase y sacamos los datos de Open Food Facts.
+• Base de datos: más de 3000 platos y alimentos, de la pasta al sushi.
+• Recetas: guarda lo que cocinas y añádelo con un toque.
 
-Fitgram lo crea un pequeño equipo independiente: tus comentarios llegan directamente a quienes escriben el código.
+MIRA CÓMO VAS
+• Calorías, macros y agua en una sola pantalla
+• Resumen de la semana: qué días fueron bien y cuáles no tanto
+• Tu peso y lo que te falta para llegar a tu objetivo
+• Rachas e insignias para que no lo dejes
 
-INFORMACIÓN LEGAL
+CON AMIGOS CUESTA MENOS
+Añade a tus amigos, mira qué comen y animaos entre todos. Cada semana hay retos nuevos.
+
+OLA, TU COACH CON IA
+Ola conoce tu objetivo y sabe lo que comes. Te dice qué te falta hoy y qué puedes cenar.
+
+APPLE HEALTH
+Si le das permiso, Fitgram lee de la app Salud tus entrenos, calorías activas, pasos, distancia, pisos subidos, frecuencia cardíaca y peso. Nunca escribe nada allí.
+
+GRATIS Y PRO
+La base de datos, el escáner de códigos y añadir a mano son gratis y sin límite. Además, cada semana tienes unos cuantos análisis con IA gratis. Con Fitgram Pro tienes límites de IA mucho más altos, los consejos de Ola, tus propias publicaciones y recetas ilimitadas. Si te suscribes por primera vez, tienes 7 días gratis, y puedes cancelar en los ajustes de tu Apple ID.
+
+TUS DATOS
+Sin anuncios, y no vendemos tus datos personales.
+
+Detrás de Fitgram hay un equipo pequeño e independiente. ¿Tienes una idea o algo no funciona? Escríbenos a onefitgram@gmail.com. Lo leemos todo.
+
+Fitgram da valores aproximados y no sustituye el consejo de un médico o un nutricionista.
+
 Términos de uso: https://fitgram.space/terms
 Política de privacidad: https://fitgram.space/privacy
