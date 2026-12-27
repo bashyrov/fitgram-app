@@ -19,6 +19,10 @@ export interface Env {
     // Apple tokens when an account is deleted. Not the In-App Purchase key.
     APPLE_SIWA_KEY_ID?: string;
     APPLE_SIWA_PRIVATE_KEY?: string;
+    // RevenueCat v2 secret key (customers: read & write), used only to delete
+    // the customer when an account is deleted.
+    REVENUECAT_SECRET_KEY?: string;
+    REVENUECAT_PROJECT_ID?: string;
     UPSTASH_REDIS_URL: string;
     UPSTASH_REDIS_TOKEN: string;
 
