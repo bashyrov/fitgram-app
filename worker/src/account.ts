@@ -14,11 +14,13 @@ interface DeleteAccountRequest {
 }
 
 export type AppleRevocationResult = "revoked" | "not_requested" | "not_configured" | "failed";
+export type RevenueCatDeletionResult = "deleted" | "not_found" | "not_configured" | "failed";
 
 /**
  * DELETE /api/v1/account — removes everything the Worker stores for the
  * user and, for Sign in with Apple accounts, revokes the Apple tokens
- * (App Store Review Guideline 5.1.1(v)). Supabase data is removed
+ * (App Store Review Guideline 5.1.1(v)). The RevenueCat customer is deleted
+ * too. Supabase data is removed
  * separately by the `account` Edge Function.
  */
 export async function handleDeleteAccount(
@@ -46,9 +48,51 @@ export async function handleDeleteAccount(
         return problemResponse(500, "Failed to delete account data");
     }
 
-    const apple = await revokeAppleTokens(env, log, body.apple_authorization_code, fetcher);
-    log.info("Account deleted", { rows: deleted, apple });
-    return jsonResponse({ ok: true, deleted_rows: deleted, apple_revocation: apple });
+    const [apple, revenueCat] = await Promise.all([
+        revokeAppleTokens(env, log, body.apple_authorization_code, fetcher),
+        deleteRevenueCatCustomer(env, log, auth.userID, fetcher),
+    ]);
+    log.info("Account deleted", { rows: deleted, apple, revenueCat });
+    return jsonResponse({
+        ok: true,
+        deleted_rows: deleted,
+        apple_revocation: apple,
+        revenuecat_deletion: revenueCat,
+    });
+}
+
+/**
+ * Deletes the customer the app created in RevenueCat, whose id is the
+ * lower-cased account id. Never blocks account deletion: failures are logged.
+ */
+export async function deleteRevenueCatCustomer(
+    env: Env,
+    log: Logger,
+    userID: string,
+    fetcher: typeof fetch = fetch
+): Promise<RevenueCatDeletionResult> {
+    const key = env.REVENUECAT_SECRET_KEY?.trim();
+    const project = env.REVENUECAT_PROJECT_ID;
+    if (!key || !project) {
+        log.warn("RevenueCat deletion skipped: key not configured");
+        return "not_configured";
+    }
+    try {
+        const customer = encodeURIComponent(userID.toLowerCase());
+        const response = await fetcher(`https://api.revenuecat.com/v2/projects/${project}/customers/${customer}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${key}` },
+            signal: AbortSignal.timeout(5000),
+        });
+        if (response.ok) return "deleted";
+        // Most accounts never bought anything, so they have no customer.
+        if (response.status === 404) return "not_found";
+        log.error("RevenueCat customer deletion failed", { status: response.status, user: userID });
+        return "failed";
+    } catch (err) {
+        log.error("RevenueCat customer deletion error", { err: String(err), user: userID });
+        return "failed";
+    }
 }
 
 /** Deletes the user's rows from every Worker table; null when D1 fails. */

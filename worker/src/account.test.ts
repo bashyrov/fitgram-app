@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { ACCOUNT_TABLES, deleteWorkerRows, handleDeleteAccount, revokeAppleTokens } from "./account";
+import {
+    ACCOUNT_TABLES,
+    deleteRevenueCatCustomer,
+    deleteWorkerRows,
+    handleDeleteAccount,
+    revokeAppleTokens,
+} from "./account";
 import type { Env } from "./env";
 import type { Logger } from "./log";
 
@@ -107,6 +113,40 @@ describe("revokeAppleTokens", () => {
     });
 });
 
+describe("deleteRevenueCatCustomer", () => {
+    const env = { REVENUECAT_SECRET_KEY: "sk_test", REVENUECAT_PROJECT_ID: "proj1" } as Env;
+    const replying = (status: number) => (async () => new Response("{}", { status })) as unknown as typeof fetch;
+
+    it("skips when the key is missing", async () => {
+        expect(await deleteRevenueCatCustomer({} as Env, log, "u")).toBe("not_configured");
+    });
+
+    it("deletes the lower-cased account id with the secret key", async () => {
+        const calls: { url: string; init: RequestInit }[] = [];
+        const fetcher = (async (url: string, init: RequestInit) => {
+            calls.push({ url, init });
+            return new Response("{}", { status: 200 });
+        }) as unknown as typeof fetch;
+        expect(await deleteRevenueCatCustomer(env, log, "ABC-1", fetcher)).toBe("deleted");
+        expect(calls).toHaveLength(1);
+        expect(calls[0]!.url).toBe("https://api.revenuecat.com/v2/projects/proj1/customers/abc-1");
+        expect(calls[0]!.init.method).toBe("DELETE");
+        expect(calls[0]!.init.headers).toEqual({ Authorization: "Bearer sk_test" });
+    });
+
+    it("treats an unknown customer as nothing to delete", async () => {
+        expect(await deleteRevenueCatCustomer(env, log, "u", replying(404))).toBe("not_found");
+    });
+
+    it("reports failures without throwing", async () => {
+        expect(await deleteRevenueCatCustomer(env, log, "u", replying(403))).toBe("failed");
+        const offline = (async () => {
+            throw new Error("offline");
+        }) as unknown as typeof fetch;
+        expect(await deleteRevenueCatCustomer(env, log, "u", offline)).toBe("failed");
+    });
+});
+
 describe("handleDeleteAccount", () => {
     it("deletes rows and returns the revocation outcome", async () => {
         const { db } = fakeD1(1);
@@ -120,6 +160,7 @@ describe("handleDeleteAccount", () => {
             ok: true,
             deleted_rows: ACCOUNT_TABLES.length,
             apple_revocation: "not_requested",
+            revenuecat_deletion: "not_configured",
         });
     });
 
