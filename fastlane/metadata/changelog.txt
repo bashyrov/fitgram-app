@@ -1,1 +1,1 @@
-1.0.2: naturalniejsze teksty w pięciu językach, zrzuty ekranu w każdym języku.
+1.0.3: statystyki subskrypcji (RevenueCat). Do sprawdzenia: zakup, przywracanie zakupów, zmiana konta.
