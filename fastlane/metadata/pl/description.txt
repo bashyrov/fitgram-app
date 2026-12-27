@@ -1,23 +1,38 @@
-Fitgram to inteligentny licznik kalorii zbudowany wokół szybkości i prostoty. Bez wagi, bez liczenia gramów — po prostu zrób zdjęcie talerza, zeskanuj kod kreskowy albo powiedz, co zjadłeś.
+Zrób zdjęcie talerza i sprawdź, ile to kalorii. Bez wagi kuchennej i bez wpisywania każdego składnika z osobna.
 
-CO DOSTAJESZ
-• Skanowanie posiłków ze zdjęcia — AI rozpoznaje pierogi, schabowego, kaszę, zupy, makaron, sushi, sałatki i ponad 3000 innych dań z całego świata
-• Skaner kodów kreskowych — dane z Open Food Facts prosto z opakowania
-• Dodawanie głosem — „zjadłem zupę pomidorową i kanapkę z serem”
-• Szybka Baza — ponad 3000 produktów z dokładnymi wartościami odżywczymi
-• Coach Ola — AI coach, który opiera się na Twoich celach, diecie i nawykach
-• Cele i pomiary — kalorie, makro, woda, waga, BMI
-• Seria dni — utrzymuj rytm, zdobywaj odznaki, dziel się postępami
-• Znajomi — wyzwania tygodniowe, ranking, wspólne odchudzanie
-• Książka przepisów — gotuj, planuj, importuj z dowolnego adresu URL
-• Śledzenie wody — dzienny cel i dodawanie jednym dotknięciem
-• Apple Health — za Twoją zgodą Fitgram odczytuje z aplikacji Zdrowie treningi, aktywne kalorie, kroki, dystans, piętra, tętno i wagę (tylko odczyt)
+Fitgram liczy kalorie, białko, tłuszcze i węglowodany, a Ty od razu widzisz, ile Ci jeszcze zostało na dziś.
 
-PRYWATNOŚĆ I BEZPIECZEŃSTWO
-Twoje dane pozostają pod Twoją kontrolą: bez reklam, bez sprzedaży danych osobowych, z przejrzystym przetwarzaniem przez AI.
+DODAJ POSIŁEK, JAK CI WYGODNIE
+• Zdjęcie: AI rozpozna danie i oszacuje kalorie. Coś się nie zgadza? Poprawisz to w kilka sekund.
+• Głos: powiedz po prostu „pomidorowa i kanapka z serem”.
+• Kod kreskowy: zeskanuj opakowanie, dane weźmiemy z Open Food Facts.
+• Baza: ponad 3000 dań i produktów, od pierogów i schabowego po sushi.
+• Przepisy: zapisz swoje dania i dodawaj je jednym dotknięciem.
 
-Fitgram tworzy mały, niezależny zespół — Twoje opinie trafiają bezpośrednio do osób, które piszą kod.
+WIDZISZ, JAK CI IDZIE
+• Kalorie, makro i woda na jednym ekranie
+• Podsumowanie tygodnia: które dni wyszły, a które mniej
+• Waga i droga do celu na wykresie
+• Seria dni i odznaki, żeby chciało się wracać
 
-INFORMACJE PRAWNE
+Z KIMŚ JEST ŁATWIEJ
+Dodaj znajomych, podglądaj, co jedzą, i wspierajcie się nawzajem. Co tydzień czekają nowe wyzwania.
+
+OLA, TWÓJ COACH AI
+Ola zna Twój cel i to, co jesz. Podpowie, czego dziś brakuje i co zjeść na kolację.
+
+APPLE HEALTH
+Jeśli się zgodzisz, Fitgram odczyta ze Zdrowia treningi, aktywne kalorie, kroki, dystans, piętra, tętno i wagę. Niczego tam nie zapisuje.
+
+ZA DARMO I W PRO
+Baza, kody kreskowe i ręczne dodawanie są za darmo, bez limitu. Co tydzień masz też darmową pulę analiz AI. Fitgram Pro to dużo większe limity AI, porady Oli, własne posty i przepisy bez limitu. Nowi subskrybenci mają 7 dni za darmo, a subskrypcję anulujesz w ustawieniach Apple ID.
+
+TWOJE DANE
+Nie pokazujemy reklam i nie sprzedajemy Twoich danych.
+
+Fitgram robi mały, niezależny zespół. Masz pomysł albo coś nie działa? Napisz: onefitgram@gmail.com. Czytamy każdą wiadomość.
+
+Fitgram podaje wartości szacunkowe i nie zastępuje porady lekarza ani dietetyka.
+
 Warunki korzystania: https://fitgram.space/terms
 Polityka prywatności: https://fitgram.space/privacy
