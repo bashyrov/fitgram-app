@@ -2,6 +2,7 @@
 
 import type { Env } from "./env";
 import type { Logger } from "./log";
+import { fetchTrialOutcomes, type TrialOutcome } from "./subscriptions";
 
 /**
  * Read-only numbers for the admin overview (`/admin`).
@@ -18,6 +19,8 @@ export const WINDOW_DAYS = 30;
 const LOOKBACK_DAYS = 90;
 const PAGE = 1000;
 const MAX_PAGES = 12;
+/** One Apple request per subscription; the free Workers plan allows 50 requests per page view. */
+const MAX_TRIAL_LOOKUPS = 25;
 /** Things a person does in the app; profile, streak and similar rows also change on their own. */
 const ACTIVITY_KINDS = ["meal", "water", "weight", "workout", "recipe", "food", "favorite"];
 /** Accounts we created ourselves (demo friends, App Review). */
@@ -38,6 +41,7 @@ export interface Activity {
 
 export interface SubscriptionRow {
     userID: string;
+    transactionID: string;
     productID: string;
     expiresAt: number;
     revokedAt: number | null;
@@ -107,11 +111,22 @@ export interface SubscriptionStats {
     ended: number;
 }
 
+export interface TrialStats {
+    /** Trials started on each day of the window. */
+    startedByDay: DayCount[];
+    /** On the free week right now. */
+    active: number;
+    finished: number;
+    /** Paid after the trial. */
+    bought: number;
+}
+
 /** A null section means its source did not answer, which is not the same as zero. */
 export interface Overview {
     people: PeopleStats | null;
     activity: ActivityStats | null;
     subscriptions: SubscriptionStats | null;
+    trials: TrialStats | null;
     reports: Report[] | null;
     newest: NewAccount[] | null;
     posts30d: number | null;
@@ -131,6 +146,7 @@ export interface OverviewSources {
     posts: Activity[] | null;
     ai: Activity[] | null;
     subscriptions: SubscriptionRow[] | null;
+    trials: (TrialOutcome & { userID: string })[] | null;
     profiles: Profile[] | null;
     reports: Report[] | null;
 }
@@ -185,11 +201,24 @@ export function buildOverview(
             yearly: activeSubs.filter((s) => s.productID.endsWith("_yearly")).length,
             ended: sources.subscriptions.filter((s) => !internalIDs.has(s.userID)).length - activeSubs.length,
         },
+        trials: sources.trials && trialStats(sources.trials.filter((t) => !internalIDs.has(t.userID)), window, now),
         reports: sources.reports,
         posts30d: sources.posts && accounts
             ? sources.posts.filter((p) => !internalIDs.has(p.userID) && p.at >= now - 30 * DAY_MS).length
             : null,
         generatedAt: now,
+    };
+}
+
+function trialStats(outcomes: TrialOutcome[], window: string[], now: number): TrialStats {
+    const trials = outcomes.filter((t) => t.trialStartedAt !== null);
+    const startDays = trials.map((t) => dayOf(t.trialStartedAt!));
+    const active = trials.filter((t) => !t.paid && t.trialEndsAt! > now).length;
+    return {
+        startedByDay: window.map((day) => ({ day, count: startDays.filter((d) => d === day).length })),
+        active,
+        finished: trials.length - active,
+        bought: trials.filter((t) => t.paid).length,
     };
 }
 
@@ -318,7 +347,19 @@ export async function loadOverview(
     };
     const rest = <Raw>(path: string): Promise<Paged<Raw>> => fetchRows<Raw>(env, fetcher, path);
 
-    const [accounts, records, posts, ai, subscriptions, profiles, reports] = await Promise.all([
+    const loadSubscriptions = load("подписки", () => fetchSubscriptions(env));
+    const loadTrials = loadSubscriptions.then((rows) =>
+        rows && load("пробные периоды", async () => {
+            const checked = rows.slice(0, MAX_TRIAL_LOOKUPS);
+            const outcomes = await fetchTrialOutcomes(env, checked.map((r) => r.transactionID), fetcher);
+            return {
+                rows: outcomes.map((outcome, i) => ({ ...outcome, userID: checked[i]!.userID })),
+                truncated: rows.length > checked.length,
+            };
+        })
+    );
+
+    const [accounts, records, posts, ai, subscriptions, trials, profiles, reports] = await Promise.all([
         load("аккаунты", () => fetchAccounts(env, fetcher)),
         load("записи в дневнике", async () => {
             const page = await rest<{ user_id: string; kind: string; updated_at: string }>(
@@ -342,7 +383,8 @@ export async function loadOverview(
             };
         }),
         load("запросы к ИИ", () => fetchAIActivity(env, since)),
-        load("подписки", () => fetchSubscriptions(env)),
+        loadSubscriptions,
+        loadTrials,
         load("никнеймы", async () => {
             const page = await rest<{ user_id: string; username: string }>(
                 "public_profiles?select=user_id,username&order=created_at.desc,user_id.asc"
@@ -354,7 +396,7 @@ export async function loadOverview(
 
     return {
         ...buildOverview(
-            { accounts, records, posts, ai, subscriptions, profiles, reports },
+            { accounts, records, posts, ai, subscriptions, trials, profiles, reports },
             now,
             (env.ADMIN_INTERNAL_USERS ?? "").split(",")
         ),
@@ -430,13 +472,15 @@ async function fetchSubscriptions(env: Env): Promise<Paged<SubscriptionRow>> {
     if (!env.USAGE_DB) throw new Error("USAGE_DB not bound");
     const result = await env.USAGE_DB
         .prepare(
-            `SELECT user_id, product_id, expires_at_ms, revoked_at_ms
-             FROM subscription_entitlements WHERE environment = 'Production'`
+            `SELECT user_id, original_transaction_id, product_id, expires_at_ms, revoked_at_ms
+             FROM subscription_entitlements WHERE environment = 'Production'
+             ORDER BY updated_at_ms DESC`
         )
-        .all<{ user_id: string; product_id: string; expires_at_ms: number; revoked_at_ms: number | null }>();
+        .all<{ user_id: string; original_transaction_id: string; product_id: string; expires_at_ms: number; revoked_at_ms: number | null }>();
     return {
         rows: result.results.map((r) => ({
             userID: r.user_id.toLowerCase(),
+            transactionID: r.original_transaction_id,
             productID: r.product_id,
             expiresAt: r.expires_at_ms,
             revokedAt: r.revoked_at_ms,

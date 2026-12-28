@@ -72,7 +72,7 @@ ${report.reason && report.postTitle === null ? `<p>${escapeHTML(report.reason)}<
 }
 
 export function renderOverview(o: Overview, usage: UsageSummary): string {
-    const { people, activity, subscriptions, reports, newest } = o;
+    const { people, activity, subscriptions, trials, reports, newest } = o;
     const missing = "—";
     const warnings = [
         o.failures.length ? `Не ответили: ${o.failures.join(", ")}. Эти цифры сейчас не показаны.` : "",
@@ -94,7 +94,7 @@ ${warnings}
 ${tile("Аккаунтов", people ? number(people.total) : missing, people ? `ещё ${number(people.internal)} своих и тестовых не считаем` : "нет данных")}
 ${tile("Новых за 7 дней", people ? number(people.new7d) : missing, people ? `неделей раньше: ${number(people.newPrevious7d)}` : "нет данных")}
 ${tile("Активных за 7 дней", activity ? number(activity.active7d) : missing, activity ? `за сутки ${number(activity.active24h)}, за 30 дней ${number(activity.active30d)}` : "нет данных")}
-${tile("Подписок Pro", subscriptions ? number(subscriptions.active) : missing, subscriptions ? `месяц ${number(subscriptions.monthly)}, год ${number(subscriptions.yearly)}, закончились ${number(subscriptions.ended)}` : "нет данных")}
+${tile("Подписок Pro", subscriptions ? number(subscriptions.active) : missing, subscriptions ? `месяц ${number(subscriptions.monthly)}, год ${number(subscriptions.yearly)}, закончились ${number(subscriptions.ended)}${trials ? `; на пробном ${number(trials.active)}` : ""}` : "нет данных")}
 ${tile("ИИ за 30 дней", usd(usage.last30d.costUSD), `запросов: ${number(usage.last30d.requests)}`)}
 ${tile("Открытых жалоб", reports ? number(reports.length) : missing, reports ? (reports.length ? "разобрать ниже" : "всё чисто") : "нет данных")}
 </section>
@@ -115,6 +115,16 @@ ${activity ? dailyChart("Активные люди", activity.activeByDay) : `<d
 ${people ? `<p class="note">Вход: ${people.byProvider.map((p) => `${escapeHTML(PROVIDERS[p.provider] ?? p.provider)} ${number(p.count)}`).join(", ") || "пока никого"}</p>` : ""}</div>
 </section>
 
+<h2>Пробный период Pro</h2>
+<section class="two">
+${trials ? dailyChart("Взяли пробный за день", trials.startedByDay) : `<div class="card">${NO_DATA}</div>`}
+<div class="card"><h3>Сейчас на пробном</h3>${trials ? `<div class="big">${number(trials.active)}</div><table><tbody>
+<tr><td>Брали за всё время</td><td class="n">${number(trials.active + trials.finished)}</td></tr>
+<tr><td>Уже закончился</td><td class="n">${number(trials.finished)}</td></tr>
+<tr><td>Купили после пробного</td><td class="n">${number(trials.bought)}${trials.finished ? ` (${share(trials.bought, trials.finished)})` : ""}</td></tr>
+</tbody></table>` : NO_DATA}</div>
+</section>
+
 <h2>Жалобы</h2>
 ${reports ? (reports.map(reportCard).join("") || `<div class="card"><p class="empty">Открытых жалоб нет.</p></div>`) : `<div class="card">${NO_DATA}</div>`}
 ${reports?.length ? `<p class="note">Удалить пост или закрыть жалобу можно в Supabase, готовые запросы лежат в <code>supabase/scripts/moderation_queue.sql</code>.</p>` : ""}
@@ -132,7 +142,7 @@ ${days ? dailyChart("Расходы по дням (UTC)", days.map(({ day }) => 
     ).join("") || `<tr><td colspan="3">Пока пусто</td></tr>`}</tbody></table>
 <p class="note"><a href="/admin/dashboard">Подробно: токены, скорость, модели</a></p></div>
 </section>
-<footer class="note">Страница только показывает данные, изменить здесь ничего нельзя. Срок подписки обновляется, когда человек открывает приложение, поэтому продление может появиться с задержкой. Пробный период тоже считается подпиской. Выручка: в RevenueCat и App Store Connect.</footer>
+<footer class="note">Страница только показывает данные, изменить здесь ничего нельзя. Срок подписки обновляется, когда человек открывает приложение, поэтому продление может появиться с задержкой. Пробный период входит в «Подписок Pro», а данные о нём приходят прямо от Apple. Выручка: в RevenueCat и App Store Connect.</footer>
 </main></body></html>`;
 }
 
@@ -145,7 +155,7 @@ h1{font-size:26px;margin:0}h2{font-size:18px;margin:32px 0 12px}h3{font-size:15p
 a{color:inherit}.note{color:var(--muted);font-size:13px}.warn{color:var(--warn);font-weight:600}.empty{color:var(--muted);margin:0}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.scroll{overflow-x:auto}.report{margin-bottom:12px}
-.label{font-size:13px;color:var(--muted)}.value{font-size:30px;font-weight:700;line-height:1.25}
+.big{font-size:48px;font-weight:700;line-height:1.1;margin-bottom:10px}.label{font-size:13px;color:var(--muted)}.value{font-size:30px;font-weight:700;line-height:1.25}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}th{font-size:13px;font-weight:500;color:var(--muted)}
 tr:last-child td{border-bottom:0}.n{text-align:right;padding-right:0;padding-left:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll .n{padding-right:24px}

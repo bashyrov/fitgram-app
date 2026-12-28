@@ -22,8 +22,11 @@ interface AppleTransactionPayload {
   bundleId?: string;
   environment?: string;
   expiresDate?: number;
+  /** "FREE_TRIAL" on the introductory week, absent on ordinary payments. */
+  offerDiscountType?: string;
   originalTransactionId?: string;
   productId?: string;
+  purchaseDate?: number;
   revocationDate?: number;
   transactionId?: string;
 }
@@ -262,6 +265,60 @@ async function fetchSignedTransaction(
   }
   throw new Error(
     `Transaction not found in production or sandbox (last status ${lastStatus})`,
+  );
+}
+
+/** What one customer's purchase history says about the free trial. */
+export interface TrialOutcome {
+  /** Start of the free trial; null when the customer never had one. */
+  trialStartedAt: number | null;
+  /** End of the free trial, or the moment Apple revoked it. */
+  trialEndsAt: number | null;
+  /** A payment followed that was not refunded. */
+  paid: boolean;
+}
+
+export function trialOutcome(
+  history: Pick<AppleTransactionPayload, "expiresDate" | "offerDiscountType" | "purchaseDate" | "revocationDate">[],
+): TrialOutcome {
+  const isTrial = (t: { offerDiscountType?: string }): boolean => t.offerDiscountType === "FREE_TRIAL";
+  const trial = history.find(isTrial);
+  return {
+    trialStartedAt: trial ? (trial.purchaseDate ?? 0) : null,
+    trialEndsAt: trial ? (trial.revocationDate ?? trial.expiresDate ?? 0) : null,
+    paid: history.some((t) => !isTrial(t) && t.revocationDate === undefined),
+  };
+}
+
+/**
+ * Reads production purchase histories from Apple, oldest transactions first:
+ * the first page holds the trial and the first payments, which is all we need.
+ */
+export async function fetchTrialOutcomes(
+  env: Env,
+  transactionIDs: string[],
+  fetcher: typeof fetch = fetch,
+): Promise<TrialOutcome[]> {
+  if (transactionIDs.length === 0) return [];
+  const config = appStoreConfig(env);
+  if (!config) throw new Error("App Store verification is not configured");
+  const token = await makeAppStoreToken(config);
+  return Promise.all(
+    transactionIDs.map(async (id) => {
+      const response = await fetcher(
+        `https://api.storekit.itunes.apple.com/inApps/v2/history/${encodeURIComponent(id)}` +
+          "?sort=ASCENDING&productType=AUTO_RENEWABLE",
+        {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+          signal: AbortSignal.timeout(10_000),
+        },
+      );
+      if (!response.ok) throw new Error(`Apple history API returned ${response.status}`);
+      const body = (await response.json()) as { signedTransactions?: string[] };
+      return trialOutcome(
+        (body.signedTransactions ?? []).map((t) => decodeJwt(t) as AppleTransactionPayload),
+      );
+    }),
   );
 }
 
