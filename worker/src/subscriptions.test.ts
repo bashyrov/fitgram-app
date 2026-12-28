@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { Env } from "./env";
 import { makeLogger } from "./log";
-import { mirrorPremiumToSupabase, ownershipDecision, validateTransaction } from "./subscriptions";
+import { mirrorPremiumToSupabase, ownershipDecision, validateTransaction, fetchTrialOutcomes, trialOutcome } from "./subscriptions";
 
 const valid = {
     bundleId: "app.fitgram.ios.bashyrov",
@@ -105,5 +105,41 @@ describe("Subscription ownership", () => {
     it("moves any purchase on restore", () => {
         expect(ownershipDecision({ buyer: undefined, me, transfer: true, previousOwner: other })).toBe("link");
         expect(ownershipDecision({ buyer: other, me, transfer: true, previousOwner: other })).toBe("link");
+    });
+});
+
+describe("Free trial outcome", () => {
+    const trial = { offerDiscountType: "FREE_TRIAL", purchaseDate: 50, expiresDate: 100 };
+
+    it("tells trial, purchase after trial and direct purchase apart", () => {
+        expect(trialOutcome([trial])).toEqual({ trialStartedAt: 50, trialEndsAt: 100, paid: false });
+        expect(trialOutcome([trial, { expiresDate: 200 }])).toEqual({ trialStartedAt: 50, trialEndsAt: 100, paid: true });
+        expect(trialOutcome([{ expiresDate: 200 }])).toEqual({ trialStartedAt: null, trialEndsAt: null, paid: true });
+    });
+
+    it("does not count a refunded payment", () => {
+        expect(trialOutcome([trial, { expiresDate: 200, revocationDate: 150 }]).paid).toBe(false);
+    });
+
+    it("reads the history from Apple, oldest first", async () => {
+        const { privateKey } = await crypto.subtle.generateKey(
+            { name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]
+        ) as CryptoKeyPair;
+        const der = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("pkcs8", privateKey) as ArrayBuffer)));
+        const jws = `e30.${btoa(JSON.stringify(trial)).replace(/=+$/, "")}.x`;
+        let seen = "";
+        const outcomes = await fetchTrialOutcomes(
+            {
+                APPLE_ISSUER_ID: "i", APPLE_KEY_ID: "k",
+                APPLE_PRIVATE_KEY: `-----BEGIN PRIVATE KEY-----\n${der}\n-----END PRIVATE KEY-----`,
+            } as never,
+            ["42"],
+            (async (input: RequestInfo | URL) => {
+                seen = String(input);
+                return Response.json({ signedTransactions: [jws] });
+            }) as typeof fetch
+        );
+        expect(outcomes).toEqual([{ trialStartedAt: 50, trialEndsAt: 100, paid: false }]);
+        expect(seen).toContain("/inApps/v2/history/42?sort=ASCENDING");
     });
 });

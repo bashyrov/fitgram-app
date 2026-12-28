@@ -15,7 +15,7 @@ const account = (id: string, created: string, email: string | null = null): Acco
 });
 const meal = (userID: string, iso: string): Activity => ({ userID, at: at(iso), meal: true });
 const sources = (over: Partial<OverviewSources> = {}): OverviewSources => ({
-    accounts: [], records: [], posts: [], ai: [], subscriptions: [], profiles: [], reports: [], ...over,
+    accounts: [], records: [], posts: [], ai: [], subscriptions: [], trials: [], profiles: [], reports: [], ...over,
 });
 
 describe("admin overview numbers", () => {
@@ -36,7 +36,7 @@ describe("admin overview numbers", () => {
                 ],
                 records: [meal("demo", "2026-12-28T10:00:00Z"), meal("own", "2026-12-28T10:00:00Z")],
                 subscriptions: ["real", "own"].map((userID) => ({
-                    userID, productID: "fitgram_premium_monthly", expiresAt: now + 1, revokedAt: null,
+                    userID, transactionID: "1", productID: "fitgram_premium_monthly", expiresAt: now + 1, revokedAt: null,
                 })),
             }),
             now,
@@ -69,14 +69,35 @@ describe("admin overview numbers", () => {
         expect(o.activity?.activated).toEqual({ registered: 4, loggedMeal: 4 });
     });
 
+    it("counts trials by outcome, without our own accounts", () => {
+        const o = buildOverview(
+            sources({
+                accounts: [account("own", "2026-12-20T10:00:00Z", "kasia@fitgram.space")],
+                trials: [
+                    { userID: "a", trialStartedAt: now - 1000, trialEndsAt: now + 1, paid: false },
+                    { userID: "b", trialStartedAt: at("2026-12-10T10:00:00Z"), trialEndsAt: now - 1, paid: false },
+                    { userID: "c", trialStartedAt: at("2026-12-10T10:00:00Z"), trialEndsAt: now - 1, paid: true },
+                    { userID: "d", trialStartedAt: null, trialEndsAt: null, paid: true },
+                    { userID: "own", trialStartedAt: now - 1000, trialEndsAt: now + 1, paid: false },
+                ],
+            }),
+            now
+        );
+        expect(o.trials).toMatchObject({ active: 1, finished: 2, bought: 1 });
+        expect(o.trials?.startedByDay.filter((d) => d.count > 0)).toEqual([
+            { day: "2026-12-10", count: 2 },
+            { day: "2026-12-28", count: 1 },
+        ]);
+    });
+
     it("ignores AI calls made before sign-in and expired or refunded subscriptions", () => {
         const o = buildOverview(
             sources({
                 accounts: [account("a", "2026-12-20T10:00:00Z")],
                 ai: [{ userID: "ip:abc", at: now - 1000, meal: false }],
                 subscriptions: [
-                    { userID: "a", productID: "fitgram_premium_yearly", expiresAt: now - 1, revokedAt: null },
-                    { userID: "a", productID: "fitgram_premium_yearly", expiresAt: now + 1, revokedAt: now - 5 },
+                    { userID: "a", transactionID: "1", productID: "fitgram_premium_yearly", expiresAt: now - 1, revokedAt: null },
+                    { userID: "a", transactionID: "2", productID: "fitgram_premium_yearly", expiresAt: now + 1, revokedAt: now - 5 },
                 ],
             }),
             now
@@ -115,7 +136,8 @@ describe("admin overview loading", () => {
         );
         expect(o.people?.total).toBe(3);
         expect(seen.some((url) => url.includes("payload"))).toBe(false);
-        expect(o.failures).toEqual(["запросы к ИИ", "подписки"]);
+        expect([...o.failures].sort()).toEqual(["запросы к ИИ", "подписки"]);
+        expect(o.trials).toBeNull();
         expect(o.subscriptions).toBeNull();
     });
 
