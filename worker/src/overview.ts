@@ -10,6 +10,7 @@ import { fetchTrialOutcomes, type TrialOutcome } from "./subscriptions";
  * Sources: Supabase (accounts, timestamps of synced records, posts, open
  * reports) and D1 (AI usage, verified subscriptions). Synced records hold
  * health data, so only their owner and time are requested, never `payload`.
+ * Finished onboarding is a filter the database applies itself, returning ids.
  */
 
 const DAY_MS = 24 * 3600 * 1000;
@@ -80,6 +81,8 @@ export interface NewAccount {
     createdAt: number;
     provider: string;
     username: string | null;
+    /** Null when the onboarding source did not answer. */
+    onboarded: boolean | null;
     lastActiveDay: string | null;
     mealDays: number;
     isPro: boolean;
@@ -94,13 +97,22 @@ export interface PeopleStats {
     byProvider: { provider: string; count: number }[];
 }
 
+/** How far accounts registered in the last 30 days got. */
+export interface FirstSteps {
+    registered: number;
+    /** Null when the onboarding source did not answer. */
+    onboarded: number | null;
+    loggedMeal: number;
+    /** Finished onboarding, but never saved a meal. */
+    onboardedWithoutMeal: number | null;
+}
+
 export interface ActivityStats {
     active24h: number;
     active7d: number;
     active30d: number;
     activeByDay: DayCount[];
-    /** Accounts registered in the last 30 days that saved at least one meal. */
-    activated: { registered: number; loggedMeal: number };
+    firstSteps: FirstSteps;
     retention: RetentionRow[];
 }
 
@@ -143,6 +155,8 @@ interface Paged<T> {
 export interface OverviewSources {
     accounts: Account[] | null;
     records: Activity[] | null;
+    /** Ids of accounts that finished onboarding. */
+    onboarded: string[] | null;
     posts: Activity[] | null;
     ai: Activity[] | null;
     subscriptions: SubscriptionRow[] | null;
@@ -288,6 +302,9 @@ function activitySection(
         return { label, eligible: eligible.length, returned: returned.length };
     };
 
+    // A saved meal is only possible after onboarding, even if the profile has not synced since.
+    const onboarded = sources.onboarded && new Set([...sources.onboarded, ...mealDays.keys()]);
+    const finished = onboarded && recent.filter((a) => onboarded.has(a.id));
     const usernames = new Map((sources.profiles ?? []).map((p) => [p.userID, p.username]));
     return {
         activity: {
@@ -298,9 +315,11 @@ function activitySection(
                 day,
                 count: [...days.values()].filter((set) => set.has(day)).length,
             })),
-            activated: {
+            firstSteps: {
                 registered: recent.length,
+                onboarded: finished && finished.length,
                 loggedMeal: recent.filter((a) => mealDays.has(a.id)).length,
+                onboardedWithoutMeal: finished && finished.filter((a) => !mealDays.has(a.id)).length,
             },
             retention: [
                 retention("На следующий день", 1, 1),
@@ -315,6 +334,7 @@ function activitySection(
                 createdAt: a.createdAt,
                 provider: a.provider,
                 username: usernames.get(a.id) ?? null,
+                onboarded: onboarded && onboarded.has(a.id),
                 lastActiveDay: latest.has(a.id) ? dayOf(latest.get(a.id)!) : null,
                 mealDays: mealDays.get(a.id)?.size ?? 0,
                 isPro: proIDs.has(a.id),
@@ -359,7 +379,7 @@ export async function loadOverview(
         })
     );
 
-    const [accounts, records, posts, ai, subscriptions, trials, profiles, reports] = await Promise.all([
+    const [accounts, records, onboarded, posts, ai, subscriptions, trials, profiles, reports] = await Promise.all([
         load("аккаунты", () => fetchAccounts(env, fetcher)),
         load("записи в дневнике", async () => {
             const page = await rest<{ user_id: string; kind: string; updated_at: string }>(
@@ -372,6 +392,14 @@ export async function loadOverview(
                     userID: r.user_id, at: Date.parse(r.updated_at), meal: r.kind === "meal",
                 })),
             };
+        }),
+        load("онбординг", async () => {
+            // The app writes this key only once onboarding is finished.
+            const page = await rest<{ user_id: string }>(
+                "user_records?select=user_id&kind=eq.profile&deleted=is.false" +
+                    "&payload=like.*onboardingCompletedAt*&order=user_id.asc"
+            );
+            return { ...page, rows: page.rows.map((r) => r.user_id) };
         }),
         load("посты", async () => {
             const page = await rest<{ user_id: string; created_at: string }>(
@@ -396,7 +424,7 @@ export async function loadOverview(
 
     return {
         ...buildOverview(
-            { accounts, records, posts, ai, subscriptions, trials, profiles, reports },
+            { accounts, records, onboarded, posts, ai, subscriptions, trials, profiles, reports },
             now,
             (env.ADMIN_INTERNAL_USERS ?? "").split(",")
         ),

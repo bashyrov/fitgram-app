@@ -1,4 +1,4 @@
-import { dayOf, type DayCount, type Overview, type Report, type RetentionRow } from "./overview";
+import { dayOf, type DayCount, type FirstSteps, type Overview, type Report, type RetentionRow } from "./overview";
 import type { UsageSummary } from "./usage";
 
 const PROVIDERS: Record<string, string> = { apple: "Apple", google: "Google", email: "Почта" };
@@ -61,6 +61,16 @@ function retentionTable(rows: RetentionRow[]): string {
     ).join("")}</tbody></table>`;
 }
 
+function firstStepRows(steps: FirstSteps): string {
+    const row = (label: string, value: number | null, whole = steps.registered): string =>
+        `<tr><td>${label}</td><td class="n">${value === null ? "—" : `${number(value)} (${share(value, whole)})`}</td></tr>`;
+    return `<tr><td>Зарегистрировались за 30 дней</td><td class="n">${number(steps.registered)}</td></tr>
+${row("Прошли онбординг", steps.onboarded)}
+${row("Записали хотя бы одно блюдо", steps.loggedMeal)}
+${row("Не закончили онбординг", steps.onboarded === null ? null : steps.registered - steps.onboarded)}
+${row("Прошли онбординг, но еду не записали", steps.onboardedWithoutMeal)}`;
+}
+
 function reportCard(report: Report): string {
     const post = report.postID === null
         ? `<p class="note">Жалоба на профиль</p>`
@@ -108,8 +118,7 @@ ${activity ? dailyChart("Активные люди", activity.activeByDay) : `<d
 <div class="card"><h3>Возвращаются ли</h3>${activity ? retentionTable(activity.retention) : NO_DATA}
 <p class="note">Считаем, если человек что-то записал, спросил ИИ или выложил пост. Если человек только открыл приложение, этого не видно. Удалённые аккаунты сюда не попадают, поэтому реальные доли ниже.</p></div>
 <div class="card"><h3>Первый шаг</h3>${activity ? `<table><tbody>
-<tr><td>Зарегистрировались за 30 дней</td><td class="n">${number(activity.activated.registered)}</td></tr>
-<tr><td>Записали хотя бы одно блюдо</td><td class="n">${number(activity.activated.loggedMeal)} (${share(activity.activated.loggedMeal, activity.activated.registered)})</td></tr>
+${firstStepRows(activity.firstSteps)}
 <tr><td>Постов за 30 дней</td><td class="n">${o.posts30d === null ? missing : number(o.posts30d)}</td></tr>
 </tbody></table>` : NO_DATA}
 ${people ? `<p class="note">Вход: ${people.byProvider.map((p) => `${escapeHTML(PROVIDERS[p.provider] ?? p.provider)} ${number(p.count)}`).join(", ") || "пока никого"}</p>` : ""}</div>
@@ -130,9 +139,9 @@ ${reports ? (reports.map(reportCard).join("") || `<div class="card"><p class="em
 ${reports?.length ? `<p class="note">Удалить пост или закрыть жалобу можно в Supabase, готовые запросы лежат в <code>supabase/scripts/moderation_queue.sql</code>.</p>` : ""}
 
 <h2>Последние регистрации</h2>
-<div class="card scroll">${newest ? `<table><thead><tr><th>Дата</th><th>Ник</th><th>Вход</th><th class="n">Дней с едой</th><th>Активность</th><th>Pro</th></tr></thead><tbody>${newest.map((a) =>
-        `<tr><td>${shortDay(dayOf(a.createdAt))}</td><td>${a.username ? `@${escapeHTML(a.username)}` : `<span class="note">без ника</span>`}</td><td>${escapeHTML(PROVIDERS[a.provider] ?? a.provider)}</td><td class="n">${number(a.mealDays)}</td><td>${a.lastActiveDay ? shortDay(a.lastActiveDay) : "—"}</td><td>${a.isPro ? "Да" : "—"}</td></tr>`
-    ).join("") || `<tr><td colspan="6">Пока никого</td></tr>`}</tbody></table>` : NO_DATA}</div>
+<div class="card scroll">${newest ? `<table><thead><tr><th>Дата</th><th>Ник</th><th>Вход</th><th>Онбординг</th><th class="n">Дней с едой</th><th>Активность</th><th>Pro</th></tr></thead><tbody>${newest.map((a) =>
+        `<tr><td>${shortDay(dayOf(a.createdAt))}</td><td>${a.username ? `@${escapeHTML(a.username)}` : `<span class="note">без ника</span>`}</td><td>${escapeHTML(PROVIDERS[a.provider] ?? a.provider)}</td><td>${a.onboarded === null ? "?" : a.onboarded ? "Да" : "Нет"}</td><td class="n">${number(a.mealDays)}</td><td>${a.lastActiveDay ? shortDay(a.lastActiveDay) : "—"}</td><td>${a.isPro ? "Да" : "—"}</td></tr>`
+    ).join("") || `<tr><td colspan="7">Пока никого</td></tr>`}</tbody></table>` : NO_DATA}</div>
 
 <h2>ИИ за 30 дней</h2>
 <section class="two">
