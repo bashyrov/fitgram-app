@@ -43,6 +43,9 @@ export interface Env {
     // `wrangler d1 create fitgram-usage`. See worker/migrations/0001_ai_usage.sql.
     USAGE_DB?: D1Database;
 
-    // Shared secret for GET /admin/usage. Set via `wrangler secret put ADMIN_TOKEN`.
+    // Shared secret for every /admin page. Set via `wrangler secret put ADMIN_TOKEN`.
     ADMIN_TOKEN?: string;
+    // Optional: comma-separated emails or account ids of our own accounts,
+    // left out of the /admin numbers (@fitgram.space accounts always are).
+    ADMIN_INTERNAL_USERS?: string;
 }

@@ -75,6 +75,12 @@ npx wrangler d1 execute fitgram-usage --remote --file=migrations/0002_subscripti
 npx wrangler deploy
 ```
 
+The protected `/admin` page is a read-only overview: new accounts, activity,
+retention, active subscriptions, open reports and AI cost. It reads Supabase
+with the service role key and never requests the contents of synced records.
+Our own accounts are left out: `@fitgram.space` always, others through the
+optional `ADMIN_INTERNAL_USERS` secret (comma-separated emails or ids).
+
 The protected `/admin/dashboard` page uses HTTPS Basic authentication (username
 `fitgram`, password from the `ADMIN_TOKEN` Worker secret) and shows request and token totals,
 estimated cost, cache rate, average latency, top AI features, pseudonymous top

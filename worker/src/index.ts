@@ -32,6 +32,7 @@ import {
  *   POST /api/v1/coach/daily-plan                 → Gemini text (auth)
  *   POST /api/v1/coach/weekly-debrief             → Gemini text (auth)
  *   DELETE /api/v1/account                        → delete Worker data + revoke Apple tokens (auth)
+ *   GET  /admin                                    → people, retention, subscriptions, reports (HTML)
  *   GET  /admin/usage                              → JSON cost + req stats
  *   GET  /admin/dashboard                          → same data, HTML
  */
@@ -43,7 +44,7 @@ export default {
             if (url.pathname === "/healthz") {
                 return jsonResponse({ status: "ok" });
             }
-            if (url.pathname.startsWith("/admin/")) {
+            if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
                 return await handleAdmin(request, env, log, url.pathname);
             }
             if (url.pathname === "/api/v1/scan-food") {
