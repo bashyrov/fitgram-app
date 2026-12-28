@@ -2,6 +2,8 @@
 
 import type { Env } from "./env";
 import type { Logger } from "./log";
+import { loadOverview } from "./overview";
+import { renderOverview } from "./overview-page";
 import { problemResponse, jsonResponse } from "./responses";
 import { summarizeUsage, type UsageSummary } from "./usage";
 
@@ -20,10 +22,15 @@ export async function handleAdmin(
         return new Response("Authentication required", {
             status: 401,
             headers: {
-                "WWW-Authenticate": 'Basic realm="Fitgram AI usage", charset="UTF-8"',
+                "WWW-Authenticate": 'Basic realm="Fitgram admin", charset="UTF-8"',
                 "Cache-Control": "no-store",
             },
         });
+    }
+
+    if (pathname === "/admin" || pathname === "/admin/") {
+        const [overview, usage] = await Promise.all([loadOverview(env, log), summarizeUsage(env, log)]);
+        return htmlResponse(renderOverview(overview, usage));
     }
 
     if (pathname === "/admin/usage") {
@@ -33,12 +40,24 @@ export async function handleAdmin(
 
     if (pathname === "/admin/dashboard") {
         const summary = await summarizeUsage(env, log);
-        return new Response(renderHTML(summary), {
-            headers: { "Content-Type": "text/html; charset=utf-8" },
-        });
+        return htmlResponse(renderHTML(summary));
     }
 
     return problemResponse(404, "Not found");
+}
+
+/** Admin pages show account data: never cached, framed or able to run scripts. */
+function htmlResponse(html: string): Response {
+    return new Response(html, {
+        headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store",
+            "Content-Security-Policy":
+                "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+            "Referrer-Policy": "no-referrer",
+            "X-Content-Type-Options": "nosniff",
+        },
+    });
 }
 
 function isAuthorized(request: Request, env: Env): boolean {
