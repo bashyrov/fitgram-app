@@ -15,7 +15,7 @@ const account = (id: string, created: string, email: string | null = null): Acco
 });
 const meal = (userID: string, iso: string): Activity => ({ userID, at: at(iso), meal: true });
 const sources = (over: Partial<OverviewSources> = {}): OverviewSources => ({
-    accounts: [], records: [], posts: [], ai: [], subscriptions: [], trials: [], profiles: [], reports: [], ...over,
+    accounts: [], records: [], onboarded: [], posts: [], ai: [], subscriptions: [], trials: [], profiles: [], reports: [], ...over,
 });
 
 describe("admin overview numbers", () => {
@@ -66,7 +66,16 @@ describe("admin overview numbers", () => {
             now
         );
         expect(o.activity?.retention.map((r) => [r.returned, r.eligible])).toEqual([[1, 3], [1, 3], [0, 0]]);
-        expect(o.activity?.activated).toEqual({ registered: 4, loggedMeal: 4 });
+        expect(o.activity?.firstSteps).toMatchObject({ registered: 4, loggedMeal: 4 });
+    });
+
+    it("shows where new accounts stop", () => {
+        const accounts = ["left", "empty", "eats"].map((id) => account(id, "2026-12-20T10:00:00Z"));
+        const records = [meal("eats", "2026-12-20T11:00:00Z")];
+        const o = buildOverview(sources({ accounts, records, onboarded: ["empty"] }), now);
+        expect(o.activity?.firstSteps).toEqual({ registered: 3, onboarded: 2, loggedMeal: 1, onboardedWithoutMeal: 1 });
+        const missing = buildOverview(sources({ accounts, records, onboarded: null }), now);
+        expect(missing.activity?.firstSteps).toMatchObject({ onboarded: null, onboardedWithoutMeal: null, loggedMeal: 1 });
     });
 
     it("counts trials by outcome, without our own accounts", () => {
@@ -135,7 +144,7 @@ describe("admin overview loading", () => {
             env, log, supabase({ users, user_records: [], posts: [], public_profiles: [], moderation_reports: [] }, seen), now
         );
         expect(o.people?.total).toBe(3);
-        expect(seen.some((url) => url.includes("payload"))).toBe(false);
+        expect(seen.map((url) => new URL(url).searchParams.get("select")).some((s) => s?.includes("payload"))).toBe(false);
         expect([...o.failures].sort()).toEqual(["запросы к ИИ", "подписки"]);
         expect(o.trials).toBeNull();
         expect(o.subscriptions).toBeNull();
