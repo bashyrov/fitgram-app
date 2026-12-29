@@ -138,7 +138,7 @@ struct PaywallView: View {
         do {
             let result = try await service.offerings()
             offerings = result
-            selectedID = result.first(where: \.isFeatured)?.id ?? result.first?.id
+            selectedID = result.preselectedID
         } catch {
             offerings = []
             selectedID = nil

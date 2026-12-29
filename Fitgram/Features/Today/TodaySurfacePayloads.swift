@@ -1,7 +1,6 @@
 import Foundation
 
-/// Today's numbers shaped for the surfaces outside the app: the
-/// home-screen widget and the Live Activity.
+/// Today's numbers shaped for the home-screen widget.
 struct TodaySurfacePayloads {
     struct Goals {
         let calories: Int
@@ -18,12 +17,6 @@ struct TodaySurfacePayloads {
     let meals: [MealEntry]
     let streakLength: Int
     let updatedAt: Date
-
-    /// The Live Activity only starts once the user has logged a meal or
-    /// some water.
-    var hasActivityToShow: Bool {
-        !meals.isEmpty || waterMl > 0
-    }
 
     var widget: WidgetSnapshot {
         // Up to 6 most-recent meals. Prefer the meal's "primary" name
@@ -50,22 +43,6 @@ struct TodaySurfacePayloads {
             waterMl: waterMl,
             waterGoalMl: waterGoalMl,
             recentMeals: recentMeals
-        )
-    }
-
-    var liveActivity: FitgramActivityAttributes.ContentState {
-        FitgramActivityAttributes.ContentState(
-            kcalConsumed: Int(totals.calories.rounded()),
-            kcalGoal: goals.calories,
-            proteinConsumed: Int(totals.protein.rounded()),
-            proteinGoal: goals.protein,
-            carbsConsumed: Int(totals.carbs.rounded()),
-            carbsGoal: goals.carbs,
-            fatConsumed: Int(totals.fat.rounded()),
-            fatGoal: goals.fat,
-            waterMl: waterMl,
-            waterGoalMl: waterGoalMl,
-            updatedAt: updatedAt
         )
     }
 }

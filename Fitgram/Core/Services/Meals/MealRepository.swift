@@ -14,6 +14,11 @@ final class MealRepository {
         self.container = container
     }
 
+    func mealCount(forUser userRemoteID: String) -> Int {
+        let descriptor = FetchDescriptor<MealEntry>(predicate: #Predicate { $0.userRemoteID == userRemoteID })
+        return (try? ModelContext(container).fetchCount(descriptor)) ?? 0
+    }
+
     /// Duplicates a meal as a fresh entry consumed at `now`. New UUIDs
     /// everywhere; original is untouched. Useful for "I ate the same
     /// thing again" — one tap instead of recreating each FoodItem.

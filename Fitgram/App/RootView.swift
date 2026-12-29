@@ -239,6 +239,7 @@ struct RootView: View {
                     entitlementsStore: entitlementsStore,
                     usageMeter: usageMeter,
                     paywallCoordinator: paywallCoordinator,
+                    subscriptionService: subscriptionService,
                     favoritesService: favoritesService,
                     unlockBus: unlockBus,
                     onSignOut: { Task { await authService.signOut() } },

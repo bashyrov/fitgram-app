@@ -50,7 +50,6 @@ final class TodayState {
     let calorieOverrideStore: DailyCalorieOverrideStore
     let macroOverrideStore: DailyMacroOverrideStore
     let activityCaloriePolicyStore: ActivityCaloriePolicyStore
-    private let liveActivityService: LiveActivityService?
     private let calendar: Calendar
     let now: () -> Date
     private let healthSync: TodayHealthWorkoutSync
@@ -67,7 +66,6 @@ final class TodayState {
         calorieOverrideStore: DailyCalorieOverrideStore = DailyCalorieOverrideStore(),
         macroOverrideStore: DailyMacroOverrideStore = DailyMacroOverrideStore(),
         activityCaloriePolicyStore: ActivityCaloriePolicyStore = ActivityCaloriePolicyStore(),
-        liveActivityService: LiveActivityService? = nil,
         calendar: Calendar = .current,
         now: @escaping () -> Date = Date.init
     ) {
@@ -82,7 +80,6 @@ final class TodayState {
         self.calorieOverrideStore = calorieOverrideStore
         self.macroOverrideStore = macroOverrideStore
         self.activityCaloriePolicyStore = activityCaloriePolicyStore
-        self.liveActivityService = liveActivityService
         self.calendar = calendar
         self.now = now
         self.viewingDate = calendar.startOfDay(for: now())
@@ -115,7 +112,6 @@ final class TodayState {
         loadError = nil
         viewingDate = calendar.startOfDay(for: now())
         WidgetSnapshotStore.shared.clear()
-        liveActivityService?.end()
     }
 
     var isViewingToday: Bool {
@@ -406,9 +402,8 @@ extension TodayState {
         }
     }
 
-    /// Mirrors today's numbers to the home-screen widget, the Live
-    /// Activity and the Watch. Callers only publish while viewing today —
-    /// a historical day must never reach those surfaces.
+    /// Mirrors today's numbers to the home-screen widget. Callers only publish while viewing today —
+    /// a historical day must never reach it.
     private func publishTodaySurfaces() {
         let payloads = TodaySurfacePayloads(
             totals: totals,
@@ -421,14 +416,6 @@ extension TodayState {
         )
         WidgetSnapshotStore.shared.write(payloads.widget)
         WidgetCenter.shared.reloadAllTimelines()
-        if let liveActivityService {
-            // start() is idempotent — a second call within the same day
-            // just routes to update() under the hood. Users who haven't
-            // logged anything yet keep a clean Lock Screen.
-            if !payloads.hasActivityToShow || liveActivityService.start(initialState: payloads.liveActivity) == false {
-                liveActivityService.update(state: payloads.liveActivity)
-            }
-        }
     }
 }
 

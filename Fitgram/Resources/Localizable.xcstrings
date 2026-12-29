@@ -35148,36 +35148,36 @@
         }
       }
     },
-    "Kalorie na lock screenie i w Dynamic Island." : {
+    "Kalorie, woda i seria bez otwierania aplikacji." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calories on your Lock Screen and in the Dynamic Island."
+            "value" : "Calories, water and your streak without opening the app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calorías en la pantalla de bloqueo y en la Dynamic Island."
+            "value" : "Calorías, agua y tu racha sin abrir la app."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kalorie na ekranie blokady i w Dynamic Island."
+            "value" : "Kalorie, woda i seria bez otwierania aplikacji."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Калории на экране блокировки и в Dynamic Island."
+            "value" : "Калории, вода и серия, не открывая приложение."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Калорії на екрані блокування й у Dynamic Island."
+            "value" : "Калорії, вода й серія, не відкриваючи застосунок."
           }
         }
       }
@@ -81096,36 +81096,36 @@
         }
       }
     },
-    "Widżety i Live Activity" : {
+    "Widżety na ekranie głównym" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widgets and Live Activity"
+            "value" : "Home Screen widgets"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widgets y Live Activity"
+            "value" : "Widgets en la pantalla de inicio"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widżety i Live Activity"
+            "value" : "Widżety na ekranie głównym"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виджеты и Live Activity"
+            "value" : "Виджеты на главном экране"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Віджети й Live Activity"
+            "value" : "Віджети на головному екрані"
           }
         }
       }

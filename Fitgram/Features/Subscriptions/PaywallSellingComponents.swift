@@ -141,26 +141,58 @@ extension SubscriptionOffering {
         guard let trialDays else { return cancel }
         return String.localizedStringWithFormat(L("%lld dni za darmo"), trialDays) + " · " + cancel
     }
+
+    /// "0 zł today. 22 zł a month after 7 days." Nil without a trial.
+    /// Day forms fit 5 and more; the trial is 7 days.
+    var trialPriceLine: String? {
+        guard let days = trialDays, let zero = zeroPriceLabel else { return nil }
+        let price = priceLabel
+        if id == "annual" {
+            return TL(
+                pl: "Dziś \(zero). Za \(days) dni \(price) rocznie",
+                en: "\(zero) today. \(price) a year after \(days) days",
+                uk: "Сьогодні \(zero). Через \(days) днів \(price) на рік",
+                ru: "Сегодня \(zero). Через \(days) дней \(price) в год",
+                es: "Hoy \(zero). En \(days) días, \(price) al año")
+        }
+        return TL(
+            pl: "Dziś \(zero). Za \(days) dni \(price) miesięcznie",
+            en: "\(zero) today. \(price) a month after \(days) days",
+            uk: "Сьогодні \(zero). Через \(days) днів \(price) на місяць",
+            ru: "Сегодня \(zero). Через \(days) дней \(price) в месяц",
+            es: "Hoy \(zero). En \(days) días, \(price) al mes")
+    }
 }
 
 /// The amount Apple will charge, shown right above the buy button as the most
-/// prominent price on the screen (guideline 3.1.2(c)).
+/// prominent price on the screen (guideline 3.1.2(c)). The trial line under it
+/// stays in regular text.
 struct PaywallBilledPrice: View {
     let offering: SubscriptionOffering
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(offering.priceLabel)
-                .font(Tokens.Font.monoNumber(28))
-            Text(offering.periodLabel)
-                .font(Tokens.Font.manrope(16, weight: 800))
+        VStack(spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(offering.priceLabel)
+                    .font(Tokens.Font.monoNumber(28))
+                Text(offering.periodLabel)
+                    .font(Tokens.Font.manrope(16, weight: 800))
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("paywall.billedPrice")
+
+            if let trialPriceLine = offering.trialPriceLine {
+                Text(trialPriceLine)
+                    .font(Tokens.Font.manrope(14, weight: 600))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("paywall.trialPrice")
+            }
         }
         .foregroundStyle(Tokens.Palette.ink)
-        .lineLimit(1)
-        .minimumScaleFactor(0.7)
         .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("paywall.billedPrice")
     }
 }
 
