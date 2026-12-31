@@ -156,8 +156,8 @@ enum WhatsNewCatalog {
                 .init(
                     symbol: "square.grid.2x2",
                     tint: Tokens.Palette.success,
-                    title: "Widżety i Live Activity",
-                    body: "Kalorie na lock screenie i w Dynamic Island."
+                    title: "Widżety na ekranie głównym",
+                    body: "Kalorie, woda i seria bez otwierania aplikacji."
                 ),
             ]
         )

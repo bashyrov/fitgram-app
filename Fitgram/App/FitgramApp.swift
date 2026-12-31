@@ -40,7 +40,6 @@ struct FitgramApp: App {
     private let userProfileService: UserProfileService
     private let goalsService: GoalsService
     private let recommendationsService: RecommendationsService
-    private let liveActivityService: LiveActivityService
     @State private var privacyStore: PrivacyStore
     @State private var subscriptionService: any SubscriptionService
     @State private var entitlementsStore: EntitlementsStore
@@ -201,8 +200,6 @@ struct FitgramApp: App {
             dismissalStore: CoachDismissalStore()
         )
         self.coachService = coachService
-        let liveActivityService = LiveActivityService()
-        self.liveActivityService = liveActivityService
         let waterService = WaterService(container: persistence.container)
         let todayState = TodayState(
             container: persistence.container,
@@ -210,8 +207,7 @@ struct FitgramApp: App {
             recipeRepository: recipeRepository,
             coachService: coachService,
             waterService: waterService,
-            workoutService: workoutService,
-            liveActivityService: liveActivityService
+            workoutService: workoutService
         )
         self.todayState = todayState
         // Profile + Goals + AI Coach surfaces. session.currentRemoteID is
@@ -451,22 +447,15 @@ extension FitgramApp {
     /// Routes app-scheme deep links into the right NotificationCenter
     /// channel so MainTabView (which holds the live `authUser.id`) can
     /// fan out to the right service. Currently handles:
-    ///   - fitgram://add-water           (Live Activity button)
     ///   - fitgram://auth/google?…, fitgram://friend/<id> (OAuth, friend QR)
     private func handleDeepLink(_ url: URL) {
-        guard url.scheme == FitgramActivityDeepLink.scheme else { return }
+        guard url.scheme == "fitgram" else { return }
         if url.host == "tab" {
             let name = url.pathComponents.dropFirst().first ?? ""
             NotificationCenter.default.post(
                 name: Notification.Name("FitgramDebugSwitchTab"),
                 object: nil,
                 userInfo: ["tab": name]
-            )
-            return
-        }
-        if url.host == FitgramActivityDeepLink.addWaterHost {
-            NotificationCenter.default.post(
-                name: AppShortcutAction.addWaterFromActivity, object: nil
             )
             return
         }

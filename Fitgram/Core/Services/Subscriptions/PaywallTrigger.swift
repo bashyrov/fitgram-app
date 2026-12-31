@@ -21,6 +21,7 @@ enum PaywallTrigger: String, Equatable, Sendable {
     case themePicker = "theme_picker"
     case goalTracking = "goal_tracking"
     case socialPosts = "social_posts"
+    case firstMeals = "first_meals"
     case manual = "manual"
 }
 
@@ -138,6 +139,20 @@ extension PaywallTrigger {
                         + "Junto a tu nombre aparecerá la marca Premium."
                 ),
                 badge: TL(pl: "Posty", en: "Posts", uk: "Пости", ru: "Посты", es: "Publicaciones")
+            )
+        case .firstMeals:
+            return Copy(
+                headline: TL(
+                    pl: "Pierwsze posiłki już w dzienniku", en: "Your first meals are logged",
+                    uk: "Перші страви вже в щоденнику", ru: "Первые блюда уже в дневнике",
+                    es: "Ya tienes tus primeras comidas en el diario"),
+                body: TL(
+                    pl: "Wypróbuj Pro za darmo: dużo więcej skanów ze zdjęć i porady Oli do tego, co jesz.",
+                    en: "Try Pro for free: many more photo scans, plus tips from Ola based on what you eat.",
+                    uk: "Спробуй Pro безкоштовно: значно більше сканів за фото й поради Олі щодо твоєї їжі.",
+                    ru: "Попробуй Pro бесплатно: намного больше сканов по фото и советы Оли по твоей еде.",
+                    es: "Prueba Pro gratis: muchos más escaneos con foto y consejos de Ola según lo que comes."),
+                badge: nil
             )
         case .manual:
             return Copy(

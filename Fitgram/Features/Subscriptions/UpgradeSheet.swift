@@ -206,7 +206,7 @@ struct UpgradeSheet: View {
         do {
             let loaded = try await subscriptionService.offerings()
             offerings = loaded
-            selectedID = loaded.first(where: \.isFeatured)?.id ?? loaded.first?.id
+            selectedID = loaded.preselectedID
         } catch {
             offerings = []
             selectedID = nil

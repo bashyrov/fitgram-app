@@ -39,6 +39,7 @@ struct MainTabView: View {
     let entitlementsStore: EntitlementsStore
     let usageMeter: UsageMeter
     let paywallCoordinator: PaywallCoordinator
+    let subscriptionService: any SubscriptionService
     let favoritesService: FavoritesService
     let unlockBus: AchievementUnlockBus
     let onSignOut: () -> Void
@@ -51,6 +52,8 @@ struct MainTabView: View {
     let olaChefWorkerService: WorkerOlaChefService?
 
     @State private var addOptionsVisible = false
+    @State private var trialOfferTask: Task<Void, Never>?
+    @State var reviewAskedAt: Date?
     @State private var isScanPresented = false
     @State private var isBarcodePresented = false
     #if DEBUG
@@ -147,6 +150,7 @@ struct MainTabView: View {
         entitlementsStore: EntitlementsStore,
         usageMeter: UsageMeter,
         paywallCoordinator: PaywallCoordinator,
+        subscriptionService: any SubscriptionService,
         favoritesService: FavoritesService,
         unlockBus: AchievementUnlockBus,
         onSignOut: @escaping () -> Void,
@@ -184,6 +188,7 @@ struct MainTabView: View {
         self.entitlementsStore = entitlementsStore
         self.usageMeter = usageMeter
         self.paywallCoordinator = paywallCoordinator
+        self.subscriptionService = subscriptionService
         self.favoritesService = favoritesService
         self.unlockBus = unlockBus
         self.onSignOut = onSignOut
@@ -476,18 +481,15 @@ struct MainTabView: View {
             refreshAfterGoalsChange()
         }
         .onReceive(
-            NotificationCenter.default.publisher(for: AppShortcutAction.addWaterFromActivity)
-        ) { _ in
-            selectedTab = .today
-            Task {
-                _ = await todayState.logWaterGlass(for: authUser.id)
-            }
-        }
-        .onReceive(
             NotificationCenter.default.publisher(for: Notification.Name("FitgramMealSaved"))
-        ) { _ in
+        ) { note in
             refreshAfterSave()
             sharedProfilePublisher.requestPublish(owner: authUser.id)
+            // Cloud sync posts the same event as itself; only a meal saved here counts.
+            if note.object == nil {
+                trialOfferTask?.cancel()
+                trialOfferTask = Task { await offerTrialIfDue() }
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: PendingFriendLink.notification)) { _ in
             openPendingFriendLink()
@@ -970,6 +972,7 @@ struct MainTabView: View {
 
     private func askForReviewIfDue() {
         guard ReviewPromptPolicy().registerSavedScan() else { return }
+        reviewAskedAt = Date()
         Task {
             // Let the scan screen close and the meal show up on Today first.
             try? await Task.sleep(for: .seconds(2))

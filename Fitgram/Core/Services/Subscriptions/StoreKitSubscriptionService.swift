@@ -269,7 +269,8 @@ final class StoreKitSubscriptionService: SubscriptionService {
             periodLabel: product.subscription?.subscriptionPeriod.localizedLabel ?? "",
             isFeatured: !monthly,
             trialDays: product.subscription?.introductoryOffer
-                .flatMap { $0.paymentMode == .freeTrial ? $0.period.approximateDays : nil }
+                .flatMap { $0.paymentMode == .freeTrial ? $0.period.approximateDays : nil },
+            zeroPriceLabel: Decimal.zero.formatted(product.priceFormatStyle.precision(.fractionLength(0)))
         )
     }
 

@@ -59,6 +59,8 @@ struct SubscriptionOffering: Identifiable, Equatable, Sendable {
     let periodLabel: String
     let isFeatured: Bool
     var trialDays: Int?
+    /// Zero in the store currency ("0 zł"), shown as the price of the trial.
+    var zeroPriceLabel: String?
     /// Annual plans: the price spread per month (e.g. "16,67 zł").
     var monthlyEquivalentLabel: String?
     /// Annual plans: percent saved versus paying monthly for a year.
@@ -77,7 +79,8 @@ struct SubscriptionOffering: Identifiable, Equatable, Sendable {
         priceLabel: "$4.99",
         periodLabel: L("/ month"),
         isFeatured: false,
-        trialDays: 7
+        trialDays: 7,
+        zeroPriceLabel: "$0"
     )
 
     static let stockAnnual = SubscriptionOffering(
@@ -88,9 +91,17 @@ struct SubscriptionOffering: Identifiable, Equatable, Sendable {
         periodLabel: L("/ year"),
         isFeatured: true,
         trialDays: 7,
+        zeroPriceLabel: "$0",
         monthlyEquivalentLabel: "$3.75",
         savingsPercent: 25
     )
+}
+
+extension [SubscriptionOffering] {
+    /// Monthly is preselected: the smaller amount is the easier first step.
+    var preselectedID: String? {
+        first { $0.id == "monthly" }?.id ?? first?.id
+    }
 }
 
 /// Development-only implementation. Lets the paywall UI render full state

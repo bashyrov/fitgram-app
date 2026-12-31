@@ -20,8 +20,8 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     DEVELOPMENT_TEAM: "L55G3V9NJ3"
-    MARKETING_VERSION: "1.0.3"
-    CURRENT_PROJECT_VERSION: "42"
+    MARKETING_VERSION: "1.0.4"
+    CURRENT_PROJECT_VERSION: "43"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     ENABLE_MODULE_VERIFIER: YES
     GCC_TREAT_WARNINGS_AS_ERRORS: NO
@@ -140,7 +140,6 @@ targets:
         NSSpeechRecognitionUsageDescription: "Fitgram używa rozpoznawania mowy, aby zamienić Twoją wypowiedź w wpis posiłku."
         NSHealthShareUsageDescription: "Fitgram odczytuje wagę, treningi i aktywność z Apple Health, aby aktualizować Twój plan."
         NSHealthUpdateUsageDescription: "Fitgram tylko odczytuje dane z Apple Health i nigdy ich tam nie zapisuje."
-        NSSupportsLiveActivities: true
         ITSAppUsesNonExemptEncryption: false
         UIAppFonts:
           - Agbalumo-Regular.ttf
